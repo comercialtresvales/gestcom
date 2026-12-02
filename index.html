@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GestCom — Comercial Três Vales v5</title>
 <!-- lz-string 1.5.0 — compressão do armazenamento local (MIT License, Pieroxy) -->
-<script>
+<script id="lzstring-src">
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -711,7 +711,7 @@ tr:last-child td{border-bottom:none;}
 
 
 /* Painéis que viraram módulos separados — ocultos do sistema principal */
-#panel-tarefas, #panel-atas, #panel-conta-corrente, #panel-crm {
+#panel-tarefas, #panel-atas, #panel-crm {
   display: none !important;
 }
 
@@ -1429,7 +1429,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="orc-busca" placeholder="🔍 Nº orçamento, cliente, indústria..." oninput="renderOrcamentos()">
+        <input id="orc-busca" placeholder="🔍 Nº orçamento, cliente, indústria..." oninput="_debRender('renderOrcamentos')">
         <select id="orc-filtro-mes" onchange="renderOrcamentos()">
           <option value="">📅 Todos os meses</option>
         </select>
@@ -1464,7 +1464,7 @@ tr:last-child td{border-bottom:none;}
       </div>
       <div class="alert alert-warning">🎁 Pedidos de bonificação são registros separados. <strong>Não geram comissão</strong> e não afetam o saldo financeiro do cliente.</div>
       <div class="search-bar">
-        <input id="bonif-busca" placeholder="🔍 Nº registro, cliente, pedido..." oninput="renderBonificacoes()">
+        <input id="bonif-busca" placeholder="🔍 Nº registro, cliente, pedido..." oninput="_debRender('renderBonificacoes')">
         <select id="bonif-filtro-ind" onchange="renderBonificacoes()">
           <option value="">Todas as indústrias</option>
         </select>
@@ -1561,7 +1561,7 @@ tr:last-child td{border-bottom:none;}
         <button class="month-pill" onclick="filtrarFatMes('2026-12',this)">Dez/26</button>
       </div>
       <div class="search-bar">
-        <input id="fat-busca" placeholder="🔍 Nº NF, cliente, pedido..." oninput="renderFaturamento()">
+        <input id="fat-busca" placeholder="🔍 Nº NF, cliente, pedido..." oninput="_debRender('renderFaturamento')">
         <select id="fat-filtro-cli" onchange="renderFaturamento()">
           <option value="">Todos os clientes</option>
           
@@ -1595,7 +1595,7 @@ tr:last-child td{border-bottom:none;}
         <div><div class="section-title">Comparação Pedido × NF</div><div class="section-sub">Conferência e auditoria de divergências entre pedido e nota fiscal</div></div>
       </div>
       <div class="search-bar">
-        <input id="cmp-busca" placeholder="🔍 Buscar pedido ou NF..." oninput="renderNFCompare()">
+        <input id="cmp-busca" placeholder="🔍 Buscar pedido ou NF..." oninput="_debRender('renderNFCompare')">
         <select id="cmp-filtro-div" onchange="renderNFCompare()">
           <option value="">Todos</option>
           <option value="com">Com divergência</option>
@@ -1628,7 +1628,7 @@ tr:last-child td{border-bottom:none;}
       </div>
 
       <div class="search-bar">
-        <input id="log-busca" placeholder="🔍 Pedido, cliente, indústria, Nº NF, Nº pedido cliente..." oninput="renderLogistica()">
+        <input id="log-busca" placeholder="🔍 Pedido, cliente, indústria, Nº NF, Nº pedido cliente..." oninput="clearTimeout(window._logST);window._logST=setTimeout(renderLogistica,280)">
         <select id="log-filtro-mes" onchange="renderLogistica()">
           <option value="">📅 Todos os meses</option>
         </select>
@@ -1832,7 +1832,7 @@ tr:last-child td{border-bottom:none;}
       <!-- TAB: Saldos Ativos -->
       <div id="ctrlsaldo-tab-saldos">
         <div class="search-bar">
-          <input id="cs-busca" placeholder="🔍 Nº pedido cliente, cliente, indústria..." oninput="renderCtrlSaldos()">
+          <input id="cs-busca" placeholder="🔍 Nº pedido cliente, cliente, indústria..." oninput="_debRender('renderCtrlSaldos')">
           <select id="cs-filtro-cli" onchange="renderCtrlSaldos()"><option value="">Todos os clientes</option></select>
           <select id="cs-filtro-ind" onchange="renderCtrlSaldos()"><option value="">Todas as indústrias</option></select>
           <select id="cs-filtro-status" onchange="renderCtrlSaldos()">
@@ -1868,7 +1868,7 @@ tr:last-child td{border-bottom:none;}
       <!-- TAB: Utilizações -->
       <div id="ctrlsaldo-tab-utilizacoes" style="display:none">
         <div class="search-bar">
-          <input id="cs-util-busca" placeholder="🔍 Nº pedido, cliente, indústria..." oninput="renderCtrlUtilizacoes()">
+          <input id="cs-util-busca" placeholder="🔍 Nº pedido, cliente, indústria..." oninput="_debRender('renderCtrlUtilizacoes')">
           <select id="cs-util-filtro-cli" onchange="renderCtrlUtilizacoes()"><option value="">Todos os clientes</option></select>
           <select id="cs-util-filtro-ind" onchange="renderCtrlUtilizacoes()"><option value="">Todas as indústrias</option></select>
         </div>
@@ -1896,7 +1896,7 @@ tr:last-child td{border-bottom:none;}
       <!-- TAB: Histórico / Auditoria -->
       <div id="ctrlsaldo-tab-historico" style="display:none">
         <div class="search-bar">
-          <input id="cs-hist-busca" placeholder="🔍 Buscar no histórico..." oninput="renderCtrlHistorico()">
+          <input id="cs-hist-busca" placeholder="🔍 Buscar no histórico..." oninput="_debRender('renderCtrlHistorico')">
           <select id="cs-hist-tipo" onchange="renderCtrlHistorico()">
             <option value="">Todos os tipos</option>
             <option value="geracao">Geração de Saldo</option>
@@ -1947,7 +1947,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="com-busca" placeholder="🔍 Cliente, indústria, Nº NF, Nº Pedido..." oninput="renderComissoes()">
+        <input id="com-busca" placeholder="🔍 Cliente, indústria, Nº NF, Nº Pedido..." oninput="_debRender('renderComissoes')">
         <select id="com-filtro-ind" onchange="renderComissoes()">
           <option value="">Todas as indústrias</option>
         </select>
@@ -2141,7 +2141,7 @@ tr:last-child td{border-bottom:none;}
 
       <!-- Filtros -->
       <div class="search-bar" style="margin-bottom:14px">
-        <input id="trat-busca" placeholder="🔍 Pedido, NF, cliente..." oninput="renderTratativas()">
+        <input id="trat-busca" placeholder="🔍 Pedido, NF, cliente..." oninput="_debRender('renderTratativas')">
         <select id="trat-filtro-tipo" onchange="renderTratativas()">
           <option value="">Todos os tipos</option>
           <option value="prorrogacao">Prorrogação</option>
@@ -2222,7 +2222,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="mix-busca" placeholder="🔍 Código ou descrição..." oninput="renderMix()">
+        <input id="mix-busca" placeholder="🔍 Código ou descrição..." oninput="_debRender('renderMix')">
         <select id="filtro-industria-mix" onchange="renderMix()"><option value="">Todas as indústrias</option></select>
         <select id="mix-filtro-status" onchange="renderMix()"><option value="">Ativo + Inativo</option><option value="ativo">Apenas ativos</option><option value="inativo">Apenas inativos</option></select>
         <select id="mix-filtro-curva" onchange="renderMix()"><option value="">Curva A+B+C</option><option value="A">Curva A</option><option value="B">Curva B</option><option value="C">Curva C</option></select>
@@ -2295,7 +2295,7 @@ tr:last-child td{border-bottom:none;}
       </div>
       <div class="alert alert-info">ℹ️ Uma <strong>Rede</strong> é o nível comercial: define mix de produtos e regras. As <strong>Filiais</strong> herdam automaticamente essas configurações, mas mantêm seus próprios CNPJ, razão social e endereço.</div>
       <div class="search-bar">
-        <input id="rede-busca" placeholder="🔍 Nome da rede..." oninput="renderRedes()">
+        <input id="rede-busca" placeholder="🔍 Nome da rede..." oninput="_debRender('renderRedes')">
         <select id="rede-filtro-status" onchange="renderRedes()">
           <option value="">Ativas + Inativas</option>
           <option value="Ativo">Apenas ativas</option>
@@ -2317,7 +2317,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="cli-busca" placeholder="🔍 Nome, CNPJ, cidade..." oninput="renderClientes()">
+        <input id="cli-busca" placeholder="🔍 Nome, CNPJ, cidade..." oninput="_debRender('renderClientes')">
         <select id="cli-filtro-seg" onchange="renderClientes()">
           <option value="">Todos os segmentos</option>
           <option>Varejo</option><option>Distribuidor</option><option>Atacado</option>
@@ -2357,7 +2357,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="ind-busca" placeholder="🔍 Nome, CNPJ, contato..." oninput="renderIndustrias()">
+        <input id="ind-busca" placeholder="🔍 Nome, CNPJ, contato..." oninput="_debRender('renderIndustrias')">
         <select id="ind-filtro-status" onchange="renderIndustrias()">
           <option value="">Ativo + Inativo</option>
           <option value="Ativo">Apenas ativas</option>
@@ -2384,7 +2384,7 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="search-bar">
-        <input id="prod-busca" placeholder="🔍 Código, descrição, categoria..." oninput="renderProdutos()">
+        <input id="prod-busca" placeholder="🔍 Código, descrição, categoria..." oninput="_debRender('renderProdutos')">
         <select id="prod-ind-filtro" onchange="renderProdutos()">
           <option value="">Todas as indústrias</option>
         </select>
@@ -2421,7 +2421,7 @@ tr:last-child td{border-bottom:none;}
       <div class="alert alert-warning">⚠️ Alterações nas regras recalculam automaticamente as comissões futuras. Comissões já recebidas não são afetadas.</div>
 
       <div class="search-bar">
-        <input id="regra-busca" placeholder="🔍 Indústria, rede, cliente, perfil, prazo..." oninput="renderRegras()">
+        <input id="regra-busca" placeholder="🔍 Indústria, rede, cliente, perfil, prazo..." oninput="_debRender('renderRegras')">
         <select id="regra-filtro-ind" onchange="renderRegras()">
           <option value="">Todas as indústrias</option>
         </select>
@@ -3440,10 +3440,6 @@ tr:last-child td{border-bottom:none;}
           <option value="">— Sem rede (cliente independente) —</option>
         </select>
       </div>
-      <div class="form-group"><label>Conta corrente agrupada em <span style="font-weight:400;text-transform:none;color:#999">(se as unidades somam numa conta só)</span></label>
-        <input id="c-ccGrupo" placeholder="Ex: DPC — deixe vazio se a conta é só deste cliente" list="lista-cc-grupos">
-        <datalist id="lista-cc-grupos"></datalist>
-      </div>
       <div class="form-group"><label>Status</label>
         <select id="c-status"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select>
       </div>
@@ -3701,7 +3697,7 @@ tr:last-child td{border-bottom:none;}
       <div class="si-sec" style="margin:8px 0">Lançamentos salvos <span id="si-l-count" style="font-weight:400;color:#888"></span></div>
       <div class="si-lista-ctrl">
         <select id="si-l-ano" onchange="renderSellInLista()"></select>
-        <input id="si-l-busca" placeholder="Buscar cliente ou indústria" oninput="renderSellInLista()">
+        <input id="si-l-busca" placeholder="Buscar cliente ou indústria" oninput="_debRender('renderSellInLista')">
         <button class="btn btn-info btn-sm" onclick="exportarSellInHist()">📤 Exportar lançamentos</button>
       </div>
     </div>
@@ -4486,7 +4482,6 @@ const perfilLabels = {
    PERMISSÕES POR USUÁRIO
 ══════════════════════════ */
 const TODOS_MODULOS = [
-  {key:'conta-corrente', label:'Conta Corrente',           icone:'🏦'},
   {key:'crm',            label:'CRM (Clientes/Indústrias)',icone:'🤝'},
   {key:'tarefas',        label:'Tarefas',                  icone:'✅'},
   {key:'atas',           label:'Atas de Reunião',          icone:'📝'},
@@ -4521,11 +4516,11 @@ function defaultPerms(perfil) {
   // Retorna objeto { modKey: 'editar'|'ver'|'nenhum' }
   const allEdit = Object.fromEntries(TODOS_MODULOS.map(m=>[m.key,'editar']));
   const map = {
-    diretoria:    { 'conta-corrente':'editar', 'crm':'editar', 'tarefas':'editar', 'atas':'editar',...allEdit},
-    admin:        { 'conta-corrente':'editar', 'crm':'editar', 'tarefas':'editar', 'atas':'editar',...allEdit},
+    diretoria:    { 'crm':'editar', 'tarefas':'editar', 'atas':'editar',...allEdit},
+    admin:        { 'crm':'editar', 'tarefas':'editar', 'atas':'editar',...allEdit},
     financeiro: {
       // chave mestra do card Financeiro
-      'conta-corrente':'ver', 'tarefas':'editar', 'atas':'ver',
+      'tarefas':'editar', 'atas':'ver',
       dashboard:'ver', faturamento:'editar', nfcompare:'ver',
       saldo:'ver', comissoes:'editar', fatmensal:'ver', tratativas:'editar',
       metas:'ver', relatorios:'ver', clientes:'ver', analise:'ver',
@@ -4534,7 +4529,7 @@ function defaultPerms(perfil) {
       regras:'nenhum', usuarios:'nenhum', configuracoes:'nenhum',
     },
     comercial: {
-      // SEM 'financeiro' e SEM 'conta-corrente' — o comercial não vê dinheiro.
+      // SEM 'financeiro' — o comercial não vê dinheiro.
       'tarefas':'editar', 'atas':'editar', 'crm':'editar',
       dashboard:'ver', orcamentos:'editar', pedidos:'editar', faturamento:'ver',
       nfcompare:'ver', fatmensal:'ver', sellinout:'editar', metas:'ver',
@@ -4617,7 +4612,8 @@ function ciclarNivel(userId, modKey) {
 /* ══════════════════════════
    HELPERS
 ══════════════════════════ */
-const fmt = n => Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const _fmtBRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});   // v50: criado uma vez só
+const fmt = n => _fmtBRL.format(Number(n||0));
 const fmtN = n => Number(n||0).toFixed(2).replace('.',',');
 // Aceita vírgula OU ponto como decimal: "1,75" → 1.75 / "1.75" → 1.75 / "1.750,00" → 1750
 const parsePrecoBR = v => {
@@ -4842,7 +4838,7 @@ function _mixExpandir(arr) {
    num aparelho não volte à vida vindo da cópia do outro.                    */
 var _COLECOES_MESCLAVEIS = ['pedidos','orcamentos','comissoes_data','comissoesExtras','clientes','industrias',
   'redes','logisticaData','tratativas','bonificacoesData','metasData','tarefasData',
-  'atasData','contaCorrenteData','sellInHist'];
+  'atasData','sellInHist'];
 
 window._tomb = window._tomb || {};   // {colecao: {chave: timestampDaExclusao}}
 var _snapReg = null;                 // retrato da última gravação, para detectar mudanças
@@ -4862,7 +4858,6 @@ function _colGet(n){
     case 'metasData': return typeof metasData!=='undefined'?metasData:null;
     case 'tarefasData': return typeof tarefasData!=='undefined'?tarefasData:null;
     case 'atasData': return typeof atasData!=='undefined'?atasData:null;
-    case 'contaCorrenteData': return typeof contaCorrenteData!=='undefined'?contaCorrenteData:null;
     case 'sellInHist': return typeof sellInHist!=='undefined'?sellInHist:null;
   }
   return null;
@@ -4882,7 +4877,6 @@ function _colSet(n, v){
     case 'metasData': metasData=v; return;
     case 'tarefasData': tarefasData=v; return;
     case 'atasData': atasData=v; return;
-    case 'contaCorrenteData': contaCorrenteData=v; return;
     case 'sellInHist': sellInHist=v; return;
   }
 }
@@ -4941,7 +4935,13 @@ function _marcarAlteracoes(){
 }
 
 /* Lápides com mais de 120 dias não são mais necessárias. */
+/* v50 — Conta Corrente foi excluída: remove restos de dados antigos */
+function _limparRestosCC(){
+  try { if(window._tomb) delete window._tomb.contaCorrenteData; } catch(e) {}
+  try { (typeof clientes!=='undefined'?clientes:[]).forEach(function(c){ if(c && 'ccGrupo' in c) delete c.ccGrupo; }); } catch(e) {}
+}
 function _podarTombs(){
+  _limparRestosCC();
   var limite = Date.now() - 120*24*60*60*1000;
   Object.keys(window._tomb||{}).forEach(function(col){
     var m = window._tomb[col];
@@ -5044,51 +5044,76 @@ function _bannerPersistencia(msg) {
     + 'padding:6px 10px;font-weight:700;cursor:pointer;flex-shrink:0">🩺 Diagnóstico</button>';
 }
 
+/* v50 — DESEMPENHO DO SALVAMENTO
+   Antes: CADA alteração comprimia a base inteira (LZ, lento em base grande),
+   gravava, e depois descomprimia + relia tudo para conferir — tudo na tela
+   principal, travando o sistema por segundos.
+   Agora: (1) várias alterações seguidas viram UMA gravação (agrupa em 300 ms);
+   (2) a compressão roda num processo separado (Web Worker), sem travar a tela;
+   (3) a conferência compara o texto gravado, sem descomprimir.
+   Ao fechar/ocultar a página, qualquer gravação pendente é feita na hora.   */
+var _svTimer = null, _svPendente = false, _svSeq = 0, _svSeqGravado = 0;
+var _lzWorker = null, _lzWorkerOk = null, _svUltSaldoUsos = null;
+function _lzObterWorker() {
+  if (_lzWorkerOk === false) return null;
+  if (_lzWorker) return _lzWorker;
+  try {
+    var src = (document.getElementById('lzstring-src') || {}).textContent || '';
+    if (!src || typeof Worker === 'undefined' || typeof Blob === 'undefined') { _lzWorkerOk = false; return null; }
+    var code = src + '\n;onmessage=function(e){var z;try{z="\\u0001LZ"+LZString.compressToUTF16(e.data.txt);}catch(err){z=null;}postMessage({seq:e.data.seq,z:z});};';
+    var url = URL.createObjectURL(new Blob([code], {type:'application/javascript'}));
+    _lzWorker = new Worker(url);
+    _lzWorker.onmessage = function(e) {
+      var job = _lzJobs[e.data.seq]; delete _lzJobs[e.data.seq];
+      if (!job) return;
+      if (e.data.seq < _svSeqGravado) return;            // já existe gravação mais nova
+      _gravarPacoteLocal(e.data.z || _comprimirPacote(job.payload), job.payload, job.ts, e.data.seq);
+    };
+    _lzWorker.onerror = function(ev) {
+      console.warn('[GestCom] worker de compressão indisponível — usando modo direto.', ev && ev.message);
+      _lzWorkerOk = false; try { _lzWorker.terminate(); } catch(_) {}
+      _lzWorker = null;
+      var jobs = _lzJobs; _lzJobs = {};
+      var seqs = Object.keys(jobs).map(Number).sort(function(a,b){return b-a;});
+      if (seqs.length && seqs[0] >= _svSeqGravado) { var j = jobs[seqs[0]]; _gravarPacoteLocal(_comprimirPacote(j.payload), j.payload, j.ts, seqs[0]); }
+    };
+    _lzWorkerOk = true;
+    return _lzWorker;
+  } catch(e) { _lzWorkerOk = false; return null; }
+}
+var _lzJobs = {};
+
+/* Chamado por todo o sistema a cada alteração: só agenda. */
 function _salvarLocal() {
-  var _tsAgora = Date.now();
-  var payload;
-  try { _marcarAlteracoes(); } catch(e) { console.warn('[GestCom] marcação de alterações:', e.message); }
+  _svPendente = true;
+  clearTimeout(_svTimer);
+  _svTimer = setTimeout(function(){ _salvarLocalAgora(false); }, 300);
+}
+/* Grava imediatamente (sem esperar), comprimindo na própria tela. */
+function _flushSalvarLocal() {
+  var temJobNoWorker = Object.keys(_lzJobs).length > 0;
+  if (_svPendente || temJobNoWorker) { clearTimeout(_svTimer); _salvarLocalAgora(true); }
+}
+(function(){
+  function aoSair(){ try { _flushSalvarLocal(); } catch(e) {} }
+  window.addEventListener('pagehide', aoSair);
+  window.addEventListener('beforeunload', aoSair);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') aoSair(); });
+})();
+
+function _gravarPacoteLocal(_grav, payload, _tsAgora, seq) {
+  if (seq < _svSeqGravado) return;
+  _svSeqGravado = seq;
   try {
-    payload = JSON.stringify({
-      pedidos, orcamentos, orcamentosExcluidos, clientes, industrias, redes, comissoes_data,
-      comissoesExtras,
-      logisticaData, sellOutData, sellInHist, metasData, regrasComerciais, tratativas,
-      PRODUTOS_CAT, mixProdutos: _mixComprimir(mixProdutos), bonificacoesData, usuarios, userPerms,
-      configSistema, auditLog, saldoUsosData: (window.saldoUsosData||[]),
-      ctrlSaldosData, ctrlSaldosHistorico,
-      tarefasData, atasData, setoresCustom, contaCorrenteData, ccContas, ccContasCadastradas,
-      modulosConfig, modulosCustom, userAcoes,
-      _tomb: (window._tomb||{}),
-      _ts: _tsAgora
-    });
-  } catch(e) {
-    window._diagSalvar.ok = false;
-    window._diagSalvar.erro = 'Falha ao preparar os dados: ' + e.message;
-    _bannerPersistencia('⚠️ ERRO AO PREPARAR OS DADOS — nada foi gravado neste navegador.');
-    console.warn('[GestCom] Falha ao serializar:', e);
-    return;
-  }
-  try {
-    /* v29.2 — GRAVAÇÃO COMPRIMIDA
-       O navegador reserva ~5 MB por site e conta cada caractere como 2 bytes:
-       na prática cabiam só ~2,5 milhões de caracteres. A base já passava disso
-       e TODA gravação era recusada. Comprimindo (LZ), os mesmos dados ocupam
-       cerca de 5% do espaço — e ainda sobra folga para anos de lançamentos. */
-    var _grav = _comprimirPacote(payload);
     try {
       localStorage.setItem(_CHAVE_DADOS, _grav);
     } catch(_e1) {
-      /* Espaço ainda ocupado pela base ANTIGA sem compressão (até ~5 MB).
-         Ela já foi lida para a memória no início da sessão, então pode sair:
-         libera o espaço e tenta gravar de novo. */
       try { localStorage.removeItem('gestcom_dados'); } catch(_) {}
       localStorage.setItem(_CHAVE_DADOS, _grav);
     }
-    try { localStorage.removeItem('gestcom_dados'); } catch(_) {}   // cópia antiga não é mais necessária
-    // ── Conferência: relê e descomprime o que acabou de ser gravado ──
-    var _back = _lerPacoteLocalRaw();
-    if (!_back) throw new Error('a leitura de conferência voltou vazia');
-    if (JSON.parse(_back)._ts !== _tsAgora) throw new Error('o dado relido não confere com o gravado');
+    try { localStorage.removeItem('gestcom_dados'); } catch(_) {}
+    // Conferência barata: o que está gravado é exatamente o que mandamos gravar?
+    if (localStorage.getItem(_CHAVE_DADOS) !== _grav) throw new Error('o dado relido não confere com o gravado');
     window._diagSalvar.ok        = true;
     window._diagSalvar.ts        = _tsAgora;
     window._diagSalvar.bytes     = payload.length;
@@ -5110,6 +5135,50 @@ function _salvarLocal() {
       + ' Envie para a nuvem ou exporte antes de fechar a página.');
     console.warn('[GestCom] Falha ao salvar local:', e);
   }
+}
+
+function _salvarLocalAgora(sincrono) {
+  _svPendente = false; _svTimer = null;
+  var _tsAgora = Date.now();
+  var payload;
+  try { _marcarAlteracoes(); } catch(e) { console.warn('[GestCom] marcação de alterações:', e.message); }
+  try {
+    payload = JSON.stringify({
+      pedidos, orcamentos, orcamentosExcluidos, clientes, industrias, redes, comissoes_data,
+      comissoesExtras,
+      logisticaData, sellOutData, sellInHist, metasData, regrasComerciais, tratativas,
+      PRODUTOS_CAT, mixProdutos: _mixComprimir(mixProdutos), bonificacoesData, usuarios, userPerms,
+      configSistema, auditLog, saldoUsosData: (window.saldoUsosData||[]),
+      ctrlSaldosData, ctrlSaldosHistorico,
+      tarefasData, atasData, setoresCustom,
+      modulosConfig, modulosCustom, userAcoes,
+      _tomb: (window._tomb||{}),
+      _ts: _tsAgora
+    });
+  } catch(e) {
+    window._diagSalvar.ok = false;
+    window._diagSalvar.erro = 'Falha ao preparar os dados: ' + e.message;
+    _bannerPersistencia('⚠️ ERRO AO PREPARAR OS DADOS — nada foi gravado neste navegador.');
+    console.warn('[GestCom] Falha ao serializar:', e);
+    return;
+  }
+  var seq = ++_svSeq;
+  // Cópia avulsa de saldoUsosData (lida no carregamento) — só regrava se mudou
+  try {
+    if (window.saldoUsosData && window.saldoUsosData.length > 0) {
+      var _su = JSON.stringify(window.saldoUsosData);
+      if (_su !== _svUltSaldoUsos) { localStorage.setItem('gestcom_saldousos', _su); _svUltSaldoUsos = _su; }
+    }
+  } catch(e) { console.warn('[GestCom] localStorage cheio:', e.message); }
+  var w = (!sincrono && _lzOk()) ? _lzObterWorker() : null;
+  if (w) {
+    _lzJobs[seq] = {payload: payload, ts: _tsAgora};
+    try { w.postMessage({seq: seq, txt: payload}); return; }
+    catch(e) { delete _lzJobs[seq]; }
+  }
+  // modo direto (fechando a página, ou navegador sem worker)
+  for (var k in _lzJobs) delete _lzJobs[k];
+  _gravarPacoteLocal(_comprimirPacote(payload), payload, _tsAgora, seq);
 }
 function _carregarLocal() {
   try {
@@ -5147,9 +5216,6 @@ function _carregarLocal() {
         industria: Array.isArray(d.setoresCustom.industria) ? d.setoresCustom.industria : []
       };
     }
-    if(Array.isArray(d.contaCorrenteData)) contaCorrenteData = d.contaCorrenteData;
-    if(Array.isArray(d.ccContas))          ccContas          = d.ccContas;
-    if(d.ccContasCadastradas && typeof d.ccContasCadastradas==='object') ccContasCadastradas = d.ccContasCadastradas;
     if(d.modulosConfig && typeof d.modulosConfig==='object') modulosConfig = d.modulosConfig;
     if(Array.isArray(d.modulosCustom))     modulosCustom     = d.modulosCustom;
     if(d.userAcoes && typeof d.userAcoes==='object') userAcoes = d.userAcoes;
@@ -6073,20 +6139,33 @@ function renderPedidos() {
   const _totPed = list.filter(p=>!p.excluido).reduce((s,p)=>s+(parseFloat(p.total)||0),0);
   if(el('ped-kpi-total')) el('ped-kpi-total').textContent = fmt(_totPed);
   if(el('ped-kpi-total-sub')) el('ped-kpi-total-sub').textContent = list.length+(list.length===1?' pedido':' pedidos')+(busca||filtSt||filtInd||filtTipo||filtMes?' (filtrados)':'');
-  // Paginação — 50 por página
-  window._pedPag = window._pedPag || 1;
-  const _ppSize = 50;
-  const _ppTotal = list.length;
-  const _ppPages = Math.max(1, Math.ceil(_ppTotal / _ppSize));
-  window._pedPag = Math.min(window._pedPag, _ppPages);
-  const listShow = list.slice((window._pedPag-1)*_ppSize, window._pedPag*_ppSize);
+  /* v51 — mesmo esquema da Logística: mostra os 300 pedidos mais recentes
+     (fim da lista, mesma ordem); os mais antigos aparecem pelo botão do topo.
+     Busca, filtros e o total acima continuam valendo para todos os pedidos. */
+  /* v52 — ordem: mais novos primeiro (pela data do pedido); mesma data → o lançado por último vem antes */
+  const _pedChaveData = d => {
+    if(!d) return '';
+    if(d.includes('/')) { const pt=d.split('/'); return (pt[2]||'')+'-'+(pt[1]||'').padStart(2,'0')+'-'+(pt[0]||'').padStart(2,'0'); }
+    return d;
+  };
+  const _pedOrdem = new Map(); pedidos.forEach((p,i) => _pedOrdem.set(p, i));
+  list.sort((a,b) => {
+    const da = _pedChaveData(a.data), db = _pedChaveData(b.data);
+    if(da !== db) return da < db ? 1 : -1;
+    return _pedOrdem.get(b) - _pedOrdem.get(a);
+  });
+  window._pedLimite = window._pedLimite || 300;
+  const _pedOcultos = Math.max(0, list.length - window._pedLimite);
+  const listShow = _pedOcultos > 0 ? list.slice(0, window._pedLimite) : list;
   const _ppEl = el('ped-pag-ctrl');
-  if(_ppEl) _ppEl.innerHTML = _ppTotal <= _ppSize ? '' :
-    `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:12px;color:var(--cinza-texto)">
-      <span>${_ppTotal} pedidos · Pág. ${window._pedPag}/${_ppPages}</span>
-      <button class="btn btn-outline btn-xs" onclick="window._pedPag=Math.max(1,window._pedPag-1);renderPedidos()" ${window._pedPag<=1?'disabled':''}>‹ Anterior</button>
-      <button class="btn btn-outline btn-xs" onclick="window._pedPag=Math.min(${_ppPages},window._pedPag+1);renderPedidos()" ${window._pedPag>=_ppPages?'disabled':''}>Próxima ›</button>
-    </div>`;
+  if(_ppEl) _ppEl.innerHTML = '';
+  const _pedBtnMais = _pedOcultos > 0
+    ? `<tr><td colspan="12" style="text-align:center;padding:10px;background:#fafafa">
+         <span style="font-size:12px;color:#888;margin-right:10px">${_pedOcultos} pedido(s) mais antigo(s) abaixo, ocultos para não travar a tela</span>
+         <button class="btn btn-outline btn-xs" onclick="window._pedLimite+=500;renderPedidos()">Mostrar mais 500</button>
+         <button class="btn btn-outline btn-xs" onclick="window._pedLimite=1e9;renderPedidos()">Mostrar todos</button>
+       </td></tr>`
+    : '';
 
   tbody.innerHTML = listShow.length===0 ? `<tr><td colspan="12" style="text-align:center;color:#aaa;padding:20px">Nenhum pedido encontrado</td></tr>` :
   listShow.map(p=>{
@@ -6129,7 +6208,7 @@ function renderPedidos() {
       </div>
     </td>
   </tr>`;
-  }).join('');
+  }).join('') + _pedBtnMais;
 }
 
 function excluirPedido(id) {
@@ -8787,11 +8866,12 @@ function renderComissoes() {
   const filtSt   = (el('com-filtro-status')||{}).value||'';
   const filtMes  = (el('com-filtro-mes-prev')||{}).value||'';
   const tbody    = el('com-tbody'); if(!tbody) return;
+  const _pedPorId = new Map(); pedidos.forEach(p => { if(!_pedPorId.has(p.id)) _pedPorId.set(p.id, p); });   // v50
 
   let list = comissoes_data.filter(c=>{
     if(c.excluido) return false; // oculta comissões vinculadas a pedidos excluídos
     if(busca) {
-      const pedVincFilt = pedidos.find(p=>p.id===c.pedido);
+      const pedVincFilt = _pedPorId.get(c.pedido);
       const nfNumFilt   = (pedVincFilt?.nf?.numero||'').toLowerCase();
       const pedIdFilt   = (c.pedido||'').toLowerCase();
       if(!c.cliente.toLowerCase().includes(busca) &&
@@ -8891,7 +8971,7 @@ function renderComissoes() {
           difClass = 'amarelo';
         }
 
-        const pedVinc = pedidos.find(p=>p.id===c.pedido);
+        const pedVinc = _pedPorId.get(c.pedido);
         const nfNum = pedVinc?.nf?.numero || '—';
         return `<tr>
           <td style="text-align:center"><input type="checkbox" class="com-check" value="${c.id}" ${window._comSelecionadas&&window._comSelecionadas.has(c.id)?'checked':''} onclick="onComCheck()"></td>
@@ -11168,17 +11248,6 @@ const IMPORT_COLS = {
     {key:'precoUnit', label:'Preço Unitário',     req:false, hint:'Se vazio, busca no catálogo'},
     {key:'total',     label:'Total Item',         req:false, hint:'Se vazio, calcula: Preço × Qtd × (1 - Desc%)'},
   ],
-  cc: [
-    {key:'cliente',   label:'Cliente',       req:true,  hint:'Nome do cliente'},
-    {key:'valor',     label:'Valor',         req:true,  hint:'Sempre positivo (ex: 1.500,00). O tipo define crédito/débito'},
-    {key:'data',      label:'Data',          req:false, hint:'DD/MM/AAAA (padrão: hoje)'},
-    {key:'industria', label:'Indústria',     req:false},
-    {key:'tipo',      label:'Tipo',          req:false, hint:'credito (+) · debito (−) · bonificacao (+) · saldo_inicial'},
-    {key:'acao',      label:'Ação',          req:false},
-    {key:'acordo',    label:'Acordo',        req:false},
-    {key:'mesRef',    label:'Mês Ref.',      req:false, hint:'Ex: 03/2026'},
-    {key:'descricao', label:'Descrição',     req:false},
-  ],
   crm: [
     {key:'tipo',     label:'Tipo',        req:true,  hint:'Cliente ou Indústria'},
     {key:'empresa',  label:'Empresa',     req:true,  hint:'Nome / razão social — repita em cada linha da mesma empresa'},
@@ -11258,7 +11327,7 @@ function importarCadastro(tipo, modoLacunas) {
   importTipo = tipo;
   _importModoLacunas = !!modoLacunas && (tipo === 'clientes' || tipo === 'industrias');
   const titulos = {clientes:'Clientes',industrias:'Indústrias',produtos:'Produtos',pedido:'Pedidos',orcamento:'Orçamentos',
-                   cc:'Conta Corrente',crm:'CRM (Clientes, Indústrias e Responsáveis)'};
+                   crm:'CRM (Clientes, Indústrias e Responsáveis)'};
   el('import-modal-titulo').textContent = 'Importar ' + (titulos[tipo]||tipo);
   el('import-preview').style.display = 'none';
   el('import-file-name').textContent = '.xlsx, .xls, .csv, .pdf, .xml — máx. 10MB';
@@ -12257,14 +12326,6 @@ function confirmarImport() {
     confirmarImportCRM(); return;
   }
 
-  // Rota para módulos Financeiro (CR/CP/CB/CC)
-  if(importTipo === 'cc') {
-    if(!importDados || importDados.length === 0) { toast('Nenhum dado para importar.','error'); return; }
-    if(typeof confirmarImportContaCorrente !== 'function') {
-      toast('Importação de Conta Corrente indisponível nesta versão.','error'); return;
-    }
-    confirmarImportContaCorrente(); return;
-  }
 
   if(!importDados || importDados.length === 0) {
     toast('Nenhum dado para importar.','error'); return;
@@ -12289,7 +12350,7 @@ function confirmarImport() {
         (row.cnpj && c.cnpj && row.cnpj.replace(/\D/g,'') === c.cnpj.replace(/\D/g,'')));
       const statusValido = row.status && ['Ativo','Inativo'].includes(row.status);
       const obj = {
-        ...(existente || {}), // preserva campos não presentes na planilha (ccGrupo, contatos, setores, histórico...)
+        ...(existente || {}), // preserva campos não presentes na planilha (contatos, setores, histórico...)
         id: existente ? existente.id : ('CLI-' + String(Date.now()+adicionados).slice(-5)),
         nome: _importModoLacunas && existente ? existente.nome : nome,
         fantasia: _mp(row.fantasia, existente?.fantasia),
@@ -12836,15 +12897,13 @@ function confirmarImportCRM() {
 function baixarModeloImport() {
   const cols = IMPORT_COLS[importTipo];
   if(!cols) { toast('Modelo não disponível para este tipo.','error'); return; }
-  const titulos = {clientes:'Clientes',industrias:'Industrias',produtos:'Produtos',pedido:'Pedidos',
-                   cc:'Conta_Corrente',crm:'CRM_Completo'};
+  const titulos = {clientes:'Clientes',industrias:'Industrias',produtos:'Produtos',pedido:'Pedidos', crm:'CRM_Completo'};
   const wb = XLSX.utils.book_new();
   const header = cols.map(c => c.label + (c.req?' *':''));
   const exemplo = {
     clientes: ['Farmácia Central', 'Farmácia Central', '12.345.678/0001-90', '123.456.789.012', 'Varejo', 'Rua Exemplo, 123 - Sala 4', 'Centro', 'São Paulo, SP', '01000-000', '28D', 'João Silva', 'joao@farmaciacentral.com', '(11) 99999-9999', 'Ativo', ''],
     industrias: ['LABOTRAT', 'Laboratório Tratamento Ltda', '98.765.432/0001-10', '7', 'Faturamento', 'Ana Lima', 'ana@labotrat.com', '(11) 3333-4444', 'Ativo', ''],
     produtos: ['ZAL-001', '7891234560012', 'Shampoo Hidratação 300ml', 'ZALIKE', 'Shampoo', '18.00', '12.00', '14.50', '18.00', '0156mg', '0156sp', '0156', '', '', '', '', '', '7891234560013', '7891234560012', '7891234560011', '', '', '', '', '', 'distribuidor,atacado,varejo', 'UN', 'Ativo', ''],
-    cc: ['Farmácia Central', '1.200,00', '01/03/2026', 'ZALIKE', 'debito', 'Acordo comercial', 'ACD-001', '03/2026', 'Verba de ação'],
     crm: [
       // Tipo    | Empresa           | CNPJ                 | Fantasia/Razão            | Segmento | Rede/Grupo | Endereço             | Bairro   | Cidade/UF       | CEP        | Prazo | %Com | Setor                       | Responsável   | E-mail                           | Telefone          | Obs
       ['Cliente',  'Farmácia Central', '12.345.678/0001-90', 'Farmacentral',             'Varejo', 'Rede Vida', 'Rua Exemplo, 123',   'Centro',  'São Paulo, SP', '01000-000', '28D', '',   'Comercial',                  'Maria Souza',  'maria@farmaciacentral.com',      '(11) 98888-7777', 'Cliente desde 2020'],
@@ -13418,7 +13477,7 @@ function novoCliente() {
   _cliEditId = null;
   popularSelectsDinamicos();
   el('cli-modal-titulo').textContent = 'Novo Cliente / Filial';
-  ['c-nome','c-fantasia','c-cnpj','c-ie','c-endereco','c-bairro','c-cidade','c-cep','c-prazo','c-contato','c-email','c-telefone','c-obs','c-ccGrupo'].forEach(id=>{ if(el(id)) el(id).value=''; });
+  ['c-nome','c-fantasia','c-cnpj','c-ie','c-endereco','c-bairro','c-cidade','c-cep','c-prazo','c-contato','c-email','c-telefone','c-obs'].forEach(id=>{ if(el(id)) el(id).value=''; });
   if(el('c-segmento')) el('c-segmento').value='';
   if(el('c-status'))   el('c-status').value='Ativo';
   if(el('c-rede'))     el('c-rede').value='';
@@ -13447,8 +13506,6 @@ function editarCliente(id) {
   el('c-status').value    = c.status    || 'Ativo';
   el('c-obs').value       = c.obs       || '';
   if(el('c-rede'))        el('c-rede').value = c.rede || '';
-  if(el('c-ccGrupo'))     el('c-ccGrupo').value = c.ccGrupo || '';
-  _ccPopularDatalistGrupos();
   if(typeof carregarSetores === 'function') carregarSetores(c, 'cliente');
   openModal('modal-cliente');
 }
@@ -13474,7 +13531,6 @@ function salvarCliente() {
     status:    el('c-status').value || 'Ativo',
     obs:       el('c-obs').value.trim(),
     rede:      el('c-rede') ? el('c-rede').value : '',
-    ccGrupo:   el('c-ccGrupo') ? el('c-ccGrupo').value.trim() : '',
     contatos:  (typeof coletarSetores === 'function') ? coletarSetores('cliente') : {},
     historicoContatos: _cliEditId ? ((clientes.find(c=>c.id===_cliEditId)||{}).historicoContatos || []) : [],
   };
@@ -14181,7 +14237,7 @@ function fazerLogin() {
         ()=>renderDashboard(), ()=>renderLogistica(), ()=>renderSaldo(),
         ()=>renderComissoes(), ()=>renderFaturamento(), ()=>popularSelectsDinamicos()
       ];
-      renders.forEach(fn => { try { fn(); } catch(e) { console.warn('Render error:', e); } });
+      _renderEmEtapas(renders);   // v50: uma tela por vez, sem congelar
 
       try {
         const tsEl = document.getElementById('sync-ts');
@@ -14512,13 +14568,17 @@ function renderLogistica() {
   const pedElegiveis = pedidos.filter(p => !p.excluido);
 
   // Migração automática: cria entradas APENAS para pedidos sem registro — NUNCA sobrescreve existente
+  // v50: índice por pedId (antes: busca na lista inteira para cada pedido)
+  const _logIdx = new Map();
+  logisticaData.forEach((l, i) => { if(!_logIdx.has(l.pedId)) _logIdx.set(l.pedId, i); });
   pedElegiveis.forEach(p => {
-    const idx = logisticaData.findIndex(l => l.pedId === p.id);
+    const idx = _logIdx.has(p.id) ? _logIdx.get(p.id) : -1;
     if(idx < 0) {
       // Cria entrada nova apenas se não existia
       const statusInicial = (p.nf && ['Faturado total','Expedido','Agendado','Entregue'].includes(p.status)) ? 'Faturado' : 'Pedido Digitado';
       logisticaData.push({pedId:p.id, cliente:p.cliente, industria:p.industria,
         data:p.data, previsao:'', dataEntrega:'', statusLog: statusInicial, obs:''});
+      _logIdx.set(p.id, logisticaData.length - 1);
     } else {
       // Atualiza APENAS cliente/indústria/data (não toca statusLog, previsão, etc.)
       logisticaData[idx].cliente = p.cliente;
@@ -14529,7 +14589,7 @@ function renderLogistica() {
 
   // Monta lista combinando pedido + dados logísticos salvos
   let list = pedElegiveis.map(p => {
-    const l = logisticaData.find(x => x.pedId === p.id) || {};
+    const l = (_logIdx.has(p.id) ? logisticaData[_logIdx.get(p.id)] : null) || {};
     return {
       pedId:             p.id,
       numPedidoCliente:  p.numPedidoCliente || '',
@@ -14640,6 +14700,32 @@ function renderLogistica() {
 
   const inStyle = "padding:4px 7px;border:1.5px solid var(--cinza-medio);border-radius:5px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;";
 
+  /* v50 — desenhar milhares de linhas (cada uma com campos editáveis) travava a tela.
+     Mostra os 300 mais recentes (fim da lista, mesma ordem de antes);
+     os mais antigos aparecem ao clicar no botão do topo. Filtros/busca seguem valendo para tudo. */
+  /* v53 — mesma ordem de Pedidos: mais novos primeiro (data do pedido); mesma data → lançado por último antes */
+  const _logChaveData = d => {
+    if(!d) return '';
+    if(d.includes('/')) { const pt=d.split('/'); return (pt[2]||'')+'-'+(pt[1]||'').padStart(2,'0')+'-'+(pt[0]||'').padStart(2,'0'); }
+    return d;
+  };
+  const _logOrdem = new Map(); pedidos.forEach((p,i) => _logOrdem.set(p.id, i));
+  list.sort((a,b) => {
+    const da = _logChaveData(a.data), db = _logChaveData(b.data);
+    if(da !== db) return da < db ? 1 : -1;
+    return (_logOrdem.get(b.pedId)||0) - (_logOrdem.get(a.pedId)||0);
+  });
+  window._logLimite = window._logLimite || 300;
+  const _logOcultos = Math.max(0, list.length - window._logLimite);
+  const _logBtnMais = _logOcultos > 0
+    ? `<tr><td colspan="11" style="text-align:center;padding:10px;background:#fafafa">
+         <span style="font-size:12px;color:#888;margin-right:10px">${_logOcultos} pedido(s) mais antigo(s) abaixo, ocultos para não travar a tela</span>
+         <button class="btn btn-outline btn-xs" onclick="window._logLimite+=500;renderLogistica()">Mostrar mais 500</button>
+         <button class="btn btn-outline btn-xs" onclick="window._logLimite=1e9;renderLogistica()">Mostrar todos</button>
+       </td></tr>`
+    : '';
+  if(_logOcultos > 0) list = list.slice(0, window._logLimite);
+
   tbody.innerHTML = list.map(l=>{
     const optsHtml = statusOpts.map(s=>
       `<option value="${s}" ${l.statusLog===s?'selected':''}>${s}</option>`
@@ -14714,7 +14800,7 @@ function renderLogistica() {
           onblur="this.style.borderColor='var(--cinza-medio)';logSalvarCampo('${l.pedId}','obs',this.value)">
       </td>
     </tr>`;
-  }).join('');
+  }).join('') + _logBtnMais;
 }
 
 // Salva um campo individual da logística inline
@@ -17416,6 +17502,25 @@ function firebaseDesconectar() {
   try { localStorage.removeItem('gestcom_rtdb'); } catch(e){}
 }
 
+// v50: mesma lista de coletarDadosParaSync, mas sem cópia profunda (vai direto para JSON)
+function _coletarDadosRaso() {
+  return {
+    pedidos, orcamentos, orcamentosExcluidos: (orcamentosExcluidos||[]), clientes, industrias, redes,
+    comissoes_data, comissoesExtras: (typeof comissoesExtras!=='undefined'?comissoesExtras:[]),
+    logisticaData, sellOutData, sellInHist: (typeof sellInHist!=='undefined'?sellInHist:[]),
+    metasData, regrasComerciais, tratativas, PRODUTOS_CAT, mixProdutos, bonificacoesData, usuarios,
+    userPerms, configSistema, saldoUsosData: (window.saldoUsosData||[]),
+    tarefasData: (typeof tarefasData!=='undefined'?tarefasData:[]),
+    atasData: (typeof atasData!=='undefined'?atasData:[]),
+    setoresCustom: (typeof setoresCustom!=='undefined'?setoresCustom:{cliente:[],industria:[]}),
+    modulosConfig: (typeof modulosConfig!=='undefined'?modulosConfig:{}),
+    modulosCustom: (typeof modulosCustom!=='undefined'?modulosCustom:[]),
+    userAcoes: (typeof userAcoes!=='undefined'?userAcoes:{}),
+    _tomb: (window._tomb||{}),
+    _ts: Date.now(),
+    _usuario: usuarioLogado?.login || 'sistema',
+  };
+}
 // ── Serializa todos os dados ──
 function coletarDadosParaSync() {
   return {
@@ -17441,13 +17546,10 @@ function coletarDadosParaSync() {
     userPerms:      JSON.parse(JSON.stringify(userPerms)),
     configSistema:  JSON.parse(JSON.stringify(configSistema)),
     saldoUsosData:  JSON.parse(JSON.stringify(window.saldoUsosData||[])),
-    // ─── Módulos novos: Tarefas, Atas, CRM, Conta Corrente, Financeiro ───
+    // ─── Módulos novos: Tarefas, Atas, CRM, Financeiro ───
     tarefasData:        JSON.parse(JSON.stringify(typeof tarefasData!=='undefined'?tarefasData:[])),
     atasData:           JSON.parse(JSON.stringify(typeof atasData!=='undefined'?atasData:[])),
     setoresCustom:      JSON.parse(JSON.stringify(typeof setoresCustom!=='undefined'?setoresCustom:{cliente:[],industria:[]})),
-    contaCorrenteData:  JSON.parse(JSON.stringify(typeof contaCorrenteData!=='undefined'?contaCorrenteData:[])),
-    ccContas:           JSON.parse(JSON.stringify(typeof ccContas!=='undefined'?ccContas:[])),
-    ccContasCadastradas:JSON.parse(JSON.stringify(typeof ccContasCadastradas!=='undefined'?ccContasCadastradas:{})),
     modulosConfig:      JSON.parse(JSON.stringify(typeof modulosConfig!=='undefined'?modulosConfig:{})),
     modulosCustom:      JSON.parse(JSON.stringify(typeof modulosCustom!=='undefined'?modulosCustom:[])),
     userAcoes:          JSON.parse(JSON.stringify(typeof userAcoes!=='undefined'?userAcoes:{})),
@@ -17457,8 +17559,27 @@ function coletarDadosParaSync() {
   };
 }
 
+/* v50 — busca enquanto digita: espera ~¼ s sem teclar antes de redesenhar a tela */
+function _debRender(nome){
+  clearTimeout(_debRender['t_'+nome]);
+  _debRender['t_'+nome] = setTimeout(function(){ try { (window[nome]||function(){})(); } catch(e){ console.warn(nome, e); } }, 250);
+}
+/* v50 — executa uma lista de redesenhos um por vez, devolvendo o controle
+   ao navegador entre eles (cliques e digitação continuam respondendo).
+   Se uma nova lista chegar antes de terminar, a anterior é descartada. */
+var _reGen = 0;
+function _renderEmEtapas(fns) {
+  var gen = ++_reGen, i = 0;
+  (function passo(){
+    if (gen !== _reGen || i >= fns.length) return;
+    var fn = fns[i++];
+    try { fn(); } catch(e) { console.warn('Render error:', e); }
+    setTimeout(passo, 0);
+  })();
+}
 function aplicarDadosDaNuvem(dados, silencioso=false, forcado=false) {
   if(!dados) return;
+  try { if(_svPendente) { clearTimeout(_svTimer); _salvarLocalAgora(false); } } catch(e) {}
   // Só bloqueia pelo timestamp se for polling automático (não forçado)
   if(!forcado && dados._ts && dados._ts <= (_rtdbLastTs||0)) return;
   /* v29.2 — TRAVA CONTRA SOBRESCRITA POR CÓPIA ANTIGA
@@ -17500,7 +17621,7 @@ function aplicarDadosDaNuvem(dados, silencioso=false, forcado=false) {
   if(Array.isArray(dados.tratativas)) tratativas = dados.tratativas.map(t=>({notas:[],...t}));
   if(Array.isArray(dados.mixProdutos)) mixProdutos = dados.mixProdutos;
   if(Array.isArray(dados.bonificacoesData)) bonificacoesData = dados.bonificacoesData;
-  // ─── Módulos novos: Tarefas, Atas, CRM, Conta Corrente, Financeiro ───
+  // ─── Módulos novos: Tarefas, Atas, CRM, Financeiro ───
   if(Array.isArray(dados.tarefasData)) tarefasData = dados.tarefasData;
   if(Array.isArray(dados.atasData)) atasData = dados.atasData;
   if(dados.setoresCustom && typeof dados.setoresCustom==='object'){
@@ -17509,9 +17630,6 @@ function aplicarDadosDaNuvem(dados, silencioso=false, forcado=false) {
       industria: Array.isArray(dados.setoresCustom.industria) ? dados.setoresCustom.industria : []
     };
   }
-  if(Array.isArray(dados.contaCorrenteData)) contaCorrenteData = dados.contaCorrenteData;
-  if(Array.isArray(dados.ccContas)) ccContas = dados.ccContas;
-  if(dados.ccContasCadastradas && typeof dados.ccContasCadastradas==='object') ccContasCadastradas = dados.ccContasCadastradas;
   if(dados.modulosConfig && typeof dados.modulosConfig==='object') modulosConfig = dados.modulosConfig;
   if(Array.isArray(dados.modulosCustom)) modulosCustom = dados.modulosCustom;
   if(dados.userAcoes && typeof dados.userAcoes==='object') userAcoes = dados.userAcoes;
@@ -17533,10 +17651,10 @@ const _loginAtual = usuarioLogado?.login;
   try { _resetSnapshot(); } catch(e) {}
   try { if(_purgarDemo()) _salvarLocal(); } catch(e) { console.warn('[GestCom] limpeza demo:', e.message); }
   if(!silencioso) {
-    ['renderPedidos','renderFaturamento','renderComissoes','renderSaldo','renderLogistica',
+    _renderEmEtapas(['renderPedidos','renderFaturamento','renderComissoes','renderSaldo','renderLogistica',
      'renderDashboard','renderClientes','renderIndustrias','renderRedes','renderOrcamentos',
      'renderMix','popularSelectsDinamicos','atualizarBadgeTratativas'
-    ].forEach(fn=>{try{window[fn]&&window[fn]();}catch(e){}});
+    ].map(fn=>function(){ window[fn]&&window[fn](); }));
   }
 }
 // Guarda a assinatura do último envio bem-sucedido (conteúdo, ignorando _ts).
@@ -17544,16 +17662,19 @@ const _loginAtual = usuarioLogado?.login;
 var _rtdbLastPushSig = null;
 async function syncPush(silencioso=false){
   if(!configSync.conectado||!configSync.dbUrl) return;
+  // v50: carimba alterações/exclusões ainda agendadas antes de montar o envio
+  try { if(_svPendente) { clearTimeout(_svTimer); _salvarLocalAgora(false); } } catch(e) {}
   try{
-    const dados=coletarDadosParaSync();
-    // Assinatura do conteúdo, ignorando campos voláteis (_ts muda sempre).
-    const _sig = JSON.stringify(dados, (k,v)=> (k==='_ts'||k==='_usuario')?undefined:v);
+    const dados=_coletarDadosRaso();
+    // v50: assinatura e corpo saem de UMA serialização (antes eram cópias profundas + 2 serializações)
+    const {_ts:_tsEnv, _usuario:_usrEnv, ...semVolateis} = dados;
+    const _sig = JSON.stringify(semVolateis);
     if(_sig === _rtdbLastPushSig){
       // Nada mudou de verdade — não reenvia a base. Economia direta de banda.
       if(!silencioso){syncLog('Sem alterações — envio dispensado','info');feedbackFb('Já sincronizado','info');}
       return;
     }
-    const res=await fetch(rtdbUrl('gestcom/dados'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+    const res=await fetch(rtdbUrl('gestcom/dados'),{method:'PUT',headers:{'Content-Type':'application/json'},body:_sig.slice(0,-1)+',"_ts":'+_tsEnv+',"_usuario":'+JSON.stringify(_usrEnv)+'}'});
     if(!res.ok)throw new Error('HTTP '+res.status);
     _rtdbLastPushSig = _sig;
     _rtdbLastTs=dados._ts;
@@ -17629,7 +17750,7 @@ function syncAgora(){syncPull();}
 async function syncResetCloud(){if(!confirm('Apagar nuvem e enviar dados locais?'))return;await syncPush(false);toast('Nuvem resetada!');}
 async function tentarReconexaoAuto(){if(configSync.dbUrl&&!configSync.conectado){try{await firebaseConectar();}catch(e){}}}
 (function(){try{const _rawSU=localStorage.getItem('gestcom_saldousos');if(_rawSU)window.saldoUsosData=JSON.parse(_rawSU);}catch(e){}try{if(typeof _carregarLocal==='function'&&_carregarLocal()){try{popularSelectsDinamicos();}catch(e){}try{renderDashboard();}catch(e){}}}catch(e){}})();
-pedidos.filter(p=>!p.excluido).forEach(p=>{if(!logisticaData.find(l=>l.pedId===p.id))logisticaData.push({pedId:p.id,cliente:p.cliente,industria:p.industria,data:p.data,previsao:'',dataEntrega:'',statusLog:'Pedido Digitado',obs:''}); });
+(function(){const _jaLog=new Set(logisticaData.map(l=>l.pedId));pedidos.filter(p=>!p.excluido).forEach(p=>{if(!_jaLog.has(p.id)){_jaLog.add(p.id);logisticaData.push({pedId:p.id,cliente:p.cliente,industria:p.industria,data:p.data,previsao:'',dataEntrega:'',statusLog:'Pedido Digitado',obs:''});} });})();
 try{migrarStatusV30();}catch(e){}
 try{const ts=document.getElementById('sync-ts');if(ts)ts.textContent='Sistema ativo · '+new Date().toLocaleString('pt-BR');}catch(e){}
 try{atualizarBadgeTratativas();}catch(e){}
@@ -19167,11 +19288,7 @@ window._renderSellInOutV3 = function() {
     window._salvarLocal = function() {
       // Chama original primeiro
       try {
-        origSalvar.apply(this, arguments);
-        // Salva saldoUsosData separadamente (pode crescer muito)
-        if (window.saldoUsosData && window.saldoUsosData.length > 0) {
-          try{ localStorage.setItem('gestcom_saldousos', JSON.stringify(window.saldoUsosData)); } catch(e){ console.warn('[GestCom] localStorage cheio:', e.message); }
-        }
+        origSalvar.apply(this, arguments);   // v50: saldoUsosData é gravado dentro do salvamento agendado
       } catch(e) { console.warn('[v5] save error', e); }
     };
   }
@@ -21005,18 +21122,13 @@ window.addEventListener('appinstalled', function() {
 
 
 /* ═══════════════════════════════════════════════════════════
-   MÓDULOS: CRM · Financeiro · Tarefas · Atas · Conta Corrente
+   MÓDULOS: CRM · Financeiro · Tarefas · Atas
    (trazido do v29)
    ═══════════════════════════════════════════════════════════ */
 
 let tarefasData = [];
 let atasData = [];
-let contaCorrenteData = [];
 let setoresCustom = { cliente: [], industria: [] };
-let ccContas = [];
-let ccContasCadastradas = {};
-let ccRedeSel = null;
-var ccContaSel = null;
 let modulosConfig = {};
 let modulosCustom = [];
 let userAcoes = {};
@@ -21044,7 +21156,7 @@ var SETORES_INDUSTRIA = [
   {key:'logistica',  label:'Logística'}
 ];
 var _crmSelecionados = {};
-const MODULOS_TELA_PROPRIA = new Set(['tarefas','atas','conta-corrente','crm']);
+const MODULOS_TELA_PROPRIA = new Set(['tarefas','atas','crm']);
 /* ═══════════════════════════════════════════════════════════════
    FIX DE SEGURANÇA — cards do launcher
    BUG: o card abria se o usuário tivesse acesso a QUALQUER sub-módulo
@@ -21062,9 +21174,6 @@ const LAUNCHER_MODULOS = [
     // Comercial não tem chave própria: libera por qualquer módulo comercial de fato.
     chavesQualquer:['pedidos','orcamentos','faturamento','nfcompare','tratativas','logistica','dashboard'],
     subModulos:['pedidos','orcamentos','bonificacoes','logistica','faturamento','nfcompare','tratativas','saldo','comissoes','fatmensal','sellinout','metas','dashboard'] },
-  { key:'conta-corrente',  label:'Conta Corrente',   icon:'🔄', grupo:'conta-corrente',
-    chaveMestra:'conta-corrente',
-    subModulos:['conta-corrente'] },
   { key:'tarefas',         label:'Tarefas',          icon:'✅', grupo:'tarefas',
     chaveMestra:'tarefas',
     subModulos:['tarefas'] },
@@ -21099,7 +21208,6 @@ const LAUNCHER_PAINEL_DESTINO = {
   atas:            'atas',
   clientes:        'clientes-crm',
   crm:             'crm',
-  'conta-corrente':'conta-corrente',
   relatorios:      'relatorios',
   analise:         'analise',
   administracao:   'configuracoes',
@@ -21118,7 +21226,6 @@ var _tarAnexosTmp = [];
 var _tarDragId = null;
 var _tarComentId = null;
 var _ataConvId = null;
-let _ccEditId = null;
 var _relAbaAtiva = 'detalhe';
 
 function _acoesDoNivel(nivel) {
@@ -21304,10 +21411,6 @@ function renderRelHistorico() {
     comissoes_data.filter(function(c){return !c.excluido && _relNoMes(c.data||c.dataPrev||'');}).forEach(function(c){
       comMap[c.cliente]=(comMap[c.cliente]||0)+c.valor;
     });
-    var ccMap = {};
-    contaCorrenteData.forEach(function(c){
-      ccMap[c.cliente]=(ccMap[c.cliente]||0)+(c.tipo==='credito'?c.valor:-c.valor);
-    });
 
     var list = clientes.filter(function(c){
       if(busca&&!(c.nome||'').toLowerCase().includes(busca)&&!(c.cnpj||'').includes(busca)&&!(c.cidade||'').toLowerCase().includes(busca)) return false;
@@ -21360,7 +21463,6 @@ function renderRelHistorico() {
     list.forEach(function(c){
       var dados=cliMap[c.nome]||{pedidos:[],totalComprado:0,ultimaCompra:''};
       var com=comMap[c.nome]||0;
-      var cc=ccMap[c.nome]||0;
       var npeds=dados.pedidos.length;
       var ultC=dados.ultimaCompra?dados.ultimaCompra.split('-').reverse().join('/'):'—';
       var diasSem=dados.ultimaCompra?Math.floor((new Date()-new Date(dados.ultimaCompra))/(864e5)):999;
@@ -21376,7 +21478,6 @@ function renderRelHistorico() {
         '<td style="text-align:center;font-weight:700">'+npeds+'</td>'+
         '<td class="bold" style="color:var(--verde)">'+fmt(dados.totalComprado)+'</td>'+
         '<td style="color:var(--azul)">'+fmt(com)+'</td>'+
-        '<td style="color:'+(cc>=0?'var(--verde)':'var(--vermelho)')+'">'+fmt(cc)+'</td>'+
         '<td><span class="badge '+stBadge+'">'+esc(c.status||'—')+'</span></td>'+
         '<td></td>';
       var tdA=tr.cells[tr.cells.length-1];
@@ -21570,15 +21671,14 @@ function exportarRelatorioExcel() {
     var wb = XLSX.utils.book_new();
     // Aba 1: Detalhe por Cliente
     var rows1 = [['DETALHE POR CLIENTE — COMERCIAL TRÊS VALES'],[''],
-      ['Cliente','Rede','Segmento','Últ. Compra','Pedidos','Total Comprado','Comissão','Saldo CC','Status']];
+      ['Cliente','Rede','Segmento','Últ. Compra','Pedidos','Total Comprado','Comissão','Status']];
     clientes.forEach(function(c){
       var pCli = pedidos.filter(function(p){return !p.excluido&&p.cliente===c.nome&&p.nf;});
       var total = pCli.reduce(function(s,p){return s+(p.nf?p.nf.liquida||0:0);},0);
       if(total===0) return;
       var ultC = pCli.reduce(function(m,p){return (!m||p.data>m)?p.data:m;},'');
       var com = comissoes_data.filter(function(x){return !x.excluido&&x.cliente===c.nome;}).reduce(function(s,x){return s+(x.valor||0);},0);
-      var cc = contaCorrenteData.filter(function(x){return x.cliente===c.nome;}).reduce(function(s,x){return s+(x.tipo==='credito'?x.valor:-x.valor);},0);
-      rows1.push([c.nome,c.rede||'',c.segmento||'',ultC,pCli.length,total,com,cc,c.status]);
+      rows1.push([c.nome,c.rede||'',c.segmento||'',ultC,pCli.length,total,com,c.status]);
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows1), 'Detalhe Cliente');
     // Aba 2: Por Indústria
@@ -21707,7 +21807,7 @@ function _entrarNoModulo() {
   var ls = document.getElementById('launcher-screen');
   if(ls) { ls.style.display = 'none'; ls.classList.add('hidden'); }
 
-  // 4. Módulos com tela própria (tarefas, atas, conta-corrente)
+  // 4. Módulos com tela própria (tarefas, atas)
   if(MODULOS_TELA_PROPRIA && MODULOS_TELA_PROPRIA.has(modKey)) {
     document.querySelectorAll('.modulo-screen').forEach(function(s){ s.classList.remove('open'); });
     var tela = document.getElementById('modulo-' + modKey);
@@ -21718,10 +21818,6 @@ function _entrarNoModulo() {
       if(modKey === 'crm') {
         if(typeof renderCRMClientes === 'function') renderCRMClientes();
         if(typeof renderCRMIndustrias === 'function') renderCRMIndustrias();
-      }
-      if(modKey === 'conta-corrente') {
-        if(typeof popularSelectsCC === 'function') popularSelectsCC();
-        if(typeof ccVoltarLista === 'function') setTimeout(function(){ ccVoltarLista(); }, 100);
       }
     }
   } else {
@@ -21813,10 +21909,6 @@ function abrirModuloSeparado(key) {
     popularSelectAtaParticipantes();
     renderAtas();
     _atualizarBadgeModuloAtas();
-  } else if(key === 'conta-corrente') {
-    popularSelectsCC();
-    ccVoltarLista();
-    _atualizarBadgeModuloCC();
   } else if(key === 'crm') {
     renderCRMClientes();
     renderCRMIndustrias();
@@ -21851,16 +21943,6 @@ function _atualizarBadgeModuloAtas() {
   const n = atasVisiveis().filter(a => a.status === 'Agendada').length;
   const b = document.getElementById('mod-ata-badge');
   if(b) b.textContent = n + ' agendada' + (n !== 1 ? 's' : '');
-}
-
-function _atualizarBadgeModuloCC() {
-  let total = 0;
-  contaCorrenteData.forEach(x => {
-    if(x.tipo === 'credito') total += x.valor;
-    else total -= x.valor;
-  });
-  const b = document.getElementById('mod-cc-badge');
-  if(b) b.textContent = 'Saldo ' + fmt(total);
 }
 
 function hoje() {
@@ -23238,1068 +23320,6 @@ function exportarAtasExcel() {
   XLSX.writeFile(wb, 'Atas_GestCom.xlsx');
 }
 
-function _ccGrupo(nomeCliente) {
-  // Retorna a chave de agrupamento: se tiver rede, usa a rede; senão o nome exato
-  const cli = clientes.find(c => c.nome === nomeCliente);
-  return (cli && cli.rede && cli.rede.trim()) ? cli.rede.trim() : nomeCliente;
-}
-
-function _ccEhCredito(tipo) {
-  // Crédito e Bonificação = positivo (verde); Débito = negativo (vermelho)
-  return tipo === 'credito' || tipo === 'bonificacao';
-}
-
-function _ccValorSinalizado(mov) {
-  // Retorna o valor com sinal: crédito positivo, débito/bonificação negativo
-  return _ccEhCredito(mov.tipo) ? (mov.valor || 0) : -(mov.valor || 0);
-}
-
-function _ccSaldoPorGrupo() {
-  // Retorna mapa: grupoKey → { saldo, creditos, debitos, bonificacoes, movs, clientes }
-  const map = {};
-  contaCorrenteData.filter(m => !m.excluido).forEach(function(m) {
-    const grp = _ccGrupo(m.cliente);
-    const ind = m.industria || '';
-    const key = grp + '|||' + ind;
-    if (!map[key]) map[key] = {
-      grupo: grp, industria: ind,
-      creditos: 0, debitos: 0, bonificacoes: 0,
-      saldo: 0, movs: [], clientes: new Set()
-    };
-    const g = map[key];
-    g.movs.push(m);
-    g.clientes.add(m.cliente);
-    if (_ccEhCredito(m.tipo)) {
-      g.creditos += (m.valor || 0);
-    } else {
-      g.debitos += (m.valor || 0);
-      if (m.tipo === 'bonificacao') g.bonificacoes += (m.valor || 0);
-    }
-    g.saldo = g.creditos - g.debitos;
-  });
-  return map;
-}
-
-function _ccAtualizarKPIs() {
-  let totalCred = 0, totalDeb = 0;
-  const grupos = new Set();
-  contaCorrenteData.filter(m => !m.excluido).forEach(m => {
-    if (_ccEhCredito(m.tipo)) totalCred += (m.valor || 0);
-    else totalDeb += (m.valor || 0);
-    grupos.add(_ccGrupo(m.cliente));
-  });
-  const saldo = totalCred - totalDeb;
-  const el2 = id => document.getElementById(id);
-  if (el2('cc-kpi-creditos')) el2('cc-kpi-creditos').textContent = fmt(totalCred);
-  if (el2('cc-kpi-debitos'))  el2('cc-kpi-debitos').textContent  = fmt(totalDeb);
-  if (el2('cc-kpi-saldo'))    el2('cc-kpi-saldo').textContent    = fmt(saldo);
-  if (el2('cc-kpi-clientes')) el2('cc-kpi-clientes').textContent = grupos.size;
-  // Badge no topbar
-  const badge = el2('mod-cc-badge');
-  if (badge) {
-    badge.textContent = 'Saldo ' + fmt(saldo);
-    badge.style.color = saldo >= 0 ? 'var(--verde)' : 'var(--vermelho)';
-  }
-}
-
-function _ccChave(cli, ind) { return (cli||'') + '|||' + (ind||''); }
-
-function _ccTodasContas() {
-  var mapa = {};
-  (typeof ccContas !== 'undefined' ? ccContas : []).forEach(function(c){
-    mapa[_ccChave(c.cliente, c.industria)] = {cliente:c.cliente, industria:c.industria, saldoInicial:c.saldoInicial||0};
-  });
-  contaCorrenteData.forEach(function(m){
-    if (m.excluido) return;
-    var k = _ccChave(m.cliente, m.industria);
-    if (!mapa[k]) mapa[k] = {cliente:m.cliente, industria:m.industria, saldoInicial:0};
-  });
-  return Object.keys(mapa).map(function(k){ return mapa[k]; });
-}
-
-function _ccMovsDaConta(cli, ind) {
-  return contaCorrenteData.filter(function(m){
-    return !m.excluido && (m.cliente||'') === (cli||'') && (m.industria||'') === (ind||'');
-  });
-}
-
-function _ccSaldoConta(cli, ind, saldoInicial) {
-  var s = saldoInicial || 0;
-  _ccMovsDaConta(cli, ind).forEach(function(m){ s += (m.valor||0); });
-  return s;
-}
-
-function ccRenderLista() {
-  var div = el('cc-lista-contas'); if (!div) return;
-  var todas = _ccTodasContas();
-  var busca = (el('cc-l-busca') && el('cc-l-busca').value || '').toLowerCase();
-  var fCli = (el('cc-l-cliente') && el('cc-l-cliente').value) || '';
-  var fInd = (el('cc-l-industria') && el('cc-l-industria').value) || '';
-  var fSaldo = (el('cc-l-saldo') && el('cc-l-saldo').value) || '';
-
-  // popular filtros
-  var selC = el('cc-l-cliente');
-  if (selC) {
-    var at = selC.value;
-    var cls = []; todas.forEach(function(c){ if(c.cliente && cls.indexOf(c.cliente)<0) cls.push(c.cliente); });
-    selC.innerHTML = '<option value="">Todos os clientes</option>' + cls.sort().map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
-    if (at) selC.value = at;
-  }
-  var selI = el('cc-l-industria');
-  if (selI) {
-    var at2 = selI.value;
-    var ins = []; todas.forEach(function(c){ if(c.industria && ins.indexOf(c.industria)<0) ins.push(c.industria); });
-    selI.innerHTML = '<option value="">Todas as indústrias</option>' + ins.sort().map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
-    if (at2) selI.value = at2;
-  }
-
-  var lista = todas.map(function(c){
-    c.saldo = _ccSaldoConta(c.cliente, c.industria, c.saldoInicial);
-    c.qtd = _ccMovsDaConta(c.cliente, c.industria).length;
-    return c;
-  }).filter(function(c){
-    if (fCli && c.cliente !== fCli) return false;
-    if (fInd && c.industria !== fInd) return false;
-    if (fSaldo === 'dev'  && c.saldo >= 0) return false;
-    if (fSaldo === 'cred' && c.saldo <= 0) return false;
-    if (fSaldo === 'zero' && Math.abs(c.saldo) > 0.005) return false;
-    if (busca && !((c.cliente||'')+' '+(c.industria||'')).toLowerCase().includes(busca)) return false;
-    return true;
-  }).sort(function(a,b){
-    var r = (a.cliente||'').localeCompare(b.cliente||'');
-    return r !== 0 ? r : (a.industria||'').localeCompare(b.industria||'');
-  });
-
-  var cont = el('cc-l-contador');
-  if (cont) cont.textContent = lista.length + ' de ' + todas.length + ' conta(s)';
-
-  if (lista.length === 0) {
-    div.innerHTML = '<div class="card" style="text-align:center;color:#aaa;padding:34px">Nenhuma conta corrente. Clique em <strong>+ Nova conta</strong> para cadastrar quem tem conta.</div>';
-    return;
-  }
-
-  div.innerHTML = '<div class="card" style="padding:0;overflow:hidden">' + lista.map(function(c){
-    var cor = Math.abs(c.saldo) < 0.005 ? 'var(--cinza-escuro)' : (c.saldo < 0 ? 'var(--vermelho)' : 'var(--verde)');
-    var tag = Math.abs(c.saldo) < 0.005
-      ? '<span class="badge badge-cinza" style="font-size:9px">zerado</span>'
-      : (c.saldo < 0 ? '<span class="badge badge-vermelho" style="font-size:9px">a pagar</span>'
-                     : '<span class="badge badge-verde" style="font-size:9px">crédito</span>');
-    var jc = JSON.stringify(c.cliente).replace(/"/g,'&quot;');
-    var ji = JSON.stringify(c.industria).replace(/"/g,'&quot;');
-    return '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #f0ede6">' +
-      '<div style="flex:1;min-width:0;cursor:pointer" onclick="ccAbrirConta(' + jc + ',' + ji + ')">' +
-        '<div style="font-size:13.5px;font-weight:600">' + esc(c.cliente) + ' <span style="color:#bbb;font-weight:400">·</span> <span class="tag">' + esc(c.industria||'—') + '</span></div>' +
-        '<div style="font-size:11px;color:#888;margin-top:2px">' + c.qtd + ' lançamento(s)</div>' +
-      '</div>' +
-      '<div style="text-align:right;cursor:pointer" onclick="ccAbrirConta(' + jc + ',' + ji + ')">' +
-        '<div class="gc-val" style="font-size:15px;font-weight:700;color:' + cor + '">' + fmt(c.saldo) + '</div>' +
-        '<div style="margin-top:2px">' + tag + '</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:4px">' +
-        '<button class="btn btn-danger btn-xs" onclick="ccLancarDireto(' + jc + ',' + ji + ',\'debito\')" title="Lançar débito nesta conta">Débito</button>' +
-        '<button class="btn btn-success btn-xs" onclick="ccLancarDireto(' + jc + ',' + ji + ',\'credito\')" title="Lançar crédito nesta conta">Crédito</button>' +
-        '<button class="btn btn-outline btn-xs" onclick="ccRenomearTitular(' + jc + ',' + ji + ')" title="Corrigir titular da conta">✏️</button>' +
-        '<button class="btn btn-danger btn-xs" onclick="ccExcluirConta(' + jc + ',' + ji + ')" title="Excluir conta">🗑️</button>' +
-      '</div>' +
-    '</div>';
-  }).join('') + '</div>';
-}
-
-function ccAbrirConta(cli, ind) {
-  ccContaSel = {cliente:cli, industria:ind};
-  if (el('cc-tela-lista')) el('cc-tela-lista').style.display = 'none';
-  if (el('cc-tela-extrato')) el('cc-tela-extrato').style.display = '';
-  ['cc-e-busca'].forEach(function(i){ if(el(i)) el(i).value=''; });
-  ccRenderExtrato();
-}
-
-function ccVoltarLista() {
-  ccContaSel = null;
-  if (el('cc-tela-extrato')) el('cc-tela-extrato').style.display = 'none';
-  if (el('cc-tela-lista')) el('cc-tela-lista').style.display = '';
-  ccRenderLista();
-}
-
-function ccRenderExtrato() {
-  if (!ccContaSel) return;
-  var cli = ccContaSel.cliente, ind = ccContaSel.industria;
-  var conta = (typeof ccContas !== 'undefined' ? ccContas : []).find(function(c){ return c.cliente===cli && c.industria===ind; });
-  var ini = (conta && conta.saldoInicial) || 0;
-  var movs = _ccMovsDaConta(cli, ind);
-
-  if (el('cc-e-titulo')) el('cc-e-titulo').textContent = cli + ' · ' + (ind||'—');
-  var filiais = {}; movs.forEach(function(m){ if(m.filial) filiais[m.filial]=1; });
-  var nf = Object.keys(filiais).length;
-  if (el('cc-e-sub')) el('cc-e-sub').textContent = movs.length + ' lançamento(s)' + (nf ? ' · ' + nf + ' filial(is) somam nesta conta' : '');
-
-  var deb = movs.filter(function(m){ return (m.valor||0) < 0; }).reduce(function(s,m){ return s + m.valor; }, 0);
-  var cred = movs.filter(function(m){ return (m.valor||0) > 0; }).reduce(function(s,m){ return s + m.valor; }, 0);
-  var saldo = ini + deb + cred;
-  if (el('cc-e-deb')) el('cc-e-deb').textContent = fmt(deb);
-  if (el('cc-e-cred')) el('cc-e-cred').textContent = fmt(cred);
-  var sEl = el('cc-e-saldo');
-  if (sEl) { sEl.textContent = fmt(saldo); sEl.style.color = Math.abs(saldo)<0.005 ? '' : (saldo<0 ? 'var(--vermelho)' : 'var(--verde)'); }
-  var tEl = el('cc-e-saldo-tag');
-  if (tEl) tEl.textContent = Math.abs(saldo)<0.005 ? 'zerado' : (saldo<0 ? 'a pagar ao cliente' : 'crédito com o cliente');
-  var cardS = el('cc-e-card-saldo');
-  if (cardS) cardS.className = 'kpi-card ' + (Math.abs(saldo)<0.005 ? '' : (saldo<0 ? 'kpi-vermelho' : 'kpi-verde'));
-
-  // popular filtros de tipo e mês
-  var selT = el('cc-e-tipo');
-  if (selT) {
-    var atT = selT.value;
-    var tp = []; movs.forEach(function(m){ if(m.tipo && tp.indexOf(m.tipo)<0) tp.push(m.tipo); });
-    selT.innerHTML = '<option value="">Todos os tipos</option>' + tp.sort().map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
-    if (atT) selT.value = atT;
-  }
-  var selM = el('cc-e-mes');
-  if (selM) {
-    var atM = selM.value;
-    var ms = []; movs.forEach(function(m){ if(m.mesRef && ms.indexOf(m.mesRef)<0) ms.push(m.mesRef); });
-    selM.innerHTML = '<option value="">Todos os meses</option>' + ms.sort().map(function(x){ return '<option value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('');
-    if (atM) selM.value = atM;
-  }
-
-  // saldo acumulado (do mais antigo para o mais recente)
-  var acc = ini;
-  movs.forEach(function(m){ acc += (m.valor||0); m.__sa = acc; });
-
-  var busca = (el('cc-e-busca') && el('cc-e-busca').value || '').toLowerCase();
-  var fT = (el('cc-e-tipo') && el('cc-e-tipo').value) || '';
-  var fM = (el('cc-e-mes') && el('cc-e-mes').value) || '';
-  var fN = (el('cc-e-nat') && el('cc-e-nat').value) || '';
-
-  var lista = movs.filter(function(m){
-    if (fT && m.tipo !== fT) return false;
-    if (fM && m.mesRef !== fM) return false;
-    if (fN === 'deb'  && (m.valor||0) >= 0) return false;
-    if (fN === 'cred' && (m.valor||0) <= 0) return false;
-    if (busca) {
-      var alvo = [(m.acordo||''),(m.descricao||''),(m.acao||''),(m.tipo||''),(m.filial||'')].join(' ').toLowerCase();
-      if (!alvo.includes(busca)) return false;
-    }
-    return true;
-  }).slice().reverse();
-
-  var tb = el('cc-e-tbody'); if (!tb) return;
-  if (lista.length === 0) {
-    tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#aaa;padding:24px">Nenhum lançamento.</td></tr>';
-  } else {
-    tb.innerHTML = lista.map(function(m){
-      var neg = (m.valor||0) < 0;
-      var cor = neg ? 'var(--vermelho)' : 'var(--verde)';
-      var sa = m.__sa || 0;
-      var corS = Math.abs(sa)<0.005 ? '#888' : (sa<0 ? 'var(--vermelho)' : 'var(--verde)');
-      var jid = JSON.stringify(m.id||'').replace(/"/g,'&quot;');
-      return '<tr>' +
-        '<td style="font-family:monospace;font-size:10.5px">' + esc(m.acordo||'—') + '</td>' +
-        '<td style="font-size:11px">' + esc(m.mesRef||'—') + '</td>' +
-        '<td style="font-size:11px">' + (m.tipo ? '<span class="badge badge-cinza" style="font-size:9px">'+esc(m.tipo)+'</span>' : '') + '</td>' +
-        '<td style="font-size:11px">' + esc(m.acao||'') + '</td>' +
-        '<td style="font-size:10.5px;color:#999">' + esc(m.filial||'') + '</td>' +
-        '<td style="font-size:11px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(m.descricao||'') + '">' + esc(m.descricao||'') + '</td>' +
-        '<td style="text-align:right;font-weight:700;color:' + cor + '">' + fmt(m.valor||0) + '</td>' +
-        '<td style="text-align:right;font-weight:600;color:' + corS + '">' + fmt(sa) + '</td>' +
-        '<td style="white-space:nowrap">' +
-          '<button class="btn btn-outline btn-xs" onclick="editarLancamentoCC(' + jid + ')" title="Editar">✏️</button>' +
-          '<button class="btn btn-danger btn-xs" onclick="excluirLancamentoCC(' + jid + ')" title="Excluir">🗑️</button>' +
-        '</td></tr>';
-    }).join('');
-  }
-  var rod = el('cc-e-rodape');
-  if (rod) rod.textContent = lista.length + ' de ' + movs.length + ' lançamento(s)' + (ini ? ' · saldo inicial ' + fmt(ini) : '') + ' · saldo calculado do mais antigo para o mais recente';
-}
-
-function _ccSugereGrupo(nome) {
-  var n = (nome||'').trim();
-  if (!n) return null;
-  for (var i=0; i<CC_GRUPOS_CONHECIDOS.length; i++) {
-    if (CC_GRUPOS_CONHECIDOS[i].teste.test(n)) return CC_GRUPOS_CONHECIDOS[i].grupo;
-  }
-  return null;
-}
-
-function ccAbrirAgrupamentos() {
-  var sugestoes = {};
-  (typeof clientes !== 'undefined' ? clientes : []).forEach(function(c){
-    if (c.excluido) return;
-    if ((c.rede||'').trim()) return;          // tem rede → não mexe
-    var g = (c.ccGrupo||'').trim() || _ccSugereGrupo(c.fantasia || c.nome);
-    if (!g) return;
-    if (!sugestoes[g]) sugestoes[g] = [];
-    sugestoes[g].push(c);
-  });
-  // só interessa grupo com 2+ unidades OU já configurado
-  var chaves = Object.keys(sugestoes).filter(function(g){
-    return sugestoes[g].length > 1 || sugestoes[g].some(function(c){ return (c.ccGrupo||'').trim(); });
-  }).sort();
-
-  var box = el('cag-lista');
-  if (box) {
-    if (chaves.length === 0) {
-      box.innerHTML = '<div style="color:#aaa;font-size:12.5px;padding:16px;text-align:center">Nenhum agrupamento sugerido. Todos os clientes avulsos têm conta individual.</div>';
-    } else {
-      box.innerHTML = chaves.map(function(g){
-        var lista = sugestoes[g];
-        var jaAplicado = lista.every(function(c){ return (c.ccGrupo||'').trim() === g; });
-        return '<div style="border:1.5px solid ' + (jaAplicado?'var(--verde)':'var(--cinza-medio)') + ';border-radius:8px;padding:11px 13px;margin-bottom:9px;background:' + (jaAplicado?'#f6fdf7':'#fff') + '">' +
-          '<div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">' +
-            '<input type="checkbox" id="cag-chk-' + esc(g) + '" ' + (jaAplicado?'checked':'checked') + ' style="width:15px;height:15px;accent-color:#F5C500">' +
-            '<strong style="font-size:13px">' + esc(g) + '</strong>' +
-            '<span class="badge badge-cinza" style="font-size:9px">' + lista.length + ' unidade(s) → 1 conta</span>' +
-            (jaAplicado ? '<span class="badge badge-verde" style="font-size:9px;margin-left:auto">já agrupado</span>' : '') +
-          '</div>' +
-          '<div style="font-size:11px;color:#666;padding-left:24px;line-height:1.7">' +
-            lista.map(function(c){ return '• ' + esc(c.fantasia || c.nome); }).join('<br>') +
-          '</div>' +
-        '</div>';
-      }).join('');
-      box.dataset.grupos = JSON.stringify(chaves);
-    }
-  }
-  openModal('modal-agrupar-cc');
-}
-
-function ccAplicarAgrupamentos() {
-  var box = el('cag-lista');
-  var chaves = [];
-  try { chaves = JSON.parse(box.dataset.grupos || '[]'); } catch(e) {}
-  var total = 0, gruposAplicados = 0;
-  chaves.forEach(function(g){
-    var chk = document.getElementById('cag-chk-' + g);
-    if (!chk || !chk.checked) return;
-    var n = 0;
-    (typeof clientes !== 'undefined' ? clientes : []).forEach(function(c){
-      if (c.excluido) return;
-      if ((c.rede||'').trim()) return;
-      var sug = (c.ccGrupo||'').trim() || _ccSugereGrupo(c.fantasia || c.nome);
-      if (sug === g) { c.ccGrupo = g; n++; }
-    });
-    if (n) { total += n; gruposAplicados++; }
-  });
-  if (total === 0) { toast('Nenhum grupo selecionado.', 'error'); return; }
-  try { addAudit((usuarioLogado||{}).login||'?', 'Agrupou conta corrente: ' + gruposAplicados + ' grupo(s), ' + total + ' cliente(s)', '🏦'); } catch(e) {}
-  try { _salvarLocal(); } catch(e) {}
-  closeModal('modal-agrupar-cc');
-  ccRenderLista();
-  toast(gruposAplicados + ' grupo(s) aplicado(s) — ' + total + ' cliente(s) agrupados.');
-}
-
-function ccLimparTudo() {
-  var perfil = (usuarioLogado||{}).perfil||'';
-  if (perfil !== 'admin' && perfil !== 'diretoria') {
-    toast('Apenas Administrador ou Diretoria pode limpar a conta corrente.', 'error'); return;
-  }
-  var nC = (typeof ccContas !== 'undefined' ? ccContas.length : 0);
-  var nM = contaCorrenteData.filter(function(m){ return !m.excluido; }).length;
-  if (nC === 0 && nM === 0) { toast('A conta corrente já está vazia.', 'info'); return; }
-
-  if (!confirm(
-    '⚠️ LIMPAR TODA A CONTA CORRENTE\n\n' +
-    'Serão apagados:\n' +
-    '  • ' + nC + ' conta(s)\n' +
-    '  • ' + nM + ' lançamento(s)\n\n' +
-    'Os outros módulos NÃO são afetados.\n' +
-    'Recomendo exportar antes, para ter um backup.\n\n' +
-    'Deseja continuar?'
-  )) return;
-
-  var txt = prompt('Confirmação final.\n\nPara apagar tudo, digite:  LIMPAR');
-  if (txt === null) return;
-  if ((txt||'').trim().toUpperCase() !== 'LIMPAR') { toast('Cancelado — texto não confere.', 'error'); return; }
-
-  contaCorrenteData = [];
-  if (typeof ccContas !== 'undefined') ccContas = [];
-  if (typeof ccContasCadastradas !== 'undefined') ccContasCadastradas = {};
-  ccContaSel = null;
-  try { addAudit((usuarioLogado||{}).login||'?', 'LIMPOU a conta corrente (' + nC + ' contas, ' + nM + ' lançamentos)', '🗑️'); } catch(e) {}
-  try { _salvarLocal(); } catch(e) {}
-  try { syncAutoSaveHook(); } catch(e) {}
-  ccVoltarLista();
-  toast('Conta corrente limpa. Pronta para importação.');
-}
-
-function ccRenomearTitular(cli, ind) {
-  var t = _ccTitulares();
-  var opcoes = t.redes.map(function(r){ return r + '  (rede)'; }).concat(t.avulsos);
-  var novo = prompt(
-    'Titular atual desta conta: "' + cli + '"\n\n' +
-    'Digite o nome do titular correto (rede ou cliente do cadastro).\n' +
-    'Todos os lançamentos desta conta passam para o novo titular.\n\n' +
-    'Titulares disponíveis:\n' + opcoes.join('\n'),
-    cli
-  );
-  if (novo === null) return;
-  novo = novo.replace(/\s*\(rede\)\s*$/,'').trim();
-  if (!novo || novo === cli) return;
-  var n = 0;
-  contaCorrenteData.forEach(function(m){
-    if (m.cliente === cli && m.industria === ind) { m.cliente = novo; n++; }
-  });
-  ccContas.forEach(function(c){ if (c.cliente === cli && c.industria === ind) c.cliente = novo; });
-  // se já existir conta com o novo titular, funde
-  var vistos = {};
-  ccContas = ccContas.filter(function(c){
-    var k = c.cliente + '|||' + c.industria;
-    if (vistos[k]) return false; vistos[k] = 1; return true;
-  });
-  try { addAudit((usuarioLogado||{}).login||'?', 'Conta corrente: titular "' + cli + '" → "' + novo + '" (' + ind + ')', '🏦'); } catch(e) {}
-  try { _salvarLocal(); } catch(e) {}
-  ccRenderLista();
-  toast('Titular alterado para "' + novo + '" — ' + n + ' lançamento(s).');
-}
-
-function ccExcluirConta(cli, ind) {
-  var movs = _ccMovsDaConta(cli, ind);
-  var perfil = (usuarioLogado||{}).perfil||'';
-  if (perfil !== 'admin' && perfil !== 'diretoria') {
-    if (typeof pode === 'function' && !pode('conta-corrente','excluir')) {
-      toast('Você não tem permissão para excluir contas.', 'error'); return;
-    }
-  }
-  if (!confirm('Excluir a conta corrente?\n\n' + cli + ' × ' + ind +
-      '\n' + movs.length + ' lançamento(s) serão excluídos junto.' +
-      '\nSaldo atual: ' + fmt(_ccSaldoConta(cli, ind, 0)) +
-      '\n\nEsta ação não pode ser desfeita.')) return;
-  contaCorrenteData = contaCorrenteData.filter(function(m){
-    return !((m.cliente||'') === cli && (m.industria||'') === ind);
-  });
-  ccContas = ccContas.filter(function(c){ return !(c.cliente === cli && c.industria === ind); });
-  try { addAudit((usuarioLogado||{}).login||'?', 'Excluiu conta corrente: ' + cli + ' × ' + ind + ' (' + movs.length + ' lanç.)', '🗑️'); } catch(e) {}
-  try { _salvarLocal(); } catch(e) {}
-  ccRenderLista();
-  toast('Conta excluída.');
-}
-
-function ccAbrirNovaConta() {
-  var selC = el('nc-cliente');
-  if (selC) selC.innerHTML = _ccOpcoesTitulares();
-  var selI = el('nc-industria');
-  if (selI) {
-    selI.innerHTML = '<option value="">Selecione...</option>' +
-      (typeof industrias !== 'undefined' ? industrias : []).map(function(i){ return '<option value="'+esc(i.nome)+'">'+esc(i.nome)+'</option>'; }).join('');
-  }
-  if (el('nc-saldo')) el('nc-saldo').value = '';
-  openModal('modal-nova-conta-cc');
-}
-
-function ccSalvarNovaConta() {
-  var cli = (el('nc-cliente')||{}).value || '';
-  var ind = (el('nc-industria')||{}).value || '';
-  var si = parsePrecoBR((el('nc-saldo')||{}).value || '0') || 0;
-  if (!cli || !ind) { toast('Escolha o cliente e a indústria.', 'error'); return; }
-  if (typeof ccContas === 'undefined') window.ccContas = [];
-  if (ccContas.some(function(c){ return c.cliente===cli && c.industria===ind; })) {
-    toast('Esta conta já existe.', 'error'); return;
-  }
-  ccContas.push({id:'CC'+Date.now(), cliente:cli, industria:ind, saldoInicial:si, criadaEm:hoje()});
-  try { addAudit((usuarioLogado||{}).login||'?', 'Abriu conta corrente: ' + cli + ' × ' + ind, '🏦'); } catch(e) {}
-  try { _salvarLocal(); } catch(e) {}
-  closeModal('modal-nova-conta-cc');
-  ccRenderLista();
-  toast('Conta corrente aberta: ' + cli + ' × ' + ind);
-}
-
-function ccExportarConta() {
-  if (!ccContaSel) return;
-  if (typeof exportarContaCorrenteExcel === 'function') exportarContaCorrenteExcel();
-}
-
-function ccImportarPlanilha() {
-  if (typeof importarCadastro === 'function') importarCadastro('cc');
-  else toast('Use a importação de saldos.', 'info');
-}
-
-function renderCCPorCliente() {
-  _ccAtualizarKPIs();
-  const div = document.getElementById('cc-por-cliente-list'); if (!div) return;
-
-  // Popular select indústria
-  const selInd = document.getElementById('cc-cli-ind-filtro');
-  if (selInd && selInd.options.length < 3) {
-    industrias.forEach(function(i) {
-      const opt = document.createElement('option');
-      opt.value = i.nome; opt.textContent = i.nome;
-      selInd.appendChild(opt);
-    });
-  }
-
-  const busca   = ((document.getElementById('cc-cli-busca') || {}).value || '').toLowerCase();
-  const indFilt = (document.getElementById('cc-cli-ind-filtro') || {}).value || '';
-  const saldoFilt = (document.getElementById('cc-cli-saldo-filtro') || {}).value || '';
-
-  const mapa = _ccSaldoPorGrupo();
-  let lista = Object.values(mapa).filter(function(g) {
-    if (busca && !g.grupo.toLowerCase().includes(busca) && !g.industria.toLowerCase().includes(busca)) return false;
-    if (indFilt && g.industria !== indFilt) return false;
-    if (saldoFilt === 'credor'  && g.saldo <= 0) return false;
-    if (saldoFilt === 'devedor' && g.saldo >= 0) return false;
-    if (saldoFilt === 'zerado'  && g.saldo !== 0) return false;
-    return true;
-  });
-  lista.sort((a, b) => a.grupo.localeCompare(b.grupo));
-
-  if (lista.length === 0) {
-    div.innerHTML = '<div class="card" style="text-align:center;color:#aaa;padding:30px">Nenhum lan&ccedil;amento encontrado. Clique em <strong>+ Novo Lan&ccedil;amento</strong> para come&ccedil;ar ou importe os saldos.</div>';
-    return;
-  }
-
-  div.innerHTML = lista.map(function(g) {
-    const isGrupo = g.clientes.size > 1 || (function() {
-      const primeiroCliente = [...g.clientes][0] || '';
-      const cli = clientes.find(c => c.nome === primeiroCliente);
-      return cli && cli.rede && cli.rede.trim() && cli.rede.trim() !== primeiroCliente;
-    })();
-
-    const saldoCor = g.saldo > 0 ? 'var(--verde)' : g.saldo < 0 ? 'var(--vermelho)' : 'var(--cinza-escuro)';
-    const saldoLabel = g.saldo > 0 ? 'credor' : g.saldo < 0 ? 'devedor' : 'zerado';
-
-    // Linhas do extrato ordenadas por data
-    const movOrdenados = [...g.movs].sort((a, b) => (a.data || '').localeCompare(b.data || ''));
-    // Calcular saldo acumulado
-    let saldoAcum = 0;
-    const rows = movOrdenados.map(function(m) {
-      saldoAcum += _ccValorSinalizado(m);
-      const tipoCls   = _ccEhCredito(m.tipo) ? 'badge-verde' : 'badge-vermelho';
-      const tipoLabel = m.tipo === 'credito' ? 'Cr&eacute;dito (+)' : m.tipo === 'bonificacao' ? 'Bonif. (auto)' : m.tipo === 'saldo_inicial' ? 'Saldo inicial' : 'D&eacute;bito (&minus;)';
-      const valCor    = _ccEhCredito(m.tipo) ? 'var(--verde)' : 'var(--vermelho)';
-      const valSinal  = _ccEhCredito(m.tipo) ? '+' : '&minus;';
-      const saldoAcumCor = saldoAcum >= 0 ? 'var(--verde)' : 'var(--vermelho)';
-      const origemChip = m.auto
-        ? '<span style="font-size:10px;color:var(--verde)">&#9889; Auto</span>'
-        : '<span style="font-size:10px;color:var(--cinza-escuro)">Manual</span>';
-      return '<tr>' +
-        '<td style="font-size:11px;font-family:monospace">' + esc(m.acordo || m.referencia || '—') + '</td>' +
-        '<td style="font-size:11px">' + (m.data || '—') + '</td>' +
-        '<td style="font-size:11px">' + esc(m.mesRef || '') + '</td>' +
-        '<td><span class="badge ' + tipoCls + '" style="font-size:10px">' + tipoLabel + '</span></td>' +
-        '<td style="font-size:11px">' + esc(m.acao || '') + '</td>' +
-        '<td style="font-size:11px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.descricao || '') + '</td>' +
-        '<td style="text-align:right;font-weight:700;color:' + valCor + '">' + valSinal + ' ' + fmt(m.valor || 0) + '</td>' +
-        '<td style="text-align:right;font-weight:600;color:' + saldoAcumCor + '">' + fmt(saldoAcum) + '</td>' +
-        '<td>' + origemChip + '</td>' +
-        '<td><button class="btn btn-outline btn-xs" data-ccid="' + m.id + '" onclick="editarLancamentoCC(this.dataset.ccid)">&#9999;&#65039;</button>' +
-        '<button class="btn btn-danger btn-xs" data-ccid="' + m.id + '" onclick="excluirLancamentoCC(this.dataset.ccid)">&#128465;</button></td>' +
-        '</tr>';
-    }).join('');
-
-    const clientesLabel = isGrupo
-      ? '<span style="font-size:11px;color:var(--cinza-escuro)">' + g.clientes.size + ' filiai(s) no grupo</span>'
-      : '';
-
-    return '<div class="card" style="margin-bottom:14px;padding:0;overflow:hidden">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--cinza-medio)">' +
-        '<div style="display:flex;align-items:center;gap:12px">' +
-          '<div style="width:40px;height:40px;border-radius:50%;background:var(--preto);color:var(--amarelo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0">' +
-            esc((g.grupo || '?')[0].toUpperCase()) + '</div>' +
-          '<div>' +
-            '<div style="font-weight:600;font-size:14px">' + esc(g.grupo) +
-              (isGrupo ? ' <span class="badge badge-cinza" style="font-size:10px">Grupo</span>' : '') + '</div>' +
-            '<div>' + clientesLabel + ' <span class="tag">' + esc(g.industria) + '</span></div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="display:flex;gap:24px;align-items:center">' +
-          '<div style="text-align:right"><div style="font-size:11px;color:var(--cinza-escuro)">Cr&eacute;ditos (+)</div><div style="font-weight:600;color:var(--verde)">' + fmt(g.creditos) + '</div></div>' +
-          '<div style="text-align:right"><div style="font-size:11px;color:var(--cinza-escuro)">D&eacute;bitos (&minus;)</div><div style="font-weight:600;color:var(--vermelho)">' + fmt(g.debitos) + '</div></div>' +
-          (g.bonificacoes > 0 ? '<div style="text-align:right"><div style="font-size:11px;color:var(--cinza-escuro)">Bonif. auto</div><div style="font-weight:600;color:var(--vermelho)">' + fmt(g.bonificacoes) + '</div></div>' : '') +
-          '<div style="text-align:right;border-left:1px solid var(--cinza-medio);padding-left:16px">' +
-            '<div style="font-size:11px;color:var(--cinza-escuro)">Saldo (' + saldoLabel + ')</div>' +
-            '<div style="font-size:18px;font-weight:700;color:' + saldoCor + '">' + fmt(g.saldo) + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="overflow-x:auto;padding:0">' +
-        '<table style="font-size:12px">' +
-          '<thead><tr><th>N&ordm; Acordo</th><th>Data</th><th>M&ecirc;s Ref.</th><th>Tipo</th><th>A&ccedil;&atilde;o</th><th>Descri&ccedil;&atilde;o</th><th style="text-align:right">Valor</th><th style="text-align:right">Saldo Acum.</th><th>Origem</th><th>A&ccedil;&otilde;es</th></tr></thead>' +
-          '<tbody>' + rows + '</tbody>' +
-        '</table>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-function abrirGerenciarIndCC() {
-  if (!ccRedeSel) { toast('Selecione um cliente/rede primeiro.', 'error'); return; }
-  const cad = (ccContasCadastradas[ccRedeSel] || []);
-  const catalogo = (typeof industrias !== 'undefined' && industrias.length)
-    ? industrias.map(i => i.nome).sort((a, b) => a.localeCompare(b))
-    : [...new Set(contaCorrenteData.map(m => m.industria).filter(Boolean))].sort();
-  const nomeEl = document.getElementById('gi-rede-nome'); if (nomeEl) nomeEl.textContent = ccRedeSel;
-  const lista = document.getElementById('gi-lista');
-  if (lista) {
-    if (catalogo.length === 0) {
-      lista.innerHTML = '<div style="grid-column:1/-1;color:var(--cinza-escuro);font-size:12px">Nenhuma ind&uacute;stria cadastrada no sistema. Cadastre em <strong>Ind&uacute;strias</strong> primeiro.</div>';
-    } else {
-      lista.innerHTML = catalogo.map(function(ind) {
-        const on = cad.indexOf(ind) >= 0;
-        const temMov = contaCorrenteData.some(m => !m.excluido && _ccGrupo(m.cliente) === ccRedeSel && m.industria === ind);
-        return '<label style="display:flex;align-items:center;gap:10px;padding:9px 11px;border:1.5px solid ' + (on ? 'var(--verde)' : 'var(--cinza-medio)') + ';border-radius:8px;cursor:pointer;background:' + (on ? '#e8f5e9' : '#fff') + '">' +
-          '<input type="checkbox" ' + (on ? 'checked' : '') + ' ' + (temMov ? 'disabled' : '') + ' onchange="giToggleCC(' + JSON.stringify(ind).replace(/"/g, '&quot;') + ',this.checked)" style="width:16px;height:16px">' +
-          '<span style="font-weight:600;font-size:12.5px">' + esc(ind) + '</span>' +
-          (temMov ? '<span class="badge badge-cinza" style="margin-left:auto;font-size:10px">tem lançamentos</span>' : (on ? '<span class="badge badge-verde" style="margin-left:auto;font-size:10px">conta aberta</span>' : '')) +
-        '</label>';
-      }).join('');
-    }
-  }
-  document.getElementById('modal-gerenciar-ind-cc').classList.add('open');
-}
-
-function giToggleCC(ind, marcado) {
-  if (!ccContasCadastradas[ccRedeSel]) ccContasCadastradas[ccRedeSel] = [];
-  const arr = ccContasCadastradas[ccRedeSel];
-  const i = arr.indexOf(ind);
-  if (marcado) { if (i < 0) arr.push(ind); }
-  else { if (i >= 0) arr.splice(i, 1); }
-}
-
-function salvarGerenciarIndCC() {
-  document.getElementById('modal-gerenciar-ind-cc').classList.remove('open');
-  try { _salvarLocal(); } catch(e) {}
-  try { addAudit((usuarioLogado||{}).login || '?', 'Atualizou indústrias da conta corrente: ' + ccRedeSel, '🏦'); } catch(e) {}
-  renderCCPorCliente();
-  toast('Indústrias da conta corrente atualizadas.');
-}
-
-function renderContaCorrente() {
-  _ccAtualizarKPIs();
-  const tbody = document.getElementById('cc-tbody'); if (!tbody) return;
-  const busca    = ((document.getElementById('cc-busca') || {}).value || '').toLowerCase();
-  const filtCli  = (document.getElementById('cc-filtro-cli') || {}).value || '';
-  const filtInd  = (document.getElementById('cc-filtro-ind') || {}).value || '';
-  const filtTipo = (document.getElementById('cc-filtro-tipo') || {}).value || '';
-
-  // Popular selects de filtro
-  const selCli = document.getElementById('cc-filtro-cli');
-  if (selCli && selCli.options.length < 3) {
-    const nomes = [...new Set(contaCorrenteData.map(m => m.cliente))].sort();
-    nomes.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; selCli.appendChild(o); });
-  }
-  const selInd2 = document.getElementById('cc-filtro-ind');
-  if (selInd2 && selInd2.options.length < 3) {
-    const inds = [...new Set(contaCorrenteData.map(m => m.industria))].sort();
-    inds.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; selInd2.appendChild(o); });
-  }
-
-  let list = contaCorrenteData.filter(m => !m.excluido).filter(function(m) {
-    if (busca && !m.cliente.toLowerCase().includes(busca) &&
-        !(m.industria || '').toLowerCase().includes(busca) &&
-        !(m.descricao || '').toLowerCase().includes(busca) &&
-        !(m.acordo || '').toLowerCase().includes(busca)) return false;
-    if (filtCli  && m.cliente    !== filtCli)  return false;
-    if (filtInd  && m.industria  !== filtInd)  return false;
-    if (filtTipo && m.tipo       !== filtTipo) return false;
-    return true;
-  }).sort((a, b) => (b.data || '').localeCompare(a.data || ''));
-
-  // Calcular saldo acumulado por grupo×indústria
-  const saldos = {};
-  [...contaCorrenteData].filter(m => !m.excluido).sort((a, b) => (a.data || '').localeCompare(b.data || '')).forEach(function(m) {
-    const k = _ccGrupo(m.cliente) + '|||' + m.industria;
-    if (!saldos[k]) saldos[k] = 0;
-    saldos[k] += _ccValorSinalizado(m);
-  });
-
-  if (list.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:#aaa;padding:24px">Nenhum lan&ccedil;amento encontrado.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = list.map(function(m) {
-    const k = _ccGrupo(m.cliente) + '|||' + m.industria;
-    const saldoAcum = saldos[k] || 0;
-    const tipoCls   = _ccEhCredito(m.tipo) ? 'badge-verde' : 'badge-vermelho';
-    const tipoLabel = m.tipo === 'credito' ? 'Crédito (+)' : m.tipo === 'bonificacao' ? 'Bonif. auto' : m.tipo === 'saldo_inicial' ? 'Saldo inicial' : 'Débito (−)';
-    const valCor    = _ccEhCredito(m.tipo) ? 'var(--verde)' : 'var(--vermelho)';
-    const valSinal  = _ccEhCredito(m.tipo) ? '+' : '−';
-    const saldoCor  = saldoAcum >= 0 ? 'var(--verde)' : 'var(--vermelho)';
-    const origemLabel = m.auto ? '⚡ Auto' : 'Manual';
-    return '<tr>' +
-      '<td style="font-family:monospace;font-size:11px">' + esc(m.acordo || m.referencia || '—') + '</td>' +
-      '<td style="font-size:11px">' + (m.data || '—') + '</td>' +
-      '<td><strong>' + esc(m.cliente) + '</strong></td>' +
-      '<td><span class="tag">' + esc(m.industria || '') + '</span></td>' +
-      '<td style="font-size:11px">' + esc(m.mesRef || '') + '</td>' +
-      '<td><span class="badge ' + tipoCls + '" style="font-size:10px">' + tipoLabel + '</span></td>' +
-      '<td style="font-size:11px">' + esc(m.acao || '') + '</td>' +
-      '<td style="text-align:right;font-weight:700;color:' + valCor + '">' + valSinal + ' ' + fmt(m.valor || 0) + '</td>' +
-      '<td style="text-align:right;font-weight:600;color:' + saldoCor + '">' + fmt(saldoAcum) + '</td>' +
-      '<td style="font-size:11px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(m.descricao || '') + '</td>' +
-      '<td style="font-size:11px;color:var(--cinza-escuro)">' + origemLabel + '</td>' +
-      '<td style="font-size:11px">' + esc(m.usuario || '') + '</td>' +
-      '<td>' +
-        '<button class="btn btn-outline btn-xs" data-ccid="' + m.id + '" onclick="editarLancamentoCC(this.dataset.ccid)">✏️</button>' +
-        '<button class="btn btn-danger btn-xs" data-ccid="' + m.id + '" onclick="excluirLancamentoCC(this.dataset.ccid)">🗑️</button>' +
-      '</td></tr>';
-  }).join('');
-}
-
-function ccMostrarAba(aba, btnEl) {
-  document.getElementById('cc-aba-clientes').style.display    = aba === 'clientes'    ? '' : 'none';
-  document.getElementById('cc-aba-lancamentos').style.display = aba === 'lancamentos' ? '' : 'none';
-  document.querySelectorAll('#cc-tabs .tab').forEach(t => t.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
-  if (aba === 'clientes')    renderCCPorCliente();
-  if (aba === 'lancamentos') renderContaCorrente();
-}
-
-function ccNovoNoExtrato(tipo) {
-  window._ccTipoPre = tipo;
-  novoLancamentoCC();
-  ccEscolherTipo(tipo);
-}
-
-function ccLancarDireto(cli, ind, tipo) {
-  window._ccTipoPre = tipo;
-  ccContaSel = {cliente: cli, industria: ind};
-  novoLancamentoCC();
-  // garante cliente/indústria preenchidos
-  var s1 = el('cc-cli'), s2 = el('cc-ind');
-  if (s1) s1.value = cli;
-  if (s2) s2.value = ind;
-  ccAtualizarFiliais();
-  ccEscolherTipo(tipo);
-  ccContaSel = null;  // volta pra lista depois de salvar
-}
-
-function ccEscolherTipo(tipo) {
-  var sel = el('cc-tipo'); if (sel) sel.value = tipo;
-  var bD = el('cc-bloco-debito'), bC = el('cc-bloco-credito');
-  var ehDeb = (tipo === 'debito');
-  var ehBonif = (tipo === 'bonificacao');
-  if (bD) {
-    bD.style.borderColor = ehDeb ? 'var(--vermelho)' : 'var(--cinza-medio)';
-    bD.style.background  = ehDeb ? '#fef2f2' : '#fff';
-  }
-  if (bC) {
-    var on = (!ehDeb && !ehBonif) || ehBonif;
-    bC.style.borderColor = on ? 'var(--verde)' : 'var(--cinza-medio)';
-    bC.style.background  = on ? '#e8f5e9' : '#fff';
-  }
-  var av = el('cc-aviso-bonif');
-  if (av) av.style.display = ehBonif ? 'block' : 'none';
-  ccPreviewSaldo();
-}
-
-function ccPreviewSaldo() {
-  var box = el('cc-preview'); if (!box) return;
-  var cli = (el('cc-cli')||{}).value || '';
-  var ind = (el('cc-ind')||{}).value || '';
-  var tipo = (el('cc-tipo')||{}).value || 'credito';
-  var v = parsePrecoBR((el('cc-valor')||{}).value || '0');
-  if (!cli || !ind || !v) { box.style.display = 'none'; return; }
-  v = Math.abs(v);
-  var ehCredito = (tipo === 'credito' || tipo === 'bonificacao');
-  var delta = ehCredito ? v : -v;
-  var atual = _ccSaldoConta(cli, ind, 0);
-  // ao editar, tira o valor antigo da conta
-  if (_ccEditId) {
-    var ant = contaCorrenteData.find(function(m){ return m.id === _ccEditId; });
-    if (ant) atual -= (ant.valor || 0);
-  }
-  var novo = atual + delta;
-  var cor = ehCredito ? 'var(--verde)' : 'var(--vermelho)';
-  var corN = Math.abs(novo) < 0.005 ? '#888' : (novo < 0 ? 'var(--vermelho)' : 'var(--verde)');
-  box.style.display = 'block';
-  box.style.background = ehCredito ? '#e8f5e9' : '#fef2f2';
-  box.style.borderLeft = '3px solid ' + cor;
-  box.innerHTML = '<span style="color:' + cor + ';font-weight:700">' + (ehCredito?'Crédito':'Débito') + ' de ' + (ehCredito?'+':'−') + ' ' + fmt(v) + '</span>' +
-    '<span style="color:#666"> · saldo passa de ' + fmt(atual) + ' para </span>' +
-    '<strong style="color:' + corN + '">' + fmt(novo) + '</strong>';
-}
-
-function novoLancamentoCC() {
-  _ccEditId = null;
-  const el2 = id => document.getElementById(id);
-  el2('cc-modal-titulo').textContent = 'Novo Lançamento';
-  el2('cc-data-lanc').value = hoje();
-  el2('cc-desc').value = '';
-  el2('cc-valor').value = '';
-  el2('cc-acordo').value = '';
-  el2('cc-mes-ref').value = '';
-  if (el2('cc-acao')) el2('cc-acao').value = '';
-  ccEscolherTipo(window._ccTipoPre || 'credito');
-  window._ccTipoPre = null;
-  if (el2('cc-preview')) el2('cc-preview').style.display = 'none';
-  popularSelectsCC();
-  // Se veio do extrato de uma conta, já preenche cliente e indústria
-  if (typeof ccContaSel !== 'undefined' && ccContaSel) {
-    if (el2('cc-cli')) el2('cc-cli').value = ccContaSel.cliente;
-    if (el2('cc-ind')) el2('cc-ind').value = ccContaSel.industria;
-    ccAtualizarFiliais();
-  }
-  openModal('modal-cc');
-}
-
-function salvarLancamentoCC() {
-  const el2 = id => document.getElementById(id);
-  const cli = el2('cc-cli')?.value;   if (!cli)  { alert('Selecione o cliente ou a rede.'); return; }
-  const ind = el2('cc-ind')?.value;   if (!ind)  { alert('Selecione a indústria.'); return; }
-  let valor = parsePrecoBR(el2('cc-valor')?.value || '0');
-  if (!valor || Math.abs(valor) <= 0) { alert('Informe um valor válido.'); return; }
-  valor = Math.abs(valor);
-
-  const tipo = el2('cc-tipo')?.value || 'credito';
-  // Convenção do módulo: valor NEGATIVO = verba/débito (a pagar) | POSITIVO = bonificação/crédito
-  const ehCredito = (tipo === 'credito' || tipo === 'bonificacao');
-  const valorComSinal = ehCredito ? valor : -valor;
-
-  const obj = {
-    id:        _ccEditId || ('CC-' + String(Date.now()).slice(-8)),
-    data:      el2('cc-data-lanc')?.value || hoje(),
-    cliente:   cli,
-    industria: ind,
-    filial:    el2('cc-filial')?.value || '',
-    tipo:      tipo,
-    acao:      el2('cc-acao')?.value || '',
-    acordo:    el2('cc-acordo')?.value || '',
-    mesRef:    el2('cc-mes-ref')?.value || '',
-    descricao: el2('cc-desc')?.value || '',
-    valor:     valorComSinal,
-    referencia: el2('cc-acordo')?.value || '',
-    auto:      false,
-    usuario:   usuarioLogado?.nome || '—'
-  };
-
-  if (_ccEditId) {
-    contaCorrenteData = contaCorrenteData.map(x => x.id === _ccEditId ? obj : x);
-  } else {
-    contaCorrenteData.push(obj);
-    // Se ainda não existe conta para esse par, cria automaticamente
-    if (typeof ccContas !== 'undefined' && !ccContas.some(function(c){ return c.cliente===cli && c.industria===ind; })) {
-      ccContas.push({id:'CC'+Date.now(), cliente:cli, industria:ind, saldoInicial:0, criadaEm:hoje()});
-    }
-  }
-  syncAutoSaveHook();
-  closeModal('modal-cc');
-  if (ccContaSel) ccRenderExtrato(); else ccRenderLista();
-  toast('Lançamento salvo!');
-}
-
-function editarLancamentoCC(id) {
-  const m = contaCorrenteData.find(x => x.id === id); if (!m) return;
-  _ccEditId = id;
-  const el2 = id2 => document.getElementById(id2);
-  el2('cc-modal-titulo').textContent = 'Editar Lançamento';
-  popularSelectsCC();
-  setTimeout(() => {
-    el2('cc-cli').value = m.cliente;
-    el2('cc-ind').value = m.industria;
-    ccAtualizarFiliais();
-    if (el2('cc-filial')) el2('cc-filial').value = m.filial || '';
-  }, 50);
-  ccEscolherTipo(m.tipo || ((m.valor||0) < 0 ? 'debito' : 'credito'));
-  el2('cc-desc').value    = m.descricao || '';
-  el2('cc-valor').value   = Math.abs(m.valor || 0).toLocaleString('pt-BR',{minimumFractionDigits:2});
-  el2('cc-data-lanc').value = m.data || hoje();
-  if (el2('cc-acordo'))  el2('cc-acordo').value  = m.acordo || m.referencia || '';
-  if (el2('cc-mes-ref')) el2('cc-mes-ref').value = m.mesRef || '';
-  if (el2('cc-acao'))    el2('cc-acao').value    = m.acao || '';
-  openModal('modal-cc');
-}
-
-function excluirLancamentoCC(id) {
-  var m = contaCorrenteData.find(function(x){ return x.id === id; });
-  if (!m) return;
-  var desc = (m.descricao || m.acao || m.acordo || 'lançamento');
-  if (!confirm('Excluir este lançamento?\n\n' + desc + '\nValor: ' + fmt(m.valor||0) + (m.mesRef ? '\nMês ref.: ' + m.mesRef : '') + '\n\nEsta ação não pode ser desfeita.')) return;
-  contaCorrenteData = contaCorrenteData.filter(x => x.id !== id);
-  try { addAudit((usuarioLogado||{}).login||'?', 'Excluiu lançamento CC: ' + (m.cliente||'') + ' × ' + (m.industria||'') + ' — ' + fmt(m.valor||0), '🗑️'); } catch(e) {}
-  syncAutoSaveHook();
-  if (typeof ccContaSel !== "undefined" && ccContaSel) ccRenderExtrato(); else ccRenderLista();
-  toast('Lançamento excluído.');
-}
-
-function ccRegistrarBonificacao(cliente, industria, valor, referencia) {
-  // O titular da conta é a REDE, o GRUPO (ex: DPC) ou o próprio cliente.
-  var cli = (typeof clientes !== 'undefined' ? clientes : []).find(function(c){
-    return (c.nome === cliente) || (c.fantasia === cliente);
-  });
-  const titular = cli && typeof _ccTitularDoCliente === 'function'
-    ? _ccTitularDoCliente(cli)
-    : (typeof _ccGrupo === 'function' ? _ccGrupo(cliente) : cliente);
-
-  // Só lança se a conta existir: cadastrada em ccContas OU já com lançamento.
-  const temConta = (typeof ccContas !== 'undefined') && ccContas.some(function(c){
-    return c.cliente === titular && c.industria === industria;
-  });
-  const temMov = contaCorrenteData.some(function(m) {
-    return m.cliente === titular && m.industria === industria;
-  });
-  const cadastradaAntiga = !!(typeof ccContasCadastradas !== 'undefined' &&
-    ccContasCadastradas[titular] && ccContasCadastradas[titular].indexOf(industria) >= 0);
-  if (!temConta && !temMov && !cadastradaAntiga) return; // sem conta com esta indústria — não lança
-
-  const obj = {
-    id:        'CC-BON-' + Date.now(),
-    data:      hoje(),
-    cliente:   titular,              // conta da rede/grupo
-    filial:    cliente,              // de qual unidade veio (informativo)
-    industria,
-    tipo:      'bonificacao',  // bonificação = crédito (+) verde
-    acao:      'Bonificação',
-    acordo:    referencia || '',
-    mesRef:    '',
-    descricao: 'Bonificação faturada — lançamento automático',
-    valor:     Math.abs(valor),      // crédito entra positivo
-    referencia,
-    auto:      true,
-    usuario:   usuarioLogado?.nome || 'Sistema'
-  };
-  contaCorrenteData.push(obj);
-  syncAutoSaveHook();
-  if (typeof ccContaSel !== "undefined" && ccContaSel) ccRenderExtrato(); else if (typeof ccRenderLista === "function") ccRenderLista();
-}
-
-function ccVerificarBonificacaoEntregue(pedId, novoStatus) {
-  if (!['Entregue', 'Faturado total', 'Finalizado'].includes(novoStatus)) return;
-  const ped = pedidos.find(p => p.id === pedId);
-  if (!ped || ped.tipo !== 'bonificacao') return;
-  const valorBon = ped.nf ? (ped.nf.liquida || ped.nf.valorNF || ped.total || 0) : (ped.total || 0);
-  if (!valorBon) return;
-  // Verificar se já foi lançado para este pedido
-  const jaLancado = contaCorrenteData.some(m => m.auto && (m.acordo === pedId || m.referencia === pedId));
-  if (jaLancado) return;
-  ccRegistrarBonificacao(ped.cliente, ped.industria, valorBon, pedId);
-  toast('💡 Bonificação ' + pedId + ' faturada — crédito lançado na Conta Corrente de ' + ped.cliente, 'info');
-}
-
-function _ccTitularDoCliente(c) {
-  if (!c) return '';
-  var r = (c.rede||'').trim();      if (r) return r;
-  var g = (c.ccGrupo||'').trim();   if (g) return g;
-  return (c.fantasia || c.nome || '').trim();
-}
-
-function _ccPopularDatalistGrupos() {
-  var dl = document.getElementById('lista-cc-grupos'); if (!dl) return;
-  var gs = [];
-  (typeof clientes !== 'undefined' ? clientes : []).forEach(function(c){
-    var g = (c.ccGrupo||'').trim();
-    if (g && gs.indexOf(g) < 0) gs.push(g);
-  });
-  dl.innerHTML = gs.sort().map(function(g){ return '<option value="'+esc(g)+'">'; }).join('');
-}
-
-function _ccTitulares() {
-  var listaRedes = [], avulsos = [], mapaRede = {}, grupos = {};
-  // 1) Redes vêm do cadastro de Redes/Grupos
-  (typeof redes !== 'undefined' ? redes : []).forEach(function(r){
-    if (r.excluido) return;
-    if (r.status && r.status !== 'Ativo') return;
-    var n = (r.nome||'').trim();
-    if (n && listaRedes.indexOf(n) < 0) { listaRedes.push(n); mapaRede[n.toLowerCase()] = 1; }
-  });
-  // 2) Redes referenciadas direto no cliente
-  (typeof clientes !== 'undefined' ? clientes : []).forEach(function(c){
-    if (c.excluido) return;
-    var r = (c.rede||'').trim();
-    if (r && !mapaRede[r.toLowerCase()]) { listaRedes.push(r); mapaRede[r.toLowerCase()] = 1; }
-  });
-  // 3) Titulares avulsos: cada cliente sem rede entra pelo seu titular (grupo ou nome próprio)
-  (typeof clientes !== 'undefined' ? clientes : []).forEach(function(c){
-    if (c.excluido) return;
-    if (c.status && c.status !== 'Ativo') return;
-    if ((c.rede||'').trim()) return;
-    var t = _ccTitularDoCliente(c);
-    if (!t) return;
-    if (mapaRede[t.toLowerCase()]) return;      // já é rede
-    if (grupos[t.toLowerCase()]) return;        // já entrou (outra unidade do mesmo grupo)
-    grupos[t.toLowerCase()] = 1;
-    avulsos.push(t);
-  });
-  listaRedes.sort(function(a,b){ return a.localeCompare(b); });
-  avulsos.sort(function(a,b){ return a.localeCompare(b); });
-  return {redes: listaRedes, avulsos: avulsos};
-}
-
-function _ccOpcoesTitulares() {
-  var t = _ccTitulares();
-  var html = '<option value="">Selecione...</option>';
-  if (t.redes.length) {
-    html += '<optgroup label="Redes">' + t.redes.map(function(r){ return '<option value="'+esc(r)+'">'+esc(r)+'</option>'; }).join('') + '</optgroup>';
-  }
-  if (t.avulsos.length) {
-    html += '<optgroup label="Clientes avulsos">' + t.avulsos.map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('') + '</optgroup>';
-  }
-  return html;
-}
-
-function _ccFiliaisDaRede(titular) {
-  var t = (titular||'').trim().toLowerCase();
-  if (!t) return [];
-  return (typeof clientes !== 'undefined' ? clientes : [])
-    .filter(function(c){ return !c.excluido && _ccTitularDoCliente(c).toLowerCase() === t; })
-    .map(function(c){ return c.fantasia || c.nome; })
-    .filter(function(n){ return (n||'').trim().toLowerCase() !== t; });  // não lista o próprio titular
-}
-
-function popularSelectsCC() {
-  const sel = document.getElementById('cc-cli');
-  if (sel) {
-    var atual = sel.value;
-    sel.innerHTML = _ccOpcoesTitulares();
-    if (atual) sel.value = atual;
-  }
-  ['cc-ind'].forEach(function(id) {
-    const s = document.getElementById(id); if (!s) return;
-    var at = s.value;
-    s.innerHTML = '<option value="">Selecione...</option>' +
-      industrias.map(i => `<option value="${esc(i.nome)}">${esc(i.nome)}</option>`).join('');
-    if (at) s.value = at;
-  });
-  ccAtualizarFiliais();
-}
-
-function ccAtualizarFiliais() {
-  var sel = document.getElementById('cc-cli');
-  var selF = document.getElementById('cc-filial');
-  if (!sel || !selF) return;
-  var fil = _ccFiliaisDaRede(sel.value);
-  if (fil.length === 0) {
-    selF.innerHTML = '<option value="">— (cliente sem filiais) —</option>';
-    selF.disabled = true;
-  } else {
-    selF.disabled = false;
-    selF.innerHTML = '<option value="">— não informar —</option>' +
-      fil.sort().map(function(f){ return '<option value="'+esc(f)+'">'+esc(f)+'</option>'; }).join('');
-  }
-}
-
-function exportarContaCorrenteExcel() {
-  if (typeof XLSX === 'undefined') { alert('Biblioteca XLSX não carregada.'); return; }
-  const wb = XLSX.utils.book_new();
-  // Aba 1: Extrato completo
-  const rows = [
-    ['N° Acordo','Data','Cliente','Grupo/Rede','Indústria','Mês Ref.','Tipo','Ação','Valor','Sinal','Descrição','Origem','Usuário']
-  ];
-  contaCorrenteData.filter(m => !m.excluido).sort((a,b) => (a.data||'').localeCompare(b.data||'')).forEach(function(m) {
-    rows.push([
-      m.acordo || m.referencia || '',
-      m.data || '',
-      m.cliente,
-      _ccGrupo(m.cliente),
-      m.industria || '',
-      m.mesRef || '',
-      m.tipo,
-      m.acao || '',
-      m.valor || 0,
-      _ccEhCredito(m.tipo) ? '+' : '−',
-      m.descricao || '',
-      m.auto ? 'Automático' : 'Manual',
-      m.usuario || ''
-    ]);
-  });
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Extrato CC');
-  // Aba 2: Saldo por cliente
-  const rows2 = [['Cliente/Grupo','Indústria','Créditos (+)','Débitos (−)','Bonif. auto','Saldo']];
-  Object.values(_ccSaldoPorGrupo()).sort((a,b) => a.grupo.localeCompare(b.grupo)).forEach(function(g) {
-    rows2.push([g.grupo, g.industria, g.creditos, g.debitos, g.bonificacoes, g.saldo]);
-  });
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows2), 'Saldo por Cliente');
-  XLSX.writeFile(wb, 'conta_corrente_gestcom.xlsx');
-  toast('Excel exportado com sucesso!');
-}
-
 function renderClientesCRM() {
   try {
     var busca    = ((document.getElementById('crm-cli-busca')||{}).value||'').toLowerCase();
@@ -24333,10 +23353,6 @@ function renderClientesCRM() {
     var comMap = {};
     comissoes_data.filter(function(c){return !c.excluido;}).forEach(function(c){
       comMap[c.cliente]=(comMap[c.cliente]||0)+c.valor;
-    });
-    var ccMap = {};
-    contaCorrenteData.forEach(function(c){
-      ccMap[c.cliente]=(ccMap[c.cliente]||0)+(c.tipo==='credito'?c.valor:-c.valor);
     });
 
     var list = clientes.filter(function(c){
@@ -24380,7 +23396,6 @@ function renderClientesCRM() {
     var rows = list.map(function(c){
       var dados=cliMap[c.nome]||{pedidos:[],totalComprado:0,ultimaCompra:''};
       var com=comMap[c.nome]||0;
-      var cc=ccMap[c.nome]||0;
       var npeds=dados.pedidos.length;
       var ultC=dados.ultimaCompra?dados.ultimaCompra.split('-').reverse().join('/'):'—';
       var diasSem=dados.ultimaCompra?Math.floor((new Date()-new Date(dados.ultimaCompra))/(864e5)):999;
@@ -24398,7 +23413,6 @@ function renderClientesCRM() {
         '<td style="text-align:center;font-weight:700">'+npeds+'</td>',
         '<td class="bold" style="color:var(--verde)">'+fmt(dados.totalComprado)+'</td>',
         '<td style="color:var(--azul)">'+fmt(com)+'</td>',
-        '<td style="color:'+(cc>=0?'var(--verde)':'var(--vermelho)')+'">'+fmt(cc)+'</td>',
         '<td><span class="badge '+stBadge+'">'+esc(c.status||'—')+'</span></td>',
         '<td></td>'
       ].join('');
@@ -24420,24 +23434,6 @@ function renderClientesCRM() {
     rows.forEach(function(tr){ tbody.appendChild(tr); });
   } catch(err) { console.warn('renderClientesCRM:', err); }
 }
-
-function _ccListaRedesCC(){
-  var comMov = contaCorrenteData.filter(function(m){ return !m.excluido; }).map(function(m){ return _ccGrupo(m.cliente); });
-  var cadastradas = Object.keys(ccContasCadastradas||{});
-  var todas = cadastradas.concat(comMov);
-  var uniq = []; todas.forEach(function(r){ if(uniq.indexOf(r) < 0) uniq.push(r); });
-  return uniq.sort(function(a,b){ return a.localeCompare(b); });
-}
-
-function _ccIndsDaRedeCC(rede){
-  var cad = (ccContasCadastradas && ccContasCadastradas[rede]) ? ccContasCadastradas[rede] : [];
-  var comMov = contaCorrenteData.filter(function(m){ return !m.excluido && _ccGrupo(m.cliente) === rede; }).map(function(m){ return m.industria; }).filter(Boolean);
-  var todas = cad.concat(comMov);
-  var uniq = []; todas.forEach(function(i){ if(uniq.indexOf(i) < 0) uniq.push(i); });
-  return uniq.sort(function(a,b){ return a.localeCompare(b); });
-}
-
-function ccSelRedeCC(r){ ccRedeSel = r; renderCCPorCliente(); }
 
 function _setoresDef(tipo) {
   var base = tipo === 'industria' ? SETORES_INDUSTRIA : SETORES_CLIENTE;
@@ -25026,14 +24022,6 @@ function _crmRefreshSeAberto() {
   if (scr && scr.classList.contains('open')) { renderCRMClientes(); renderCRMIndustrias(); }
 }
 
-function ccExcluirMov(id) {
-  if(!confirm('Excluir este lan&#231;amento?')) return;
-  contaCorrenteData = contaCorrenteData.filter(function(m){ return m.id !== id; });
-  renderCCPorCliente();
-  syncAutoSaveHook();
-  toast('Lan&#231;amento exclu&#237;do.');
-}
-
 /* ═══════ EmailJS — inicialização e teste ═══════
    Usado pelos lembretes de tarefa e convites de reunião. */
 function _emailjsInit() {
@@ -25251,7 +24239,7 @@ function _avisarTarefaConcluida(t) {
     <div class="alert alert-warning" style="margin-bottom:14px">👤 <strong>Cada usuário v&ecirc; s&oacute; as suas tarefas.</strong> O Administrador v&ecirc; e delega todas; o respons&aacute;vel marca status, comenta e pede prorroga&ccedil;&atilde;o. Lembrete por e-mail toda manh&atilde;.</div>
     <!-- Filtros -->
     <div class="search-bar">
-      <input id="tar-busca" placeholder="🔍 Título, responsável, cliente..." oninput="renderTarefas()">
+      <input id="tar-busca" placeholder="🔍 Título, responsável, cliente..." oninput="_debRender('renderTarefas')">
       <select id="tar-filtro-resp" onchange="renderTarefas()">
         <option value="">Todos os responsáveis</option>
       </select>
@@ -25301,7 +24289,7 @@ function _avisarTarefaConcluida(t) {
       <div class="kpi-card kpi-verde"><div class="kpi-label">Realizadas</div><div class="kpi-value" id="ata-kpi-realizadas">0</div></div>
     </div>
     <div class="search-bar">
-      <input id="ata-busca" placeholder="🔍 Título, cliente, participantes..." oninput="renderAtas()">
+      <input id="ata-busca" placeholder="🔍 Título, cliente, participantes..." oninput="_debRender('renderAtas')">
       <select id="ata-filtro-mes" onchange="renderAtas()"><option value="">Todos os meses</option></select>
       <select id="ata-filtro-status" onchange="renderAtas()">
         <option value="">Todos os status</option>
@@ -25314,95 +24302,6 @@ function _avisarTarefaConcluida(t) {
   </div>
 </div>
 
-<div class="modulo-screen" id="modulo-conta-corrente">
-  <div class="modulo-topbar">
-    <button class="modulo-back-btn" onclick="fecharModulo('conta-corrente')">&#8249; Menu Principal</button>
-    <div class="modulo-topbar-title">&#127970; Conta Corrente</div>
-    <div class="modulo-topbar-badge" id="mod-cc-badge">Saldo R$ 0</div>
-  </div>
-    <div class="modulo-body">
-    <!-- ═══════ TELA 1: LISTA DE CONTAS ═══════ -->
-    <div id="cc-tela-lista">
-      <div class="section-bar">
-        <div>
-          <div class="section-title">🏦 Conta Corrente</div>
-          <div class="section-sub">Saldo final por cliente &times; ind&uacute;stria &middot; clique para ver os lan&ccedil;amentos</div>
-        </div>
-        <div class="export-btns">
-          <button class="btn btn-outline btn-sm" onclick="ccAbrirAgrupamentos()">&#128279; Agrupar contas</button>
-          <button class="btn btn-outline btn-sm" onclick="ccImportarPlanilha()">&#128229; Importar planilha</button>
-          <button class="btn btn-info btn-sm" onclick="exportarContaCorrenteExcel()">&#128228; Exportar</button>
-          <button class="btn btn-danger btn-sm" onclick="ccLimparTudo()" title="Apagar todas as contas e lançamentos">&#128465;&#65039; Limpar tudo</button>
-          <button class="btn btn-primary btn-sm" onclick="ccAbrirNovaConta()">+ Nova conta</button>
-        </div>
-      </div>
-
-      <div class="search-bar" style="flex-wrap:wrap;gap:8px">
-        <input id="cc-l-busca" placeholder="&#128269; Buscar cliente ou ind&uacute;stria..." oninput="ccRenderLista()" style="flex:1;min-width:180px">
-        <select id="cc-l-cliente" onchange="ccRenderLista()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none;max-width:170px"><option value="">Todos os clientes</option></select>
-        <select id="cc-l-industria" onchange="ccRenderLista()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none;max-width:170px"><option value="">Todas as ind&uacute;strias</option></select>
-        <select id="cc-l-saldo" onchange="ccRenderLista()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todos os saldos</option><option value="dev">A pagar (negativo)</option><option value="cred">Crédito (positivo)</option><option value="zero">Zerado</option></select>
-        <span id="cc-l-contador" style="font-size:11px;color:#888;white-space:nowrap"></span>
-      </div>
-
-      <div id="cc-lista-contas"></div>
-    </div>
-
-    <!-- ═══════ TELA 2: EXTRATO DA CONTA ═══════ -->
-    <div id="cc-tela-extrato" style="display:none">
-      <div style="font-size:12.5px;color:var(--azul);cursor:pointer;margin-bottom:10px" onclick="ccVoltarLista()">&#8249; Voltar para a lista</div>
-      <div class="section-bar">
-        <div>
-          <div class="section-title" id="cc-e-titulo">&mdash;</div>
-          <div class="section-sub" id="cc-e-sub">&mdash;</div>
-        </div>
-        <div class="export-btns">
-          <button class="btn btn-info btn-sm" onclick="ccExportarConta()">&#128228; Exportar</button>
-          <button class="btn btn-danger btn-sm" onclick="ccNovoNoExtrato('debito')">&minus; Lan&ccedil;ar d&eacute;bito</button>
-          <button class="btn btn-success btn-sm" onclick="ccNovoNoExtrato('credito')">+ Lan&ccedil;ar cr&eacute;dito</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
-        <div class="kpi-card" id="cc-e-card-saldo"><div class="kpi-label">Saldo final</div><div class="kpi-value gc-val" id="cc-e-saldo">R$ 0</div><div class="kpi-sub" id="cc-e-saldo-tag">&mdash;</div></div>
-        <div class="kpi-card kpi-vermelho"><div class="kpi-label">Verbas / a&ccedil;&otilde;es (&minus;)</div><div class="kpi-value gc-val" id="cc-e-deb" style="color:var(--vermelho)">R$ 0</div></div>
-        <div class="kpi-card kpi-verde"><div class="kpi-label">Bonifica&ccedil;&otilde;es / NF (+)</div><div class="kpi-value gc-val" id="cc-e-cred" style="color:var(--verde)">R$ 0</div></div>
-      </div>
-
-      <div class="search-bar" style="flex-wrap:wrap;gap:8px">
-        <input id="cc-e-busca" placeholder="&#128269; N&ordm; acordo, descri&ccedil;&atilde;o..." oninput="ccRenderExtrato()" style="flex:1;min-width:180px">
-        <select id="cc-e-tipo" onchange="ccRenderExtrato()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todos os tipos</option></select>
-        <select id="cc-e-mes" onchange="ccRenderExtrato()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todos os meses</option></select>
-        <select id="cc-e-nat" onchange="ccRenderExtrato()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Verbas e bonificações</option><option value="deb">Só verbas (−)</option><option value="cred">Só bonificações (+)</option></select>
-      </div>
-
-      <div class="card" style="padding:0;overflow:auto">
-        <table style="font-size:12px">
-          <thead><tr>
-            <th>N&ordm; acordo / NF</th><th>M&ecirc;s ref.</th><th>Tipo</th><th>A&ccedil;&atilde;o</th>
-            <th>Filial</th><th>Descri&ccedil;&atilde;o</th>
-            <th style="text-align:right">Valor</th><th style="text-align:right">Saldo</th><th>A&ccedil;&otilde;es</th>
-          </tr></thead>
-          <tbody id="cc-e-tbody"></tbody>
-        </table>
-      </div>
-      <div id="cc-e-rodape" style="font-size:11px;color:#999;margin-top:8px"></div>
-    </div>
-
-    <!-- Elementos ocultos (compatibilidade com funções antigas) -->
-    <div style="display:none">
-      <div id="cc-redes-pills"></div><div id="cc-r-industrias"></div>
-      <span id="cc-r-nome"></span><span id="cc-r-nome2"></span><span id="cc-r-lojas"></span>
-      <span id="cc-r-cred"></span><span id="cc-r-deb"></span><span id="cc-r-saldo"></span><span id="cc-r-saldo-tag"></span>
-      <div id="cc-por-cliente-list"></div>
-      <input id="cc-cli-busca"><select id="cc-cli-ind-filtro"></select><select id="cc-cli-tipo-filtro"></select>
-      <table><tbody id="cc-tbody"></tbody></table>
-      <select id="cc-filtro-cli"></select><select id="cc-filtro-ind"></select><select id="cc-filtro-tipo"></select>
-      <input id="cc-busca">
-      <span id="cc-kpi-creditos"></span><span id="cc-kpi-debitos"></span><span id="cc-kpi-saldo"></span><span id="cc-kpi-clientes"></span>
-    </div>
-  </div>
-</div>
 
 <div class="modulo-screen" id="modulo-crm">
   <div class="modulo-topbar">
@@ -25426,7 +24325,7 @@ function _avisarTarefaConcluida(t) {
     </div>
 
     <div id="crm-aba-clientes">
-      <div class="search-bar"><input id="crm-cli-busca" placeholder="&#128269; Nome, CNPJ, rede, respons&aacute;vel..." oninput="renderCRMClientes()">
+      <div class="search-bar"><input id="crm-cli-busca" placeholder="&#128269; Nome, CNPJ, rede, respons&aacute;vel..." oninput="_debRender('renderCRMClientes')">
         <select id="crm-cli-nome" onchange="renderCRMClientes()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none;max-width:190px"><option value="">Todos os clientes</option></select>
         <select id="crm-cli-rede" onchange="renderCRMClientes()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todas as redes</option></select>
         <select id="crm-cli-cidade" onchange="renderCRMClientes()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todas as cidades</option></select>
@@ -25437,7 +24336,7 @@ function _avisarTarefaConcluida(t) {
     </div>
 
     <div id="crm-aba-industrias" style="display:none">
-      <div class="search-bar"><input id="crm-ind-busca" placeholder="&#128269; Nome, CNPJ, respons&aacute;vel..." oninput="renderCRMIndustrias()">
+      <div class="search-bar"><input id="crm-ind-busca" placeholder="&#128269; Nome, CNPJ, respons&aacute;vel..." oninput="_debRender('renderCRMIndustrias')">
         <select id="crm-ind-nome" onchange="renderCRMIndustrias()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none;max-width:190px"><option value="">Todas as indústrias</option></select>
         <select id="crm-ind-cidade" onchange="renderCRMIndustrias()" style="padding:7px 10px;border:1.5px solid var(--cinza-medio);border-radius:6px;font-size:12px;outline:none"><option value="">Todas as cidades</option></select>
         <span id="crm-ind-contador" style="font-size:11px;color:#888;white-space:nowrap"></span>
@@ -25578,144 +24477,6 @@ function _avisarTarefaConcluida(t) {
   </div>
 </div>
 
-<div class="modal-bg" id="modal-gerenciar-ind-cc">
-  <div class="modal" style="max-width:600px;width:100%">
-    <div class="modal-title">
-      <span>Indústrias com conta corrente &mdash; <span id="gi-rede-nome">&mdash;</span></span>
-      <button class="close-btn" onclick="closeModal('modal-gerenciar-ind-cc')">&#10005;</button>
-    </div>
-    <div class="alert alert-info">Marque as ind&uacute;strias com as quais esta rede tem conta corrente aberta. Somente o que estiver marcado aqui recebe <strong>cr&eacute;dito autom&aacute;tico</strong> de bonifica&ccedil;&atilde;o. Ind&uacute;strias que j&aacute; t&ecirc;m lan&ccedil;amentos n&atilde;o podem ser desmarcadas.</div>
-    <div id="gi-lista" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn btn-outline" onclick="closeModal('modal-gerenciar-ind-cc')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarGerenciarIndCC()">&#128190; Salvar</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="modal-agrupar-cc">
-  <div class="modal" style="max-width:620px;width:100%">
-    <div class="modal-title"><span>&#128279; Agrupar contas correntes</span><button class="close-btn" onclick="closeModal('modal-agrupar-cc')">&#10005;</button></div>
-    <div class="alert alert-info">Clientes <strong>sem rede</strong> que pertencem ao mesmo grupo somam numa <strong>conta corrente &uacute;nica</strong>. Desmarque quem deve ficar com conta separada (ex.: DECMINAS e DECBAHIA).</div>
-    <div id="cag-lista" style="max-height:340px;overflow-y:auto;margin-bottom:14px"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn btn-outline" onclick="closeModal('modal-agrupar-cc')">Cancelar</button>
-      <button class="btn btn-primary" onclick="ccAplicarAgrupamentos()">&#128190; Aplicar agrupamentos</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="modal-nova-conta-cc">
-  <div class="modal" style="max-width:460px;width:100%">
-    <div class="modal-title"><span>&#127970; Abrir conta corrente</span><button class="close-btn" onclick="closeModal('modal-nova-conta-cc')">&#10005;</button></div>
-    <div class="alert alert-info">S&oacute; os clientes com conta cadastrada aparecem na lista. Se o cliente for uma <strong>rede</strong>, todas as filiais somam nesta mesma conta. Para outra ind&uacute;stria, abra outra conta.</div>
-    <div class="form-group"><label>Cliente / Rede</label><select id="nc-cliente"></select></div>
-    <div class="form-group"><label>Ind&uacute;stria</label><select id="nc-industria"></select></div>
-    <div class="form-group"><label>Saldo inicial (opcional)</label><input id="nc-saldo" placeholder="0,00"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn btn-outline" onclick="closeModal('modal-nova-conta-cc')">Cancelar</button>
-      <button class="btn btn-primary" onclick="ccSalvarNovaConta()">&#128190; Abrir conta</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="modal-cc">
-  <div class="modal" style="max-width:560px;width:100%">
-    <div class="modal-title">
-      <span id="cc-modal-titulo">Novo Lan&ccedil;amento</span>
-      <button class="close-btn" onclick="closeModal('modal-cc')">&#10005;</button>
-    </div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Cliente / Rede *</label>
-        <select id="cc-cli" onchange="ccAtualizarFiliais();ccPreviewSaldo()" style="width:100%;padding:8px;border:1px solid var(--cinza-medio);border-radius:6px"></select>
-      </div>
-      <div class="form-group">
-        <label>Ind&uacute;stria *</label>
-        <select id="cc-ind" onchange="ccPreviewSaldo()" style="width:100%;padding:8px;border:1px solid var(--cinza-medio);border-radius:6px"></select>
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Filial de origem <span style="font-weight:400;text-transform:none;color:#999">(informativo &mdash; o saldo continua sendo da rede)</span></label>
-      <select id="cc-filial" style="width:100%;padding:8px;border:1px solid var(--cinza-medio);border-radius:6px"></select>
-    </div>
-    <!-- Escolha Débito / Crédito em blocos -->
-    <div class="form-group">
-      <label>Tipo do lan&ccedil;amento *</label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div id="cc-bloco-debito" onclick="ccEscolherTipo('debito')" style="border:2px solid var(--cinza-medio);border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all .12s">
-          <div style="font-size:20px;line-height:1">&#8600;</div>
-          <div style="font-size:14px;font-weight:700;margin-top:5px">D&eacute;bito</div>
-          <div style="font-size:11px;color:#888;margin-top:1px">sai negativo (&minus;)</div>
-        </div>
-        <div id="cc-bloco-credito" onclick="ccEscolherTipo('credito')" style="border:2px solid var(--cinza-medio);border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all .12s">
-          <div style="font-size:20px;line-height:1">&#8599;</div>
-          <div style="font-size:14px;font-weight:700;margin-top:5px">Cr&eacute;dito</div>
-          <div style="font-size:11px;color:#888;margin-top:1px">entra positivo (+)</div>
-        </div>
-      </div>
-      <select id="cc-tipo" style="display:none">
-        <option value="credito">Crédito</option>
-        <option value="debito">Débito</option>
-        <option value="bonificacao">Bonificação</option>
-        <option value="saldo_inicial">Saldo inicial importado</option>
-      </select>
-      <div id="cc-aviso-bonif" style="display:none;margin-top:8px;font-size:11px;color:#7a5800;background:#fff8e1;border-left:3px solid var(--amarelo);border-radius:4px;padding:7px 10px">
-        &#9889; Este lan&ccedil;amento veio autom&aacute;tico do Comercial (bonifica&ccedil;&atilde;o faturada).
-      </div>
-    </div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>A&ccedil;&atilde;o / Categoria</label>
-        <select id="cc-acao" style="width:100%;padding:8px;border:1px solid var(--cinza-medio);border-radius:6px">
-          <option value="">Selecione...</option>
-          <option value="Pagamento 5%">Pagamento 5%</option>
-          <option value="Trade">Trade</option>
-          <option value="Brindes">Brindes</option>
-          <option value="Campanha">Campanha</option>
-          <option value="10% Imposto">10% Imposto</option>
-          <option value="Rebaixa de Preço">Rebaixa de Pre&ccedil;o</option>
-          <option value="Ação 15% Desc">A&ccedil;&atilde;o 15% Desc</option>
-          <option value="Combos">Combos</option>
-          <option value="Comercial">Comercial</option>
-          <option value="Bonificação">Bonifica&ccedil;&atilde;o</option>
-          <option value="Investimento">Investimento</option>
-          <option value="Ação">A&ccedil;&atilde;o</option>
-          <option value="Outro">Outro</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>N&ordm; Acordo / Refer&ecirc;ncia</label>
-        <input id="cc-acordo" placeholder="Ex: 17558, PED-0042..." style="width:100%">
-      </div>
-      <div class="form-group">
-        <label>M&ecirc;s Refer&ecirc;ncia</label>
-        <input id="cc-mes-ref" placeholder="Ex: Janeiro, Fevereiro..." style="width:100%">
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Descri&ccedil;&atilde;o</label>
-      <input id="cc-desc" placeholder="Descri&ccedil;&atilde;o do lan&ccedil;amento..." style="width:100%">
-    </div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Data</label>
-        <input type="date" id="cc-data-lanc" style="width:100%">
-      </div>
-      <div class="form-group">
-        <label>Valor (R$) *</label>
-        <input type="text" inputmode="decimal" id="cc-valor" placeholder="Ex: 1.500,00" oninput="ccPreviewSaldo()" style="width:100%">
-      </div>
-    </div>
-        <div id="cc-preview" style="display:none;font-size:12px;border-radius:6px;padding:9px 11px;margin-bottom:12px"></div>
-<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
-      <button class="btn btn-outline" onclick="closeModal('modal-cc')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarLancamentoCC()">Salvar</button>
-    </div>
-  </div>
-</div>
 
 
 <script>
@@ -25812,7 +24573,7 @@ async function diagSalvamento(){
     + linhas.join('')
     + '<div id="diag-nuvem" style="padding:5px 0;border-bottom:1px solid #eee;color:#888">🔄 Consultando a nuvem…</div>'
     + '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
-    + '<button onclick="_salvarLocal();diagSalvamento()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer">💾 Forçar salvamento e testar</button>'
+    + '<button onclick="_flushSalvarLocal();diagSalvamento()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer">💾 Forçar salvamento e testar</button>'
     + '<button onclick="syncPush(false).then(function(){diagSalvamento()})" style="background:#2c7;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer">☁️ Enviar para a nuvem agora</button>'
     + '<button onclick="document.getElementById(\'overlay-diag-salvar\').remove()" style="background:#eee;color:#333;border:0;border-radius:6px;padding:8px 12px;cursor:pointer">Fechar</button>'
     + '</div>';
