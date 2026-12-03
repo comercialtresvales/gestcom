@@ -1610,6 +1610,7 @@ tr:last-child td{border-bottom:none;}
       <div class="section-bar">
         <div><div class="section-title">Controle Logístico</div><div class="section-sub">Acompanhamento e atualização do status de cada pedido</div></div>
         <div class="export-btns">
+          <button class="btn btn-success btn-sm" onclick="abrirPainelPrazos('logistica')" title="Cumprimento de prazos — usado na premiação">🏆 Cumprimento de Prazos</button>
           <button class="btn btn-info btn-sm" onclick="exportarLogistica()">📤 Exportar Excel</button>
         </div>
       </div>
@@ -1629,8 +1630,8 @@ tr:last-child td{border-bottom:none;}
 
       <div class="search-bar">
         <input id="log-busca" placeholder="🔍 Pedido, cliente, indústria, Nº NF, Nº pedido cliente..." oninput="clearTimeout(window._logST);window._logST=setTimeout(renderLogistica,280)">
-        <select id="log-filtro-mes" onchange="renderLogistica()">
-          <option value="">📅 Todos os meses</option>
+        <select id="log-filtro-mes" onchange="renderLogistica()" title="Mês de faturamento (data da NF)">
+          <option value="">📅 Todos os meses (faturamento)</option>
         </select>
         <select id="log-filtro-status" onchange="renderLogistica()">
           <option value="">Todos os status</option>
@@ -2135,6 +2136,7 @@ tr:last-child td{border-bottom:none;}
           <button class="btn btn-danger btn-sm" onclick="abrirTratativa('devolucao')">↩️ Devolução</button>
           <button class="btn btn-info btn-sm" onclick="abrirTratativa('abatimento')">✂️ Abatimento</button>
           <button class="btn btn-roxo btn-sm" onclick="abrirTratativa('erro')">⚠️ Erro Faturamento</button>
+          <button class="btn btn-success btn-sm" onclick="abrirPainelPrazos('tratativas')" title="Cumprimento de prazos — usado na premiação">🏆 Cumprimento de Prazos</button>
         </div>
       </div>
       <div class="alert alert-info">ℹ️ Todas as tratativas ficam historizadas com usuário, data/hora e impacto automático em Comissão, Faturamento e Saldo Cliente × Indústria. Não é possível excluir — apenas cancelar.</div>
@@ -2155,6 +2157,9 @@ tr:last-child td{border-bottom:none;}
           <option value="ativa">Ativa</option>
           <option value="solucionada">Solucionada</option>
           <option value="cancelada">Cancelada</option>
+        </select>
+        <select id="trat-filtro-ind" onchange="renderTratativas()" title="Filtrar por indústria">
+          <option value="">🏭 Todas as indústrias</option>
         </select>
         <select id="trat-filtro-mes" onchange="renderTratativas()" title="Mês de abertura da tratativa">
           <option value="">📅 Todos os meses</option>
@@ -2641,9 +2646,19 @@ tr:last-child td{border-bottom:none;}
           <div class="form-group"><label>Alerta comissão em atraso (dias)</label>
             <input type="number" id="cfg-dias-alerta" value="5" min="1" max="60">
           </div>
-          <div class="form-group"><label>⏱️ Prazo para solucionar tratativas (dias)</label>
+          <div class="form-group"><label>⏱️ Prazo padrão para solucionar tratativas (dias)</label>
             <input type="number" id="cfg-prazo-trat" value="20" min="1" max="90">
-            <div style="font-size:11px;color:#888;margin-top:3px">Meta da empresa. Tratativas ativas além deste prazo ficam em vermelho.</div>
+            <div style="font-size:11px;color:#888;margin-top:3px">Usado quando o tipo abaixo não tiver prazo próprio.</div>
+          </div>
+          <div class="form-group full"><label>⏱️ Prazo por tipo de tratativa (dias corridos) — usado na premiação</label>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+              <div><div style="font-size:11px;color:#555">📅 Prorrogação</div><input type="number" id="cfg-prazo-trat-prorrogacao" min="1" max="180"></div>
+              <div><div style="font-size:11px;color:#555">🎁 Bonificação</div><input type="number" id="cfg-prazo-trat-bonificacao" min="1" max="180"></div>
+              <div><div style="font-size:11px;color:#555">↩️ Devolução</div><input type="number" id="cfg-prazo-trat-devolucao" min="1" max="180"></div>
+              <div><div style="font-size:11px;color:#555">✂️ Abatimento</div><input type="number" id="cfg-prazo-trat-abatimento" min="1" max="180"></div>
+              <div><div style="font-size:11px;color:#555">⚠️ Erro Fat.</div><input type="number" id="cfg-prazo-trat-erro" min="1" max="180"></div>
+            </div>
+            <div style="font-size:11px;color:#888;margin-top:3px">Ao abrir uma tratativa, a data limite é calculada e gravada automaticamente (abertura + prazo do tipo). Mudar aqui não altera tratativas já abertas.</div>
           </div>
           <div class="form-group"><label>🚚 Feriados extras (logística)</label>
             <input type="text" id="cfg-feriados-extras" placeholder="Ex: 24/06, 15/08, 20/02/2027">
@@ -3081,6 +3096,17 @@ tr:last-child td{border-bottom:none;}
           oninput="verificarNumPedidoClienteDup(this.value)"
           style="font-weight:600;font-family:monospace;font-size:13px">
         <div id="ped-num-cliente-status" style="font-size:10px;margin-top:3px;color:#888">Informe o número do pedido fornecido pelo cliente — será a chave principal</div>
+      </div>
+      <div class="form-group" id="ped-usa-saldo-group" style="border-left:3px solid var(--verde);padding-left:10px;background:#effaf3;border-radius:0 6px 6px 0">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#1e7a46">
+          <input type="checkbox" id="ped-usa-saldo" onchange="pedUsaSaldoChange()" style="width:auto;cursor:pointer">
+          💳 Pedido de uso de saldo
+        </label>
+        <div style="font-size:10px;color:#666;margin-top:3px">Marque quando este pedido zera ou usa parte do saldo em aberto do cliente × indústria. Gera faturamento e comissão normalmente, e a NF <strong>abate o saldo automaticamente</strong>.</div>
+        <div id="ped-saldo-origem-wrap" style="display:none;margin-top:6px">
+          <input type="text" id="ped-saldo-origem" placeholder="Nº do pedido de origem do saldo (opcional)" maxlength="60" style="font-size:12px">
+          <div id="ped-saldo-info" style="font-size:11px;margin-top:4px;color:#1e7a46;font-weight:600"></div>
+        </div>
       </div>
       <div class="form-group"><label>Data do Pedido</label><input type="date" id="ped-data"></div>
       <div class="form-group"><label>Condição Comercial</label><input type="text" id="ped-cond" placeholder="Ex: 28D, 30/60D"></div>
@@ -4163,6 +4189,19 @@ tr:last-child td{border-bottom:none;}
       <button class="btn btn-outline" onclick="closeModal('modal-log-status')">Cancelar</button>
       <button class="btn btn-primary" onclick="confirmarStatusLogistica()">✅ Atualizar Status</button>
     </div>
+  </div>
+</div>
+
+<!-- v54: Modal Cumprimento de Prazos (premiação) -->
+<div class="modal-bg" id="modal-prazos">
+  <div class="modal modal-xl">
+    <div class="modal-title"><span>🏆 Cumprimento de Prazos — Premiação</span><button class="close-btn" onclick="closeModal('modal-prazos')">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <select id="pz-mes" onchange="renderPainelPrazos()" title="Mês em que o prazo venceu"></select>
+      <select id="pz-ind" onchange="renderPainelPrazos()"><option value="">🏭 Todas as indústrias</option></select>
+      <button class="btn btn-info btn-sm" onclick="exportarPainelPrazos()" style="margin-left:auto">📤 Exportar Excel</button>
+    </div>
+    <div id="pz-body"></div>
   </div>
 </div>
 
@@ -6175,6 +6214,7 @@ function renderPedidos() {
       ? `<span class="badge badge-laranja" title="Bonificação — sem comissão">🎁 BONIF</span>`
       : `<span class="badge badge-azul" title="Pedido de venda">🛒 Venda</span>`;
     const rowStyle = isExcluido ? 'opacity:0.5;background:#f9f9f9;' : '';
+    const seloSaldo = p.usaSaldo ? `<div><span class="badge badge-verde" style="font-size:9px;margin-top:3px" title="Pedido de uso de saldo${p.saldoOrigem?' — origem '+esc(p.saldoOrigem):''}: a NF abate o saldo em aberto">💳 USO DE SALDO</span></div>` : '';
     // Saldo disponível para este pedido
     const saldoDisp = p.numPedidoCliente
       ? ctrlSaldosData.filter(s=>s.numPedidoCliente===p.numPedidoCliente&&s.cliente===p.cliente&&s.industria===p.industria&&s.status!=='Utilizado Totalmente').reduce((a,s)=>a+s.valorRestante,0)
@@ -6185,7 +6225,7 @@ function renderPedidos() {
     return `<tr style="${rowStyle}">
     <td class="mono bold">${p.id}${isExcluido?` <span class="badge badge-cinza" style="font-size:9px">EXCLUÍDO</span>`:''}</td>
     <td style="white-space:nowrap">${numCliCell}</td>
-    <td>${tipoBadge}</td>
+    <td>${tipoBadge}${seloSaldo}</td>
     <td><strong>${esc(p.cliente)}</strong></td>
     <td><span class="tag">${esc(p.industria)}</span></td>
     <td>${p.data}</td>
@@ -6203,6 +6243,7 @@ function renderPedidos() {
              <button class="btn btn-info btn-xs" onclick="exportarPedidoPDFById('${p.id}')">📄</button>
              <button class="btn btn-success btn-xs" onclick="exportarPedidoExcelById('${p.id}')">📊</button>
              <button class="btn btn-roxo btn-xs" onclick="abrirCompare('${p.id}')">⚖️</button>
+             <button class="btn ${p.usaSaldo?'btn-success':'btn-outline'} btn-xs" onclick="toggleUsoSaldo('${p.id}')" title="${p.usaSaldo?'Desmarcar pedido de uso de saldo':'Marcar como pedido de uso de saldo (a NF abate o saldo em aberto)'}">💳</button>
              <button class="btn btn-danger btn-xs" onclick="excluirPedido('${p.id}')" title="Marcar como excluído">🚫</button>`
         }
       </div>
@@ -6230,6 +6271,7 @@ function excluirPedido(id) {
   }
   if (!confirm(`Marcar o pedido ${id} como EXCLUÍDO?\n\nO pedido deixará de aparecer no Saldo, Pedido×NF e Dashboard.\nVocê poderá reativá-lo a qualquer momento.`)) return;
   pedidos = pedidos.map(x => x.id === id ? {...x, excluido: true, statusAnterior: x.status, status: 'Excluído'} : x);
+  _sincUsoSaldoCtrl(id);
   comissoes_data = comissoes_data.map(x => x.pedido === id ? {...x, excluido: true} : x);
   addAudit(usuarioLogado?.login || 'admin', `Pedido ${id} marcado como excluído (${p.cliente} / ${p.industria}) — comissão vinculada ocultada`, '🚫');
   syncAutoSaveHook();
@@ -6243,6 +6285,7 @@ function reativarPedido(id) {
   if (!p || !p.excluido) return;
   if (!confirm(`Reativar o pedido ${id}?\n\nEle voltará a aparecer no Saldo, Pedido×NF e Dashboard.`)) return;
   pedidos = pedidos.map(x => x.id === id ? {...x, excluido: false, status: x.statusAnterior || 'Cancelado'} : x);
+  _sincUsoSaldoCtrl(id);
   comissoes_data = comissoes_data.map(x => x.pedido === id ? {...x, excluido: false} : x);
   addAudit(usuarioLogado?.login || 'admin', `Pedido ${id} reativado (${p.cliente} / ${p.industria}) — comissão vinculada restaurada`, '✅');
   syncAutoSaveHook();
@@ -6343,6 +6386,9 @@ function novoPedido() {
   el('ped-orc-origem').value = '';
   if(el('ped-num-cliente')) { el('ped-num-cliente').value = ''; el('ped-num-cliente').style.borderColor = ''; }
   if(el('ped-num-cliente-status')) el('ped-num-cliente-status').textContent = 'Informe o número do pedido fornecido pelo cliente — será a chave principal';
+  if(el('ped-usa-saldo')) el('ped-usa-saldo').checked = false;
+  if(el('ped-saldo-origem')) el('ped-saldo-origem').value = '';
+  pedUsaSaldoChange();
   if(el('ped-add-preco-unit')) el('ped-add-preco-unit').value = '';
   if(el('ped-add-preco-badge')) el('ped-add-preco-badge').style.display = 'none';
   if(el('ped-rede-info-group')) el('ped-rede-info-group').style.display = 'none';
@@ -6404,6 +6450,9 @@ function editarPedido(id) {
   el('ped-orc-origem').value = p.orcOrigem || '';
   if(el('ped-num-cliente')) el('ped-num-cliente').value = p.numPedidoCliente || '';
   if(el('ped-num-cliente-status')) el('ped-num-cliente-status').textContent = p.numPedidoCliente ? '✅ Número registrado' : 'Informe o número do pedido fornecido pelo cliente';
+  if(el('ped-usa-saldo')) el('ped-usa-saldo').checked = !!p.usaSaldo;
+  if(el('ped-saldo-origem')) el('ped-saldo-origem').value = p.saldoOrigem || '';
+  pedUsaSaldoChange(p.id);
   if(el('ped-rede-info-group')) el('ped-rede-info-group').style.display = 'none';
   if(el('ped-add-preco-unit')) el('ped-add-preco-unit').value = '';
   if(el('ped-add-preco-badge')) el('ped-add-preco-badge').style.display = 'none';
@@ -6809,6 +6858,8 @@ function salvarPedido() {
     id: pedEditId || _gerarIdPedido(),
     tipo,
     numPedidoCliente: (el('ped-num-cliente')?.value||'').trim() || '',
+    usaSaldo: !!(el('ped-usa-saldo')||{}).checked,
+    saldoOrigem: (el('ped-usa-saldo')||{}).checked ? ((el('ped-saldo-origem')?.value||'').trim()) : '',
     cliente:cli, industria:el('ped-ind').value, data:el('ped-data').value||today(),
     cond:el('ped-cond').value, status:el('ped-status').value,
     itens:[...pedItens], total, obs:el('ped-obs').value, orcOrigem,
@@ -6891,6 +6942,7 @@ function salvarPedido() {
   }
 
   _sincLogisticaPedido({...obj, nf: nfInline});
+  const _usoSaldo = _sincUsoSaldoCtrl(obj.id);
   pedItens=[]; pedEditId=null;
   _pedNFInlineArquivos = {pdf:null, xml:null};
   closeModal('modal-pedido');
@@ -6898,7 +6950,7 @@ function salvarPedido() {
   renderComissoes(); popularSelectsDinamicos(); renderDashboard();
   syncAutoSaveHook();
   const msgNF = nfInline ? ` + NF ${nfInline.numero} registrada (Líq: ${fmt(nfInline.liquida)})` : '';
-  toast(`💾 Pedido salvo!${msgNF}`);
+  toast(`💾 Pedido salvo!${msgNF}${obj.usaSaldo && nfInline ? ' · 💳 Uso de saldo: '+fmt(nfInline.valorNF)+' abatido do saldo' : ''}`);
 }
 
 function exportarPedidoPDF(){
@@ -7142,12 +7194,15 @@ function salvarNF() {
         }
       }
       // v5: gerar saldo automaticamente se pedido > NF
-      const _saldoAuto = verificarEGerarSaldo(ped, nfObj);
+      // v54: pedido de uso de saldo não gera saldo novo — a NF abate o saldo existente
+      const _pedAtual = pedidos.find(p=>p.id===pedId) || ped;
+      const _ehUsoSaldo = !!_pedAtual.usaSaldo;
+      const _saldoAuto = _ehUsoSaldo ? null : verificarEGerarSaldo(ped, nfObj);
       if (_saldoAuto && _saldoAuto > 0) {
         addAudit(usuarioLogado?.login||'sistema', `Saldo gerado: ${fmt(_saldoAuto)} — ${ped.cliente} / ${ped.industria}`, '📊');
       }
       // v25: abater saldo existente automaticamente se este pedido tem numPedidoCliente com saldo pendente
-      const _abatidoAuto = _abaterSaldoAutomatico(ped, nfObj);
+      const _abatidoAuto = _ehUsoSaldo ? (_sincUsoSaldoCtrl(pedId), nfObj.valorNF) : _abaterSaldoAutomatico(ped, nfObj);
       if (_abatidoAuto > 0) {
         addAudit(usuarioLogado?.login||'sistema', `Saldo abatido automaticamente: ${fmt(_abatidoAuto)} — ${ped.cliente}/${ped.industria} — pedido ${ped.id}`, '💳');
         _atualizarBadgeCtrlSaldo();
@@ -8235,12 +8290,114 @@ function _saldoMostraZerados() {
    comissões e relatórios continuam vendo o valor original do pedido. Cancelar
    a tratativa remove a marca e o saldo volta.                                */
 function _pedZ(p) {
-  if (!p || !p.saldoZerado) return p;
-  const c = Object.assign({}, p);
-  c.total = p.nf ? p.nf.valorNF : 0;
-  return c;
+  if (!p) return p;
+  if (p.saldoZerado) {
+    const c = Object.assign({}, p);
+    c.total = p.nf ? p.nf.valorNF : 0;
+    return c;
+  }
+  /* v54 — Pedido de uso de saldo: fatura e gera comissão normalmente (p.total
+     intacto), mas no SALDO o valor dele vale zero — assim a NF dele abate o
+     saldo que estava em aberto para o cliente × indústria. */
+  if (p.usaSaldo) {
+    const c = Object.assign({}, p);
+    c.total = 0;
+    return c;
+  }
+  return p;
 }
 function _pedsZ(arr) { return (arr || []).map(_pedZ); }
+
+/* ══ v54 — PEDIDO DE USO DE SALDO ═════════════════════════════════════════════
+   Pedido marcado (p.usaSaldo) é faturado e gera comissão como qualquer outro,
+   mas serve para zerar ou usar parte de um saldo em aberto:
+   · Saldo Cli × Indústria: o valor do pedido conta zero (ver _pedZ), então a NF
+     dele reduz o saldo aberto do cliente × indústria.
+   · Controle de Saldos: o valor da NF é baixado dos saldos disponíveis do
+     mesmo cliente × indústria (primeiro o pedido de origem, se informado; depois
+     os mais antigos). Desmarcar, excluir ou mudar a NF estorna e refaz a baixa. */
+function _simNao(v){
+  const n = String(v==null?'':v).trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  return ['s','sim','x','1','yes','y','true','verdadeiro'].includes(n);
+}
+function _ctrlSaldoAtualizarStatus(s){
+  if((s.valorSaldo||0) < -0.01 && (s.valorRestante||0) <= 0.01) { s.status = 'NF Maior que Pedido'; return; }
+  if((s.valorRestante||0) <= 0.01) s.status = 'Utilizado Totalmente';
+  else if((s.valorUtilizado||0) > 0.01) s.status = 'Utilizado Parcialmente';
+  else s.status = 'Disponível';
+}
+function _sincUsoSaldoCtrl(pedId){
+  if(typeof ctrlSaldosData === 'undefined') return 0;
+  const idx = pedidos.findIndex(p=>p.id===pedId); if(idx<0) return 0;
+  const p = pedidos[idx];
+  const assinatura = [!!p.usaSaldo, !!p.excluido, p.nf?.numero||'', p.nf?.valorNF||0, p.saldoOrigem||'', p.cliente, p.industria].join('|');
+  if(p.usoSaldoSig === assinatura) return 0;
+  // 1) estorna o que já tinha sido baixado por este pedido
+  (p.usoSaldoCtrl||[]).forEach(u=>{
+    const s = ctrlSaldosData.find(x=>x.id===u.saldoId); if(!s) return;
+    s.valorUtilizado = _r2(Math.max(0,(s.valorUtilizado||0) - u.valor));
+    s.valorRestante  = _r2((s.valorRestante||0) + u.valor);
+    _ctrlSaldoAtualizarStatus(s);
+    _addCtrlSaldoHistorico('estorno', s, `Estorno do uso de saldo do pedido ${p.id} (desmarcado, excluído ou NF alterada)`,
+      { pedidoDestino:p.id, nfDestino:p.nf?.numero||'', valor:u.valor });
+  });
+  // 2) baixa de novo, se continuar valendo
+  const usos = []; let total = 0;
+  if(p.usaSaldo && p.nf && !p.excluido){
+    let resta = _r2(p.nf.valorNF||0);
+    const orig = String(p.saldoOrigem||'').trim().toLowerCase();
+    const ehOrig = s => orig && (String(s.numPedidoCliente||'').toLowerCase()===orig || String(s.pedidosIds||'').toLowerCase().split(/\s*,\s*/).includes(orig)) ? 1 : 0;
+    ctrlSaldosData
+      .map((s,i)=>({s,i}))
+      .filter(x=>x.s.cliente===p.cliente && x.s.industria===p.industria && (x.s.valorRestante||0) > 0.01)
+      .sort((a,b)=> (ehOrig(b.s)-ehOrig(a.s)) || (a.i-b.i))
+      .forEach(({s})=>{
+        if(resta <= 0.009) return;
+        const v = _r2(Math.min(s.valorRestante, resta));
+        s.valorUtilizado = _r2((s.valorUtilizado||0) + v);
+        s.valorRestante  = _r2(s.valorRestante - v);
+        _ctrlSaldoAtualizarStatus(s);
+        resta = _r2(resta - v); total = _r2(total + v);
+        usos.push({saldoId:s.id, valor:v});
+        _addCtrlSaldoHistorico('utilizacao', s, `Uso de saldo: pedido ${p.id} / NF ${p.nf.numero} (pedido marcado como uso de saldo)`,
+          { pedidoDestino:p.id, nfDestino:p.nf.numero, valor:v, comissaoGerada:true });
+      });
+    if(total > 0) addAudit(usuarioLogado?.login||'sistema', `💳 Uso de saldo: ${fmt(total)} baixado — ${p.cliente}/${p.industria} — pedido ${p.id} / NF ${p.nf.numero}`, '💳');
+  }
+  pedidos[idx] = {...p, usoSaldoCtrl: usos, usoSaldoSig: assinatura};
+  try { _atualizarBadgeCtrlSaldo(); } catch(e) {}
+  return total;
+}
+function toggleUsoSaldo(id){
+  const p = pedidos.find(x=>x.id===id); if(!p) return;
+  const marcar = !p.usaSaldo;
+  const msg = marcar
+    ? `Marcar o pedido ${id} como PEDIDO DE USO DE SALDO?\n\n${p.cliente} × ${p.industria}\n\nFaturamento e comissão continuam iguais. No saldo, a NF deste pedido ${p.nf?'('+fmt(p.nf.valorNF)+') ':''}passa a abater o saldo em aberto do cliente × indústria.`
+    : `Desmarcar o pedido ${id} como uso de saldo?\n\nEle volta a contar como pedido normal no saldo e a baixa feita no Controle de Saldos é estornada.`;
+  if(!confirm(msg)) return;
+  pedidos = pedidos.map(x => x.id===id ? {...x, usaSaldo: marcar, saldoOrigem: marcar ? (x.saldoOrigem||'') : ''} : x);
+  const baixado = _sincUsoSaldoCtrl(id);
+  addAudit(usuarioLogado?.login||'admin', `Pedido ${id} ${marcar?'marcado':'desmarcado'} como uso de saldo (${p.cliente} / ${p.industria})`, '💳');
+  syncAutoSaveHook();
+  renderPedidos(); try{ renderSaldoAtivo(); }catch(e){ try{ renderSaldo(); }catch(_){} }
+  toast(marcar ? `💳 Pedido ${id} marcado como uso de saldo.${p.nf?' A NF de '+fmt(p.nf.valorNF)+' agora abate o saldo.':' A baixa acontece quando a NF for lançada.'}` : `Pedido ${id} voltou a ser pedido normal.`);
+}
+// Saldo em aberto ao vivo (mesma conta da tela Saldo Cli × Indústria)
+function _saldoAbertoCliInd(cli, ind, ignorarId){
+  const ps = _pedsZ(pedidos.filter(p=>!p.excluido && p.cliente===cli && p.industria===ind && p.id!==ignorarId));
+  return _r2(ps.reduce((a,p)=>a+(p.total||0),0) - ps.filter(p=>p.nf).reduce((a,p)=>a+(p.nf.valorNF||0),0));
+}
+function pedUsaSaldoChange(pedId){
+  const on = !!(el('ped-usa-saldo')||{}).checked;
+  const w = el('ped-saldo-origem-wrap'); if(w) w.style.display = on ? '' : 'none';
+  const info = el('ped-saldo-info'); if(!info || !on) return;
+  const cli = (el('ped-cli')||{}).value||'', ind = (el('ped-ind')||{}).value||'';
+  if(!cli || !ind){ info.textContent = 'Escolha cliente e indústria para ver o saldo em aberto.'; info.style.color='#888'; return; }
+  const v = _saldoAbertoCliInd(cli, ind, pedId || pedEditId);
+  info.style.color = v > 0.01 ? '#1e7a46' : '#b7791f';
+  info.textContent = v > 0.01 ? `Saldo em aberto de ${cli} × ${ind}: ${fmt(v)}` : `⚠️ ${cli} × ${ind} não tem saldo em aberto no momento.`;
+}
+
 
 /* ══ LIMPEZA DOS DADOS DE DEMONSTRAÇÃO ══════════════════════════════════════
    A base carrega um conjunto de exemplo que veio da montagem original: 34
@@ -8580,6 +8737,7 @@ function renderSaldo() {
         <td>
           <span class="tag">${esc(ind)}</span>
           <div style="font-size:10px;color:#aaa;margin-top:3px">${qtdPeds} pedido${qtdPeds!==1?'s':''}</div>
+          ${(()=>{ const u=pedsInd.filter(p=>p.usaSaldo&&p.nf&&!p.saldoZerado); return u.length?`<div style="font-size:10px;color:var(--verde);font-weight:700;margin-top:2px" title="${u.map(p=>p.id+' / NF '+p.nf.numero).join(', ')}">💳 ${u.length} uso(s) de saldo: −${fmt(u.reduce((a,p)=>a+(p.nf.valorNF||0),0))}</div>`:''; })()}
         </td>
         <td class="bold">${fmt(pTot)}</td>
         <td>${nfTot>0?fmt(nfTot):'<span style="color:#aaa">Não faturado</span>'}</td>
@@ -11247,6 +11405,12 @@ const IMPORT_COLS = {
     {key:'descPct',   label:'Desconto',           req:false, hint:'Ex: 10 (sem %)'},
     {key:'precoUnit', label:'Preço Unitário',     req:false, hint:'Se vazio, busca no catálogo'},
     {key:'total',     label:'Total Item',         req:false, hint:'Se vazio, calcula: Preço × Qtd × (1 - Desc%)'},
+    {key:'numPedidoCliente', label:'Nº Pedido Cliente', req:false, hint:'Número do pedido do cliente (opcional)'},
+    {key:'nf_numero', label:'Número NF',          req:false, hint:'Se o pedido já foi faturado'},
+    {key:'nf_valor',  label:'Valor NF',           req:false, hint:'Valor total da NF'},
+    {key:'nf_data',   label:'Data NF',            req:false, hint:'DD/MM/AAAA — data do faturamento'},
+    {key:'usaSaldo',  label:'Faturamento de Saldo (S/N)', req:false, hint:'S = pedido que zera/usa saldo em aberto — a NF abate o saldo automaticamente'},
+    {key:'saldoOrigem', label:'Pedido Origem do Saldo', req:false, hint:'Opcional: nº do pedido cujo saldo está sendo usado'},
   ],
   crm: [
     {key:'tipo',     label:'Tipo',        req:true,  hint:'Cliente ou Indústria'},
@@ -11274,7 +11438,10 @@ const _HMB = {'status':'status','situacao':'status','obs':'obs','observacoes':'o
 const _HMC = Object.assign({},_HMB,{'nome':'nome','razao social':'nome','nome / razao social':'nome','empresa':'nome','cliente':'nome','nome fantasia':'fantasia','fantasia':'fantasia','cnpj':'cnpj','cpf/cnpj':'cnpj','ie':'ie','inscricao estadual':'ie','inscricao':'ie','insc estadual':'ie','insc. estadual':'ie','rg estadual':'ie','segmento':'segmento','perfil':'segmento','tipo cliente':'segmento','endereco':'endereco','endereco completo':'endereco','logradouro':'endereco','rua':'endereco','rua numero':'endereco','rua/numero':'endereco','endereco rua numero complemento':'endereco','bairro':'bairro','cidade':'cidade','cidade/uf':'cidade','cidade / uf':'cidade','localidade':'cidade','estado':'cidade','municipio':'cidade','cep':'cep','codigo postal':'cep','prazo':'prazo','prazo pgto':'prazo','prazo pagamento':'prazo','prazo de pagamento':'prazo','rede':'rede','grupo':'rede'});
 const _HMI = Object.assign({},_HMB,{'nome':'nome','marca':'nome','laboratorio':'nome','fabricante':'nome','razao social':'razao','razao social completa':'razao','cnpj':'cnpj','% comissao':'pct','comissao %':'pct','pct':'pct','percentual':'pct','comissao':'pct','tipo comissao':'tipoCom','tipo com':'tipoCom'});
 const _HMP = Object.assign({},_HMB,{'codigo':'cod','cod':'cod','sku':'cod','ref':'cod','referencia':'cod','codigo produto':'cod','ean':'ean','codigo de barras':'ean','barcode':'ean','gtin':'ean','descricao':'desc','descricao produto':'desc','produto':'desc','item':'desc','nome produto':'desc','industria':'ind','fabricante':'ind','marca':'ind','laboratorio':'ind','nome industria':'ind','preco':'preco','preco tabela':'preco','valor':'preco','preco tabela base':'preco','unidade':'unid','unid':'unid','un':'unid','categoria':'cat','cat':'cat','preco distribuidor':'precoDistribuidor','distribuidor':'precoDistribuidor','preco dist':'precoDistribuidor','preco atacado':'precoAtacado','atacado':'precoAtacado','preco atac':'precoAtacado','preco varejo':'precoVarejo','varejo':'precoVarejo','preco var':'precoVarejo','codigo mg':'codigoMG','cod mg':'codigoMG','codigo sp':'codigoSP','cod sp':'codigoSP','codigo ba':'codigoBA','cod ba':'codigoBA','codigo go':'codigoGO','cod go':'codigoGO','codigo rj':'codigoRJ','cod rj':'codigoRJ','codigo pr':'codigoPR','cod pr':'codigoPR','codigo sc':'codigoSC','cod sc':'codigoSC','codigo rs':'codigoRS','cod rs':'codigoRS','ean mg':'eanMG','ean minas':'eanMG','ean minas gerais':'eanMG','ean sp':'eanSP','ean sao paulo':'eanSP','ean ba':'eanBA','ean bahia':'eanBA','ean go':'eanGO','ean rj':'eanRJ','ean pr':'eanPR','ean sc':'eanSC','ean rs':'eanRS','canais':'canais','canais disponiveis':'canais','disponibilidade':'canais','canal':'canais'});
-const _HMD = Object.assign({},_HMB,{'cliente':'cliente','razao social':'cliente','industria':'industria','nome industria':'industria','tipo':'tipo','tipo pedido':'tipo','data':'data','data pedido':'data','data emissao':'data','condicao':'cond','cond':'cond','prazo pgto':'cond','condicao comercial':'cond','condicao pagamento':'cond','grupo':'grupo','pedido':'grupo','num pedido':'grupo','numero pedido':'grupo','id pedido':'grupo','codigo':'cod','cod':'cod','cod produto':'cod','cod. produto':'cod','codigo produto':'cod','sku':'cod','ref':'cod','descricao':'desc','descricao produto':'desc','produto':'desc','item':'desc','nome produto':'desc','qtd':'qtd','quantidade':'qtd','quant':'qtd','qty':'qtd','desconto':'descPct','desc %':'descPct','% desconto':'descPct','pct desconto':'descPct','descpct':'descPct','desconto %':'descPct','preco unit':'precoUnit','preco unitario':'precoUnit','valor unit':'precoUnit','preco un':'precoUnit','preco':'precoUnit','total item':'total','total':'total','valor total':'total','subtotal':'total','valor':'total','status':'status','situacao':'status','% comissao':'pct','comissao %':'pct','pct comissao':'pct','percentual comissao':'pct','taxa comissao':'pct','nf':'nf_numero','numero nf':'nf_numero','num nf':'nf_numero','nota fiscal':'nf_numero','nf numero':'nf_numero','numero da nf':'nf_numero','valor nf':'nf_valor','valor faturado':'nf_valor','valor nota':'nf_valor','valor nota fiscal':'nf_valor','vl nf':'nf_valor','nf valor':'nf_valor','data nf':'nf_data','data faturamento':'nf_data','data nota':'nf_data','data nota fiscal':'nf_data','dia faturado':'nf_data','dt nf':'nf_data','nf data':'nf_data','emissao nf':'nf_data'});
+const _HMD = Object.assign({},_HMB,{'cliente':'cliente','razao social':'cliente','industria':'industria','nome industria':'industria','tipo':'tipo','tipo pedido':'tipo','data':'data','data pedido':'data','data emissao':'data','condicao':'cond','cond':'cond','prazo pgto':'cond','condicao comercial':'cond','condicao pagamento':'cond','grupo':'grupo','pedido':'grupo','num pedido':'grupo','numero pedido':'grupo','id pedido':'grupo','codigo':'cod','cod':'cod','cod produto':'cod','cod. produto':'cod','codigo produto':'cod','sku':'cod','ref':'cod','descricao':'desc','descricao produto':'desc','produto':'desc','item':'desc','nome produto':'desc','qtd':'qtd','quantidade':'qtd','quant':'qtd','qty':'qtd','desconto':'descPct','desc %':'descPct','% desconto':'descPct','pct desconto':'descPct','descpct':'descPct','desconto %':'descPct','preco unit':'precoUnit','preco unitario':'precoUnit','valor unit':'precoUnit','preco un':'precoUnit','preco':'precoUnit','total item':'total','total':'total','valor total':'total','subtotal':'total','valor':'total','status':'status','situacao':'status','% comissao':'pct','comissao %':'pct','pct comissao':'pct','percentual comissao':'pct','taxa comissao':'pct','nf':'nf_numero','numero nf':'nf_numero','num nf':'nf_numero','nota fiscal':'nf_numero','nf numero':'nf_numero','numero da nf':'nf_numero','valor nf':'nf_valor','valor faturado':'nf_valor','valor nota':'nf_valor','valor nota fiscal':'nf_valor','vl nf':'nf_valor','nf valor':'nf_valor','data nf':'nf_data','data faturamento':'nf_data','data nota':'nf_data','data nota fiscal':'nf_data','dia faturado':'nf_data','dt nf':'nf_data','nf data':'nf_data','emissao nf':'nf_data',
+  'n pedido cliente':'numPedidoCliente','no pedido cliente':'numPedidoCliente','numero pedido cliente':'numPedidoCliente','num pedido cliente':'numPedidoCliente','pedido cliente':'numPedidoCliente','numero do pedido do cliente':'numPedidoCliente',
+  'faturamento de saldo s/n':'usaSaldo','faturamento de saldo':'usaSaldo','fat saldo':'usaSaldo','fat. saldo':'usaSaldo','uso de saldo':'usaSaldo','usa saldo':'usaSaldo','pedido de saldo':'usaSaldo','abate saldo':'usaSaldo','saldo s/n':'usaSaldo',
+  'pedido origem do saldo':'saldoOrigem','pedido origem':'saldoOrigem','origem do saldo':'saldoOrigem','origem saldo':'saldoOrigem','pedido de origem':'saldoOrigem'});
 // ── Mapas financeiros e CRM ──
 const _HMCC = {
   'cliente':'cliente','razao social':'cliente','nome':'cliente','sacado':'cliente',
@@ -12513,6 +12680,8 @@ function confirmarImport() {
 
       const temCod = !!(row.cod||'').toString().trim();
       const temGrupo = !!(row.grupo||'').toString().trim();
+      const _usaSaldo = _simNao(row.usaSaldo);
+      const _numCli = (row.numPedidoCliente||'').toString().trim();
 
       // Chave: grupo explícito > produto (agrupa itens por cli+ind+tipo+data+cond) > sequencial (linha individual)
       let chave;
@@ -12524,7 +12693,7 @@ function confirmarImport() {
         const dataKey = (row.data||'').trim() || '__SEMDATA__';
         const condKey = (row.cond||'').trim() || '__SEMCOND__';
         const tipoKey = isBonifTipo ? 'bonificacao' : 'venda';
-        chave = [cli, ind, tipoKey, dataKey, condKey].join('|');
+        chave = [cli, ind, tipoKey, dataKey, condKey, _numCli, _usaSaldo?'SALDO':''].join('|');
       } else {
         // Sem produto e sem grupo: cada linha é um pedido separado
         chave = [cli, ind, row.data||'', row.cond||'', '__SEQ__'+(++_grupoSeq)].join('|');
@@ -12550,7 +12719,10 @@ function confirmarImport() {
           nf_numero: _nfNum,
           nf_valor:  _nfVal,
           nf_data:   _nfData,
-          pct:       _pct
+          pct:       _pct,
+          numPedidoCliente: _numCli,
+          usaSaldo:  _usaSaldo,
+          saldoOrigem: (row.saldoOrigem||'').toString().trim()
         };
       } else {
         // Atualiza campos de NF e % se vieram nessa linha (prioriza primeiro valor não vazio)
@@ -12558,6 +12730,9 @@ function confirmarImport() {
         if(!grupos[chave].nf_valor  && _nfVal) grupos[chave].nf_valor  = _nfVal;
         if(!grupos[chave].nf_data   && _nfData) grupos[chave].nf_data  = _nfData;
         if(!grupos[chave].pct       && _pct)   grupos[chave].pct       = _pct;
+        if(_usaSaldo) grupos[chave].usaSaldo = true;
+        if(!grupos[chave].numPedidoCliente && _numCli) grupos[chave].numPedidoCliente = _numCli;
+        if(!grupos[chave].saldoOrigem && row.saldoOrigem) grupos[chave].saldoOrigem = String(row.saldoOrigem).trim();
       }
 
       if(_impRowTotal>0) grupos[chave]._totalBruto=(grupos[chave]._totalBruto||0)+_impRowTotal;
@@ -12600,6 +12775,7 @@ function confirmarImport() {
     });
 
     let comissoesGeradas = 0;
+    let usosSaldoImp = 0;
     Object.values(grupos).forEach(g => {
       // CORREÇÃO v5: total dos itens já considera desconto em cada item (precoUnit * qtd com descPct)
       const totalItens = g.itens.length>0 ? g.itens.reduce((s,i)=>s+i.total,0) : 0;
@@ -12628,9 +12804,12 @@ function confirmarImport() {
       const pedObj = {
         id: pedId, tipo: g.tipo, cliente: g.cliente, industria: g.industria,
         data: g.data, cond: g.cond, status: statusFinal,
-        itens: g.itens, total, obs: g.obs, orcOrigem: '', nf: nfObj, _importado: true
+        itens: g.itens, total, obs: g.obs, orcOrigem: '', nf: nfObj, _importado: true,
+        numPedidoCliente: g.numPedidoCliente || '',
+        usaSaldo: !!g.usaSaldo, saldoOrigem: g.usaSaldo ? (g.saldoOrigem||'') : ''
       };
       pedidos.push(pedObj);
+      if(pedObj.usaSaldo) { _sincUsoSaldoCtrl(pedId); if(nfObj) usosSaldoImp += nfObj.valorNF||0; }
       logisticaData.push({pedId, cliente: g.cliente, industria: g.industria,
           data: g.data, previsao: '', dataEntrega: '',
           statusLog: nfObj ? 'Faturado' : 'Pedido Digitado', obs: ''});
@@ -12664,7 +12843,7 @@ function confirmarImport() {
 
     const itensZero = Object.values(grupos).reduce((acc,g)=>acc+g.itens.filter(i=>i.precoUnit===0).length,0);
     const aviso = itensZero > 0 ? ` ⚠️ ${itensZero} item(ns) com preço R$0 — edite para corrigir.` : '';
-    const msgCom = comissoesGeradas > 0 ? ` · ${comissoesGeradas} comissão(ões) gerada(s).` : '';
+    const msgCom = (comissoesGeradas > 0 ? ` · ${comissoesGeradas} comissão(ões) gerada(s).` : '') + (usosSaldoImp > 0 ? ` · 💳 ${fmt(usosSaldoImp)} abatido(s) de saldo.` : '');
 
     closeModal('modal-import');
     renderPedidos(); renderLogistica(); renderSaldo(); renderFaturamento();
@@ -12915,9 +13094,11 @@ function baixarModeloImport() {
     ],
     pedido: [
       // Cliente       | Indústria | Tipo        | Data       | Condição | Status    | Cód.     | Descrição                   | Qtd | Desconto | Preço Unit | Total
-      ['Farmácia Central', 'LABOTRAT', 'venda',        '01/03/2026', '60D', 'Implantado', 'LAB-001', 'Shampoo Hidratação 300ml',    '2',  '10',      '18.00',    '32.40'],
-      ['Farmácia Central', 'LABOTRAT', 'venda',        '01/03/2026', '60D', 'Implantado', 'LAB-002', 'Condicionador Nutrição 250ml','3',  '0',       '18.00',    '54.00'],
+      ['Farmácia Central', 'LABOTRAT', 'venda',        '01/03/2026', '60D', 'Implantado', 'LAB-001', 'Shampoo Hidratação 300ml',    '2',  '10',      '18.00',    '32.40', '10001', '', '', '', 'N', ''],
+      ['Farmácia Central', 'LABOTRAT', 'venda',        '01/03/2026', '60D', 'Implantado', 'LAB-002', 'Condicionador Nutrição 250ml','3',  '0',       '18.00',    '54.00', '10001', '', '', '', 'N', ''],
       ['DCA Bahia',        'ZALIKE',   'bonificacao',  '05/03/2026', '90D', 'Implantado', 'ZAL-010', 'Kit Presente Premium',        '1',  '0',       '45.00',    '45.00'],
+      // Pedido de USO DE SALDO: fatura normal, e a NF abate o saldo em aberto do pedido 10001
+      ['Farmácia Central', 'LABOTRAT', 'venda',        '20/03/2026', '60D', 'Faturado total', 'LAB-001', 'Shampoo Hidratação 300ml', '5', '0',  '18.00',    '90.00', '10050', '000789', '90.00', '22/03/2026', 'S', '10001'],
     ],
   };
   const rows = [header];
@@ -12930,14 +13111,15 @@ function baixarModeloImport() {
   const ws = XLSX.utils.aoa_to_sheet(rows);
   // Para pedidos: força coluna Data (índice 3) como texto para evitar conversão serial
   if(importTipo === 'pedido') {
-    const dataColIdx = 3; // coluna D = índice 3 (Data)
-    for(let r = 1; r < rows.length; r++) {
-      const cellAddr = XLSX.utils.encode_cell({c: dataColIdx, r});
-      if(ws[cellAddr]) { ws[cellAddr].t = 's'; ws[cellAddr].z = '@'; }
-    }
+    [3, 15].forEach(dataColIdx => { // Data Pedido (D) e Data NF (P)
+      for(let r = 1; r < rows.length; r++) {
+        const cellAddr = XLSX.utils.encode_cell({c: dataColIdx, r});
+        if(ws[cellAddr]) { ws[cellAddr].t = 's'; ws[cellAddr].z = '@'; }
+      }
+    });
   }
   ws['!cols'] = importTipo === 'pedido'
-    ? [{wch:22},{wch:14},{wch:12},{wch:12},{wch:10},{wch:12},{wch:12},{wch:28},{wch:6},{wch:9},{wch:13},{wch:12}]
+    ? [{wch:22},{wch:14},{wch:12},{wch:12},{wch:10},{wch:14},{wch:12},{wch:28},{wch:6},{wch:9},{wch:13},{wch:12},{wch:16},{wch:12},{wch:12},{wch:12},{wch:24},{wch:22}]
     : cols.map(()=>({wch:22}));
   XLSX.utils.book_append_sheet(wb, ws, titulos[importTipo]||'Modelo');
   XLSX.writeFile(wb, `Modelo_Importacao_${titulos[importTipo]||importTipo}.xlsx`);
@@ -14554,6 +14736,141 @@ function _logIsHoje(l) {
   return prev.getTime() === hoje.getTime();
 }
 
+// v54: mês de faturamento (AAAA-MM) a partir da data da NF; '' se não faturado
+function _logMesFat(nfData) {
+  if(!nfData) return '';
+  const str = String(nfData).trim();
+  let mt = str.match(/^(\d{4})-(\d{2})/);
+  if(mt) return `${mt[1]}-${mt[2]}`;
+  mt = str.match(/^\d{1,2}\/(\d{1,2})\/(\d{4})/);
+  if(mt) return `${mt[2]}-${String(mt[1]).padStart(2,'0')}`;
+  return '';
+}
+
+
+/* ══ v54 — CUMPRIMENTO DE PRAZOS (premiação) ══════════════════════════════════
+   Cada item conta no mês em que o PRAZO vence:
+   · Tratativa: no prazo = solucionada até a data limite; fora = solucionada
+     depois, ou ainda aberta com o limite vencido; pendente = aberta e no prazo.
+   · Logística: no prazo = data de entrega real ≤ previsão (NF + 15 dias úteis
+     ou a previsão manual); fora = entregue depois, ou não entregue e vencida.
+   Canceladas e zeramentos não entram.                                         */
+function _isoParaDate(iso){ const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?new Date(+m[1],+m[2]-1,+m[3]):null; }
+function _mesKey(d){ return d ? d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0') : ''; }
+function _mesKeyLabel(k){ const [a,m]=k.split('-'); return ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][+m-1]+'/'+a; }
+
+function _logResultadoPrazo(l){
+  if(l.statusLog==='Cancelado') return {tipo:'excluir'};
+  const prev = _isoParaDate(l.previsao);
+  if(!prev) return {tipo:'excluir'};
+  const ent = _isoParaDate(l.dataEntrega);
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  if(ent){ const dias=_diasEntre(prev, ent); return {tipo: dias<=0?'no-prazo':'fora', dias:Math.max(0,dias), limite:prev}; }
+  if(l.statusLog==='Entregue'||l.statusLog==='Finalizado') return {tipo:'sem-data', limite:prev};
+  if(prev < hoje) return {tipo:'fora', dias:_diasEntre(prev, hoje), limite:prev, aberto:true};
+  return {tipo:'pendente', limite:prev};
+}
+
+function _pzColetar(){
+  const itensT = tratativas.filter(t=>t.tipo!=='zeramento' && t.status!=='cancelada').map(t=>{
+    const i = _tratPrazoInfo(t);
+    const tipo = i.tipo==='sol-ok'?'no-prazo' : (i.tipo==='sol-fora'||i.tipo==='atrasada')?'fora' : 'pendente';
+    const dias = i.tipo==='sol-fora' ? i.dias - _tratPrazoDias(t) : (i.tipo==='atrasada' ? Math.abs(i.restam) : 0);
+    return {mod:'Tratativa', id:t.id, sub:TRAT_TIPO_NOME[t.tipo]||t.tipo, pedido:t.pedido, cliente:t.cliente, industria:t.industria,
+      limite:i.limite, conclusao:t.status==='solucionada'?(t.dataSolucao||'').slice(0,10):'', resp:t.usuarioSolucao||t.usuario||'',
+      tipo, dias, aberto:t.status==='ativa'};
+  }).filter(x=>x.limite);
+  const itensL = [];
+  pedidos.filter(p=>!p.excluido).forEach(p=>{
+    const lr = logisticaData.find(x=>x.pedId===p.id) || {};
+    const l = {statusLog:lr.statusLog||'Pedido Digitado', dataEntrega:lr.dataEntrega||'', previsao:_logPrevisaoEfetiva(lr, p.nf?.data)};
+    const r = _logResultadoPrazo(l);
+    if(r.tipo==='excluir') return;
+    itensL.push({mod:'Logística', id:p.id, sub:p.nf?.numero?'NF '+p.nf.numero:'', pedido:p.id, cliente:p.cliente, industria:p.industria,
+      limite:r.limite, conclusao:l.dataEntrega?l.dataEntrega.split('-').reverse().join('/'):'', resp:'',
+      tipo:r.tipo, dias:r.dias||0, aberto:!!r.aberto});
+  });
+  return {itensT, itensL};
+}
+
+function abrirPainelPrazos(foco){
+  window._pzFoco = foco || 'tratativas';
+  const {itensT, itensL} = _pzColetar();
+  const meses = [...new Set([...itensT, ...itensL].map(x=>_mesKey(x.limite)).filter(Boolean))].sort().reverse();
+  const atual = _mesKey(new Date());
+  const selM = el('pz-mes');
+  selM.innerHTML = '<option value="">📅 Todos os meses</option>' + meses.map(m=>`<option value="${m}">Prazo em ${_mesKeyLabel(m)}</option>`).join('');
+  selM.value = meses.includes(atual) ? atual : (meses[0]||'');
+  const inds = [...new Set([...itensT, ...itensL].map(x=>String(x.industria||'').trim()).filter(_indValidaFiltro))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  el('pz-ind').innerHTML = '<option value="">🏭 Todas as indústrias</option>' + inds.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('');
+  renderPainelPrazos();
+  openModal('modal-prazos');
+}
+
+function _pzFiltrar(){
+  const mes = (el('pz-mes')||{}).value||'', ind = (el('pz-ind')||{}).value||'';
+  const f = x => (!mes || _mesKey(x.limite)===mes) && (!ind || String(x.industria||'').trim()===ind);
+  const {itensT, itensL} = _pzColetar();
+  return {T:itensT.filter(f), L:itensL.filter(f), mes, ind};
+}
+
+function _pzResumo(arr){
+  const ok=arr.filter(x=>x.tipo==='no-prazo').length, fora=arr.filter(x=>x.tipo==='fora').length;
+  const pend=arr.filter(x=>x.tipo==='pendente').length, semData=arr.filter(x=>x.tipo==='sem-data').length;
+  const base=ok+fora;
+  return {ok, fora, pend, semData, base, pct: base? Math.round(ok/base*1000)/10 : null};
+}
+
+function renderPainelPrazos(){
+  const {T, L, mes, ind} = _pzFiltrar();
+  const rt=_pzResumo(T), rl=_pzResumo(L);
+  const cor = p => p===null?'#999':(p>=90?'var(--verde)':(p>=75?'#b7791f':'var(--vermelho)'));
+  const card = (titulo, r, extra) => `<div class="kpi-card" style="border-top:4px solid ${cor(r.pct)}">
+      <div class="kpi-label">${titulo}</div>
+      <div class="kpi-value" style="color:${cor(r.pct)}">${r.pct===null?'—':String(r.pct).replace('.',',')+'%'}</div>
+      <div class="kpi-sub">✅ ${r.ok} no prazo · ⚠️ ${r.fora} fora${r.pend?` · ⏳ ${r.pend} em andamento`:''}${extra||''}</div></div>`;
+  const porTipo = TRAT_TIPOS_PRAZO.map(tp=>{ const r=_pzResumo(T.filter(x=>x.sub===TRAT_TIPO_NOME[tp])); return r.base||r.pend?`<tr>
+      <td>${TRAT_TIPO_NOME[tp]}</td><td>${_tratPrazoDiasTipo(tp)} dias</td><td class="verde bold">${r.ok}</td><td class="vermelho bold">${r.fora}</td><td>${r.pend}</td>
+      <td class="bold" style="color:${cor(r.pct)}">${r.pct===null?'—':String(r.pct).replace('.',',')+'%'}</td></tr>`:''; }).join('');
+  const fora = [...T, ...L].filter(x=>x.tipo==='fora').sort((a,b)=>b.dias-a.dias);
+  const semData = L.filter(x=>x.tipo==='sem-data');
+  const fmtD = d => d ? d.toLocaleDateString('pt-BR') : '—';
+  el('pz-body').innerHTML = `
+    <div class="alert alert-info" style="margin-bottom:12px">Cada item conta no <strong>mês em que o prazo venceu</strong>. % = no prazo ÷ (no prazo + fora do prazo). Itens ainda dentro do prazo aparecem como "em andamento" e não entram no %. Canceladas e zeramentos não contam.</div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px">
+      ${card('🔁 Tratativas solucionadas no prazo', rt)}
+      ${card('🚚 Entregas no prazo', rl, rl.semData?` · ❓ ${rl.semData} sem data de entrega`:'')}
+    </div>
+    <div class="card" style="margin-bottom:14px"><div class="card-title">🔁 Tratativas por tipo</div>
+      <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Prazo</th><th>No prazo</th><th>Fora</th><th>Em andamento</th><th>%</th></tr></thead>
+      <tbody>${porTipo || '<tr><td colspan="6" style="text-align:center;color:#aaa">Nenhuma tratativa com prazo neste período.</td></tr>'}</tbody></table></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="card-title">⚠️ Fora do prazo (${fora.length})</div>
+      <div class="table-wrap"><table><thead><tr><th>Módulo</th><th>ID</th><th>Tipo / NF</th><th>Cliente</th><th>Indústria</th><th>Limite</th><th>Concluído em</th><th>Atraso</th></tr></thead>
+      <tbody>${fora.length ? fora.map(x=>`<tr><td>${x.mod}</td><td class="mono bold">${esc(x.id)}</td><td>${esc(x.sub)}</td><td>${esc(x.cliente)}</td><td><span class="tag">${esc(x.industria)}</span></td>
+        <td>${fmtD(x.limite)}</td><td>${x.conclusao||'<span style="color:var(--vermelho)">em aberto</span>'}</td><td class="vermelho bold">${x.dias}d</td></tr>`).join('')
+        : '<tr><td colspan="8" style="text-align:center;color:#aaa">Nenhum item fora do prazo 🎉</td></tr>'}</tbody></table></div></div>
+    ${semData.length ? `<div class="alert alert-warning">❓ ${semData.length} pedido(s) marcados como Entregue/Finalizado <strong>sem data de entrega</strong> — preencha a data na Logística para entrarem no cálculo: ${semData.slice(0,15).map(x=>esc(x.id)).join(', ')}${semData.length>15?'…':''}</div>`:''}
+  `;
+}
+
+function exportarPainelPrazos(){
+  const {T, L, mes, ind} = _pzFiltrar();
+  const rt=_pzResumo(T), rl=_pzResumo(L);
+  const per = (mes?_mesKeyLabel(mes):'Todos os meses') + (ind?' · '+ind:'');
+  const sit = {'no-prazo':'No prazo','fora':'Fora do prazo','pendente':'Em andamento','sem-data':'Sem data de entrega'};
+  const rows = [['CUMPRIMENTO DE PRAZOS — PREMIAÇÃO'], ['Período (mês do prazo): '+per], [''],
+    ['Indicador','No prazo','Fora do prazo','Em andamento','% no prazo'],
+    ['Tratativas', rt.ok, rt.fora, rt.pend, rt.pct===null?'':rt.pct/100],
+    ['Entregas (Logística)', rl.ok, rl.fora, rl.pend, rl.pct===null?'':rl.pct/100], [''],
+    ['Módulo','ID','Tipo / NF','Pedido','Cliente','Indústria','Data limite','Concluído em','Situação','Dias de atraso']];
+  [...T, ...L].forEach(x=>rows.push([x.mod, x.id, x.sub, x.pedido, x.cliente, x.industria,
+    x.limite?x.limite.toLocaleDateString('pt-BR'):'', x.conclusao||'', sit[x.tipo]||x.tipo, x.tipo==='fora'?x.dias:'']));
+  const wb = XLSX.utils.book_new(); const ws = XLSX.utils.aoa_to_sheet(rows);
+  ['E5','E6'].forEach(c=>{ if(ws[c] && typeof ws[c].v==='number') ws[c].z='0.0%'; });
+  XLSX.utils.book_append_sheet(wb, ws, 'Prazos');
+  XLSX.writeFile(wb, 'Cumprimento_Prazos_'+(mes||'todos')+'.xlsx');
+}
+
 function renderLogistica() {
   const tbody = el('log-tbody'); if(!tbody) return;
   const busca      = (el('log-busca')||{}).value?.toLowerCase()||'';
@@ -14648,26 +14965,22 @@ function renderLogistica() {
     }
   }
 
-  // Popula select de meses dinamicamente
+  // Popula select de meses dinamicamente — v54: pelo MÊS DE FATURAMENTO (data da NF),
+  // não pela data de implantação do pedido.
   const selMes = el('log-filtro-mes');
   if(selMes) {
     const mesesSet = new Set();
-    pedElegiveis.forEach(p => {
-      if(p.data) {
-        let ano, mes;
-        if(p.data.includes('/')) { const pt=p.data.split('/'); mes=pt[1]; ano=pt[2]; }
-        else if(p.data.includes('-')) { const pt=p.data.split('-'); ano=pt[0]; mes=pt[1]; }
-        if(ano && mes) mesesSet.add(`${ano}-${mes}`);
-      }
-    });
+    let temSemNF = false;
+    list.forEach(l => { const k = _logMesFat(l.nfData); if(k) mesesSet.add(k); else temSemNF = true; });
     const nomeMes = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
     const mesesOrdenados = Array.from(mesesSet).sort().reverse();
     const valorAtual = selMes.value;
-    selMes.innerHTML = '<option value="">📅 Todos os meses</option>' +
+    selMes.innerHTML = '<option value="">📅 Todos os meses (faturamento)</option>' +
       mesesOrdenados.map(m => {
         const [a,mm] = m.split('-');
-        return `<option value="${m}" ${valorAtual===m?'selected':''}>${nomeMes[parseInt(mm,10)-1]}/${a}</option>`;
-      }).join('');
+        return `<option value="${m}" ${valorAtual===m?'selected':''}>Fat. ${nomeMes[parseInt(mm,10)-1]}/${a}</option>`;
+      }).join('') +
+      (temSemNF ? `<option value="__semnf" ${valorAtual==='__semnf'?'selected':''}>⏳ Ainda não faturados</option>` : '');
   }
 
   // Aplica filtros
@@ -14680,13 +14993,8 @@ function renderLogistica() {
   );
   if(filtSt)   list = list.filter(l => l.statusLog === filtSt);
   if(filtInd)  list = list.filter(l => l.industria === filtInd);
-  if(filtMes)  list = list.filter(l => {
-    if(!l.data) return false;
-    let ano, mes;
-    if(l.data.includes('/')) { const pt=l.data.split('/'); mes=pt[1]; ano=pt[2]; }
-    else if(l.data.includes('-')) { const pt=l.data.split('-'); ano=pt[0]; mes=pt[1]; }
-    return ano && mes && `${ano}-${mes}` === filtMes;
-  });
+  if(filtMes === '__semnf') list = list.filter(l => !_logMesFat(l.nfData));
+  else if(filtMes) list = list.filter(l => _logMesFat(l.nfData) === filtMes);
   if(filtAlerta === 'atrasado')     list = list.filter(l => _logIsAtrasado(l));
   if(filtAlerta === 'sem-previsao') list = list.filter(l => !l.previsao && !['Entregue','Finalizado','Cancelado'].includes(l.statusLog));
   if(filtAlerta === 'hoje')         list = list.filter(l => _logIsHoje(l));
@@ -14741,7 +15049,10 @@ function renderLogistica() {
       const diasAtraso = Math.floor((hoje - new Date(l.previsao+'T00:00:00')) / 86400000);
       situacaoBadge = `<span class="badge badge-vermelho" title="${diasAtraso} dia(s) em atraso">⚠️ Atrasado (${diasAtraso}d)</span>`;
     } else if(l.statusLog==='Entregue'||l.statusLog==='Finalizado') {
-      situacaoBadge = `<span class="badge badge-verde">✅ Entregue</span>`;
+      const _r = _logResultadoPrazo(l);
+      situacaoBadge = _r.tipo==='no-prazo' ? `<span class="badge badge-verde">✅ Entregue no prazo</span>`
+        : _r.tipo==='fora' ? `<span class="badge badge-vermelho" title="Entregue ${_r.dias} dia(s) após a previsão">⚠️ Entregue c/ ${_r.dias}d de atraso</span>`
+        : `<span class="badge badge-verde">✅ Entregue</span>`;
     } else if(entregueHoje) {
       rowStyle = 'background:#fffbeb;';
       situacaoBadge = `<span class="badge badge-amarelo">📅 Hoje</span>`;
@@ -16109,6 +16420,11 @@ function salvarConfig(){
   configSistema.moeda        = (el('cfg-moeda')||{}).value || configSistema.moeda;
   configSistema.diasAlerta   = parseInt((el('cfg-dias-alerta')||{}).value)||5;
   configSistema.prazoTratDias = parseInt((el('cfg-prazo-trat')||{}).value)||20;
+  configSistema.prazoTratPorTipo = configSistema.prazoTratPorTipo || {};
+  TRAT_TIPOS_PRAZO.forEach(tp => {
+    const v = parseInt((el('cfg-prazo-trat-'+tp)||{}).value);
+    if(v > 0) configSistema.prazoTratPorTipo[tp] = v; else delete configSistema.prazoTratPorTipo[tp];
+  });
   if(el('cfg-feriados-extras')) configSistema.feriadosExtras = (el('cfg-feriados-extras').value||'').trim();
   configSistema.emailAdmin   = (el('cfg-email-admin')||{}).value || configSistema.emailAdmin;
   if(el('cfg-webmail-url')) configSistema.webmailUrl = (el('cfg-webmail-url').value || '').trim() || WEBMAIL_PADRAO;
@@ -16331,7 +16647,14 @@ function abrirTratativa(tipo) {
     erro:        'corrigir o valor faturado, recalcular comissão e atualizar o saldo Cliente × Indústria.'
   };
 
+  const _pzDias = _tratPrazoDiasTipo(tipo);
+  const _pzLim  = _tratDataLimiteStr(new Date(), _pzDias);
   let html = `<div class="alert alert-info">Esta tratativa ficará historizada com usuário e data/hora. Não pode ser excluída — apenas cancelada.</div>
+  <div style="display:flex;align-items:center;gap:10px;background:#eef6ff;border:1.5px solid #bcd7f5;border-radius:8px;padding:10px 14px;margin:10px 0">
+    <span style="font-size:20px">⏱️</span>
+    <div><div style="font-size:12px;color:#555">Data limite para solucionar (automática)</div>
+    <div style="font-size:16px;font-weight:700;color:var(--azul)">${_pzLim} <span style="font-size:12px;font-weight:400;color:#777">· ${_pzDias} dias — prazo de ${TRAT_TIPO_NOME[tipo]||tipo}</span></div></div>
+  </div>
   <div class="form-grid">
     <div class="form-group"><label>Pedido *</label>
       <select id="t-pedido" onchange="preencherDadosPedidoTrat(this.value)">
@@ -16443,6 +16766,7 @@ function salvarTratativa() {
   do { tratIdStr = 'TRAT-'+String(tN).padStart(3,'0'); tN++; } while(tratativas.some(x=>x.id===tratIdStr));
   const id = tratIdStr;
   const agora = new Date().toLocaleString('pt-BR').slice(0,14);
+  const _prazoDias = _tratPrazoDiasTipo(tratativaAtualTipo);
 
   const trat = {
     id, tipo:tratativaAtualTipo,
@@ -16459,6 +16783,8 @@ function salvarTratativa() {
     novoMesCom:     (el('t-novo-mes-com')||{}).value||'',
     usuario: usuarioLogado?.login||'admin',
     dataHora: agora, status:'ativa',
+    prazoDias: _prazoDias,
+    dataLimite: _tratDataLimiteStr(new Date(), _prazoDias),
     obs: (el('t-obs')||{}).value||''
   };
   tratativas.push(trat);
@@ -16542,7 +16868,24 @@ function aplicarImpactoTratativa(trat, ped) {
 /* ══ v36 — PRAZO DAS TRATATIVAS ══════════════════════════════════════════════
    A empresa tem meta de solucionar cada tratativa em N dias (padrão 20,
    configurável em Configurações). Aqui ficam os utilitários de data/prazo.  */
-function _tratPrazoDias(){ return (typeof configSistema!=='undefined' && parseInt(configSistema.prazoTratDias)) || 20; }
+const TRAT_TIPOS_PRAZO = ['prorrogacao','bonificacao','devolucao','abatimento','erro'];
+const TRAT_TIPO_NOME = {prorrogacao:'Prorrogação',bonificacao:'Bonificação',devolucao:'Devolução',abatimento:'Abatimento',erro:'Erro Faturamento',zeramento:'Zeramento'};
+function _tratPrazoPadrao(){ return (typeof configSistema!=='undefined' && parseInt(configSistema.prazoTratDias)) || 20; }
+// v54: prazo configurado para um tipo (cai no padrão se o tipo não tiver)
+function _tratPrazoDiasTipo(tipo){
+  const pt = (typeof configSistema!=='undefined' && configSistema.prazoTratPorTipo) || {};
+  return parseInt(pt[tipo]) || _tratPrazoPadrao();
+}
+// v54: prazo de UMA tratativa — o gravado na abertura vale; senão, o do tipo
+function _tratPrazoDias(t){
+  if(t && parseInt(t.prazoDias)) return parseInt(t.prazoDias);
+  if(t && t.tipo) return _tratPrazoDiasTipo(t.tipo);
+  return _tratPrazoPadrao();
+}
+function _tratDataLimiteStr(dataAbertura, dias){
+  const d = new Date(dataAbertura); d.setHours(0,0,0,0); d.setDate(d.getDate()+dias);
+  return d.toLocaleDateString('pt-BR');
+}
 // "04/09/2026, 14:35" → Date local (só a parte da data)
 function _tratParseData(str){
   if(!str) return null;
@@ -16554,7 +16897,7 @@ function _tratMesLabel(t){ const d=_tratParseData(t.dataHora); return d ? _dateT
 function _diasEntre(a,b){ return Math.floor((b - a) / 86400000); }
 // Situação da tratativa em relação ao prazo
 function _tratPrazoInfo(t){
-  const prazo = _tratPrazoDias();
+  const prazo = _tratPrazoDias(t);
   const ab = _tratParseData(t.dataHora);
   if(!ab) return {tipo:'', dias:0, limite:null, restam:0};
   const limite = new Date(ab); limite.setDate(limite.getDate()+prazo);
@@ -16590,8 +16933,21 @@ function popularTratMeses(){
   sel.innerHTML = '<option value="">📅 Todos os meses</option>' + meses.map(m=>`<option value="${m}">${m}</option>`).join('');
   if(meses.includes(atual)) sel.value = atual;
 }
+// v54: nomes genéricos ("todas as indústrias", "todas", "—") não viram opção de filtro
+function _indValidaFiltro(i){
+  const n = String(i||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return !!n && n!=='—' && n!=='-' && !/^todas?( as)?( industrias?)?$/.test(n);
+}
+function popularTratIndustrias(){
+  const sel = el('trat-filtro-ind'); if(!sel) return;
+  const atual = sel.value;
+  const inds = [...new Set(tratativas.map(t=>String(t.industria||'').trim()).filter(_indValidaFiltro))]
+    .sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  sel.innerHTML = '<option value="">🏭 Todas as indústrias</option>' + inds.map(i=>`<option value="${esc(i)}">${esc(i)}</option>`).join('');
+  if(inds.includes(atual)) sel.value = atual;
+}
 function limparFiltrosTratativas(){
-  ['trat-busca','trat-filtro-tipo','trat-filtro-status','trat-filtro-mes','trat-filtro-prazo'].forEach(id=>{ if(el(id)) el(id).value=''; });
+  ['trat-busca','trat-filtro-tipo','trat-filtro-status','trat-filtro-ind','trat-filtro-mes','trat-filtro-prazo'].forEach(id=>{ if(el(id)) el(id).value=''; });
   if(el('trat-show-zeramento')) el('trat-show-zeramento').checked=false;
   renderTratativas();
 }
@@ -16599,13 +16955,15 @@ function limparFiltrosTratativas(){
 function renderTratativas() {
   const tbody = el('trat-tbody'); if(!tbody) return;
   popularTratMeses();
+  popularTratIndustrias();
   const busca  = (el('trat-busca')||{}).value?.toLowerCase()||'';
+  const filtInd  = (el('trat-filtro-ind')||{}).value||'';
   const filtTipo = (el('trat-filtro-tipo')||{}).value||'';
   const filtSt   = (el('trat-filtro-status')||{}).value||'';
   const filtMes  = (el('trat-filtro-mes')||{}).value||'';
   const filtPz   = (el('trat-filtro-prazo')||{}).value||'';
   const showZer  = !!((el('trat-show-zeramento')||{}).checked);
-  const prazo    = _tratPrazoDias();
+  const prazo    = filtTipo ? _tratPrazoDiasTipo(filtTipo) : null;
 
   // v36: zeramentos de saldo têm a sua própria aba no módulo Saldo — aqui só
   // entram se o usuário marcar "Incluir zeramentos".
@@ -16615,6 +16973,7 @@ function renderTratativas() {
     if(busca&&!(t.pedido||'').toLowerCase().includes(busca)&&!(t.cliente||'').toLowerCase().includes(busca)&&!(t.nfOriginal||'').toLowerCase().includes(busca)&&!(t.id||'').toLowerCase().includes(busca)) return false;
     if(filtTipo&&t.tipo!==filtTipo) return false;
     if(filtSt&&t.status!==filtSt) return false;
+    if(filtInd&&String(t.industria||'').trim()!==filtInd) return false;
     if(filtMes&&_tratMesLabel(t)!==filtMes) return false;
     if(filtPz&&_tratPrazoInfo(t).tipo!==filtPz) return false;
     return true;
@@ -16627,8 +16986,8 @@ function renderTratativas() {
     return (_tratParseData(b.dataHora)||0) - (_tratParseData(a.dataHora)||0);
   });
 
-  // KPIs de prazo (respeitam o filtro de mês, ignoram os demais filtros)
-  const kpiBase = base.filter(t => !filtMes || _tratMesLabel(t)===filtMes);
+  // KPIs de prazo (respeitam os filtros de mês e indústria, ignoram os demais)
+  const kpiBase = base.filter(t => (!filtMes || _tratMesLabel(t)===filtMes) && (!filtInd || String(t.industria||'').trim()===filtInd));
   const infos = kpiBase.map(t=>({t, i:_tratPrazoInfo(t)}));
   const nNo  = infos.filter(x=>x.i.tipo==='noprazo').length;
   const nVen = infos.filter(x=>x.i.tipo==='vencendo').length;
@@ -16638,7 +16997,7 @@ function renderTratativas() {
   const pct  = sol.length ? Math.round(solOk/sol.length*100) : null;
   const tmed = sol.length ? (sol.reduce((s,x)=>s+x.i.dias,0)/sol.length).toFixed(1) : null;
   if(el('trat-kpi-noprazo'))     el('trat-kpi-noprazo').textContent = nNo;
-  if(el('trat-kpi-noprazo-sub')) el('trat-kpi-noprazo-sub').textContent = `meta: ${prazo} dias${filtMes?' · '+filtMes:''}`;
+  if(el('trat-kpi-noprazo-sub')) el('trat-kpi-noprazo-sub').textContent = `${prazo ? 'meta: '+prazo+' dias' : 'meta por tipo'}${filtMes?' · '+filtMes:''}${filtInd?' · '+filtInd:''}`;
   if(el('trat-kpi-vencendo'))    el('trat-kpi-vencendo').textContent = nVen;
   if(el('trat-kpi-atrasadas'))   el('trat-kpi-atrasadas').textContent = nAtr;
   if(el('trat-kpi-pct'))         el('trat-kpi-pct').textContent = pct===null ? '—' : pct+'%';
@@ -16796,7 +17155,7 @@ function abrirAcompTratativa(id) {
     <div class="mini-row"><span>Motivo</span><span>${esc(t.tipoErro||t.motivo)}</span></div>
     ${t.status==='solucionada'&&t.solucao?`<div class="mini-row" style="background:#e8f5e9;border-radius:4px;padding:6px 8px;margin-top:4px"><span>✅ Solução</span><span style="color:var(--verde)">${esc(t.solucao)}</span></div>
     <div class="mini-row"><span>📅 Solucionada em</span><span>${t.dataSolucao||'—'}${t.usuarioSolucao?' · '+esc(t.usuarioSolucao):''}</span></div>`:''}
-    <div class="mini-row"><span>⏱️ Prazo (meta ${_tratPrazoDias()} dias)</span><span>${_tratPrazoHtml(t)}</span></div>
+    <div class="mini-row"><span>⏱️ Prazo (meta ${_tratPrazoDias(t)} dias${t.dataLimite?' · limite '+t.dataLimite:''})</span><span>${_tratPrazoHtml(t)}</span></div>
   `;
   el('modal-trat-acomp-notas').innerHTML = notasHtml;
   el('trat-nova-nota').value = '';
@@ -17083,6 +17442,7 @@ function renderConfiguracoes() {
   if(el('cfg-moeda'))       el('cfg-moeda').value        = configSistema.moeda      || 'BRL';
   if(el('cfg-dias-alerta')) el('cfg-dias-alerta').value  = configSistema.diasAlerta || 5;
   if(el('cfg-prazo-trat'))  el('cfg-prazo-trat').value   = configSistema.prazoTratDias || 20;
+  TRAT_TIPOS_PRAZO.forEach(tp => { const f = el('cfg-prazo-trat-'+tp); if(f) f.value = _tratPrazoDiasTipo(tp); });
   if(el('cfg-feriados-extras')) el('cfg-feriados-extras').value = configSistema.feriadosExtras || '';
   if(el('cfg-email-admin')) el('cfg-email-admin').value  = configSistema.emailAdmin || '';
   if(el('cfg-webmail-url')) el('cfg-webmail-url').value  = configSistema.webmailUrl || WEBMAIL_PADRAO;
@@ -17878,7 +18238,7 @@ function _recalcularSaldoGrupo(pedido, nfObj) {
 
   // Todos os pedidos do mesmo grupo (mesmo numPedidoCliente + cliente + indústria)
   const pedidosDoGrupo = pedidos.filter(p =>
-    !p.excluido &&
+    !p.excluido && !p.usaSaldo &&
     (p.numPedidoCliente || p.id) === numCli &&
     p.cliente   === cli &&
     p.industria === ind
@@ -18100,7 +18460,7 @@ function _abaterSaldoAutomatico(pedido, nfObj) {
     s.industria === pedido.industria &&
     s.status !== 'Utilizado Totalmente' &&
     s.valorRestante > 0.01
-  ).sort((a,b) => a.dataGeracao.localeCompare(b.dataGeracao));
+  ).sort((a,b) => String(a.dataGeracao||a.ultimaAtualizacao||'').localeCompare(String(b.dataGeracao||b.ultimaAtualizacao||'')));
   if (saldosDisponiveis.length === 0) return 0;
 
   let valorParaAplicar = nfObj.valorNF || 0;
