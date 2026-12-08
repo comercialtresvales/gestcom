@@ -3202,13 +3202,16 @@ tr:last-child td{border-bottom:none;}
         </div>
         <div class="form-grid" style="margin-bottom:10px">
           <div class="form-group" style="margin:0"><label>Número da NF *</label><input id="ped-nf-num" placeholder="000001"></div>
-          <div class="form-group" style="margin:0"><label>Data de emissão</label><input type="date" id="ped-nf-data"></div>
+          <div class="form-group" style="margin:0"><label>Data de emissão</label><input type="date" id="ped-nf-data" oninput="_pedNFPrevia()" onchange="_pedNFPrevia()"></div>
           <div class="form-group" style="margin:0"><label>Valor da NF (R$) *</label><input type="number" id="ped-nf-valor" placeholder="0,00" oninput="pedCalcNFInline()"></div>
           <div class="form-group" style="margin:0"><label>Abatimentos (R$)</label><input type="number" id="ped-nf-abat" placeholder="0" value="0" oninput="pedCalcNFInline()"></div>
           <div class="form-group" style="margin:0"><label>Devoluções (R$)</label><input type="number" id="ped-nf-dev" placeholder="0" value="0" oninput="pedCalcNFInline()"></div>
           <div class="form-group" style="margin:0"><label>Desc. Financeiros (R$)</label><input type="number" id="ped-nf-dfin" placeholder="0" value="0" oninput="pedCalcNFInline()"></div>
           <div class="form-group" style="margin:0"><label>NFD (R$)</label><input type="number" id="ped-nf-nfd" placeholder="0" value="0" oninput="pedCalcNFInline()"></div>
           <div class="form-group" style="margin:0"><label>Bonif. s/ Comissão (R$)</label><input type="number" id="ped-nf-bonif" placeholder="0" value="0" oninput="pedCalcNFInline()"></div>
+          <div class="form-group" style="margin:0;grid-column:1/-1"><label>📅 Vencimento(s) do boleto</label><input type="text" id="ped-nf-venc" placeholder="Lido do XML/PDF · ou digite: 11/12/2026; 10/01/2027" oninput="_pedNFVencInfo()">
+            <div id="ped-nf-venc-info" style="font-size:10.5px;color:#7a5800;margin-top:3px"></div>
+            <div id="ped-nf-mes-prev" style="font-size:11.5px;color:#1a5fa8;margin-top:3px"></div></div>
         </div>
         <!-- Anexar PDF/XML da NF -->
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
@@ -3272,7 +3275,7 @@ tr:last-child td{border-bottom:none;}
         <div class="form-group"><label>Pedido vinculado *</label>
           <select id="nf-pedido" onchange="nfPedidoChange(this.value)"><option value="">Selecione o pedido...</option></select>
         </div>
-        <div class="form-group"><label>Data de emissão</label><input type="date" id="nf-data"></div>
+        <div class="form-group"><label>Data de emissão *</label><input type="date" id="nf-data" oninput="_nfModalPrevia()" onchange="_nfModalPrevia()"></div>
         <div class="form-group"><label>Valor do Pedido (ref.)</label><input type="number" id="nf-val-pedido" placeholder="0,00" readonly style="background:#f4f3ef"></div>
       </div>
     </div>
@@ -3282,12 +3285,12 @@ tr:last-child td{border-bottom:none;}
       <div class="alert alert-warning" style="margin-bottom:12px">⚠️ <strong>NF sem pedido:</strong> será registrada diretamente no faturamento. Uma comissão será gerada automaticamente conforme as regras cadastradas.</div>
       <div class="form-grid">
         <div class="form-group"><label>Número da NF *</label><input id="nf-num-sp" placeholder="000001"></div>
-        <div class="form-group"><label>Data de emissão</label><input type="date" id="nf-data-sp"></div>
+        <div class="form-group"><label>Data de emissão *</label><input type="date" id="nf-data-sp" oninput="_nfModalPrevia()" onchange="_nfModalPrevia()"></div>
         <div class="form-group"><label>Cliente *</label>
-          <select id="nf-cli-sp"><option value="">Selecione o cliente...</option></select>
+          <select id="nf-cli-sp" onchange="_nfModalPrevia()"><option value="">Selecione o cliente...</option></select>
         </div>
         <div class="form-group"><label>Indústria *</label>
-          <select id="nf-ind-sp"><option value="">Selecione a indústria...</option></select>
+          <select id="nf-ind-sp" onchange="_nfModalPrevia()"><option value="">Selecione a indústria...</option></select>
         </div>
         <div class="form-group"><label>Condição Comercial</label><input type="text" id="nf-cond-sp" placeholder="Ex: 28D, 30/60D"></div>
         <div class="form-group"><label>Tipo</label>
@@ -3307,6 +3310,9 @@ tr:last-child td{border-bottom:none;}
         <div class="form-group"><label>Descontos Financeiros (R$)</label><input type="number" id="nf-desc-fin" placeholder="0,00" value="0" oninput="calcNFLiquida()"></div>
         <div class="form-group"><label>NFD (R$)</label><input type="number" id="nf-nfd" placeholder="0,00" value="0" oninput="calcNFLiquida()"></div>
         <div class="form-group"><label>Bonificações s/ Comissão (R$)</label><input type="number" id="nf-bonif" placeholder="0,00" value="0" oninput="calcNFLiquida()"></div>
+        <div class="form-group" style="grid-column:1/-1"><label>📅 Vencimento(s) do boleto</label><input type="text" id="nf-venc" placeholder="Ex.: 11/12/2026 ou 11/12/2026; 10/01/2027 — usado nas indústrias de Liquidez" oninput="el('nf-venc-info').textContent=_vencInfoTexto(_vencDoCampo(this.value),'');_nfModalPrevia()">
+          <div id="nf-venc-info" style="font-size:10.5px;color:#7a5800;margin-top:3px"></div>
+          <div id="nf-mes-prev" style="font-size:11.5px;color:#1a5fa8;margin-top:3px"></div></div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid var(--cinza-medio)">
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px">NF LÍQUIDA (Base de Comissão):</span>
@@ -6730,10 +6736,14 @@ function pedNFAnexarArquivo(tipo, input) {
         // Não lançar como abatimento — senão o desconto era aplicado duas vezes.
         if(el('ped-nf-abat')) el('ped-nf-abat').value = 0;
 
-        // Recalcula NF líquida
-        pedCalcNFInline();
+        // v55: vencimento(s) do(s) boleto(s)
+        const _vXml = _vencimentosDoXML(xml);
+        _pedNFSetVencimentos(_vXml);
 
-        toast('✅ XML lido! Campos preenchidos automaticamente.', 'success');
+        // Recalcula NF líquida
+        pedCalcNFInline(); _pedNFPrevia();
+
+        toast('✅ XML lido! Campos preenchidos automaticamente.' + (_vXml.length ? ' Vencimento(s): ' + _vencParaTexto(_vXml) : ''), 'success');
       } catch(err) {
         toast('Erro ao ler XML: ' + err.message, 'error');
       }
@@ -6757,13 +6767,64 @@ function pedNFAnexarArquivo(tipo, input) {
       if(d.dataNF && el('ped-nf-data')) { el('ped-nf-data').value  = d.dataNF; n++; }
       if(d.vNF > 0 && el('ped-nf-valor')) { el('ped-nf-valor').value = d.vNF.toFixed(2); n++; }
       if(n && el('ped-nf-abat')) el('ped-nf-abat').value = 0;
-      pedCalcNFInline();
+      const _vPdf = _vencimentosDoDANFE(texto, d.dataNF);
+      if(_vPdf.length) { _pedNFSetVencimentos(_vPdf); n++; }
+      pedCalcNFInline(); _pedNFPrevia();
       if(n) toast('✅ PDF lido! '+n+' campo(s) preenchido(s) — confira os valores.', 'success');
       else toast('PDF anexado, mas não foi possível identificar os dados da NF. Preencha manualmente.', 'warning');
     }).catch(err => {
       toast('PDF anexado. Não foi possível ler o conteúdo: ' + err.message, 'warning');
     });
   }
+}
+
+/* v55: preenche o campo de vencimento(s) e mostra a previsão da comissão */
+function _pedNFSetVencimentos(lista) {
+  _pedNFInlineArquivos.vencimentos = _vencNormalizar(lista);
+  if(el('ped-nf-venc')) el('ped-nf-venc').value = _vencParaTexto(lista);
+  _pedNFVencInfo();
+}
+function _pedNFVencInfo() {
+  const info = el('ped-nf-venc-info'); if(!info) return;
+  const lista = _vencDoCampo(el('ped-nf-venc')?.value, _pedNFInlineArquivos.vencimentos);
+  let tipo = '';
+  try {
+    const cli = el('ped-cli')?.value || '', ind = el('ped-ind')?.value || '';
+    const cliCad = clientes.find(c => c.nome === cli || c.id === cli);
+    if(ind) tipo = _tipoDaComissao({cliente: cli, industria: ind}, {cliente: cli, industria: ind}, cliCad).tipo;
+  } catch(e) {}
+  info.textContent = _vencInfoTexto(lista, tipo);
+  _pedNFPrevia();
+}
+
+/* v55: mostra em que mês a comissão vai cair, conforme a data de emissão da NF
+   (faturamento) ou o vencimento do boleto (liquidez). */
+function _nfPreviaMesComissao(dataNF, cli, ind, vencs, alvoId) {
+  const alvo = el(alvoId); if(!alvo) return;
+  if(!dataNF || !ind) { alvo.textContent = ''; return; }
+  let tipo = 'Faturamento', prazo = '';
+  try {
+    const cliCad = clientes.find(c => c.nome === cli || c.id === cli);
+    const fake = {cliente: cli, industria: ind};
+    tipo  = _tipoDaComissao(fake, fake, cliCad).tipo;
+    prazo = _prazoDaComissao(fake, fake, cliCad).prazo;
+  } catch(e) {}
+  const mes = _calcMesPrevisaoComissao(dataNF, tipo, prazo, vencs);
+  const base = tipo === 'Liquidez'
+    ? (_vencNormalizar(vencs).length ? 'vencimento do boleto' : 'data da NF + prazo ' + (prazo || '—'))
+    : 'emissão da NF em ' + _vencBR(dataNF);
+  alvo.innerHTML = '💰 ' + tipo + ': comissão prevista para <b>' + mes + '</b> <span style="color:#999">(' + base + ')</span>';
+}
+function _pedNFPrevia() {
+  _nfPreviaMesComissao(el('ped-nf-data')?.value, el('ped-cli')?.value, el('ped-ind')?.value,
+    _vencDoCampo(el('ped-nf-venc')?.value, _pedNFInlineArquivos.vencimentos), 'ped-nf-mes-prev');
+}
+function _nfModalPrevia() {
+  const sp = typeof _nfModoAtual !== 'undefined' && _nfModoAtual === 'sempedido';
+  const ped = sp ? null : pedidos.find(p => p.id === el('nf-pedido')?.value);
+  _nfPreviaMesComissao(sp ? el('nf-data-sp')?.value : el('nf-data')?.value,
+    sp ? el('nf-cli-sp')?.value : ped?.cliente, sp ? el('nf-ind-sp')?.value : ped?.industria,
+    _vencDoCampo(el('nf-venc')?.value, ped?.nf?.vencimentos), 'nf-mes-prev');
 }
 
 function _pedPreencherNFInline(p) {
@@ -6785,6 +6846,7 @@ function _pedPreencherNFInline(p) {
     if(el('ped-nf-liquida-val')) el('ped-nf-liquida-val').textContent = 'R$ 0,00';
     if(el('ped-nf-pdf-nome')) el('ped-nf-pdf-nome').textContent = '';
     if(el('ped-nf-xml-nome')) el('ped-nf-xml-nome').textContent = '';
+    _pedNFSetVencimentos([]);
     return;
   }
   // Tem NF — abre a seção e preenche
@@ -6806,6 +6868,7 @@ function _pedPreencherNFInline(p) {
   if(n.xml && el('ped-nf-xml-nome')) el('ped-nf-xml-nome').textContent = '✓ ' + n.xml;
   _pedNFInlineArquivos.pdf = n.pdf || null;
   _pedNFInlineArquivos.xml = n.xml || null;
+  _pedNFSetVencimentos(n.vencimentos || []);
   pedCalcNFInline();
 }
 
@@ -6847,6 +6910,7 @@ function salvarPedido() {
       liquida: nfLiq,
       pdf: _pedNFInlineArquivos.pdf || (pedExistente?.nf?.pdf || null),
       xml: _pedNFInlineArquivos.xml || (pedExistente?.nf?.xml || null),
+      vencimentos: _vencDoCampo(el('ped-nf-venc')?.value, _pedNFInlineArquivos.vencimentos || pedExistente?.nf?.vencimentos),
       obs: el('ped-nf-obs')?.value||''
     };
   } else if(pedExistente) {
@@ -6931,9 +6995,9 @@ function salvarPedido() {
         const cliCadUpd = clientes.find(cl => cl.nome === obj.cliente || cl.id === obj.cliente);
         const prazoUpd = _regraUpd?.prazo || obj.cond || cliCadUpd?.prazo || '';
         const dataNFUpd = nfInline?.data || obj.nf?.data || obj.data || new Date();
-        const mesLabelUpd = _calcMesPrevisaoComissao(dataNFUpd, tipoUpd, prazoUpd);
+        const mesLabelUpd = _calcMesPrevisaoComissao(dataNFUpd, tipoUpd, prazoUpd, nfInline?.vencimentos);
         const _calcUpd = _regraUpd ? _calcComissaoPorCategoria(_regraUpd, obj, baseCom) : { pct: c.pct, valor: _r2(baseCom*c.pct/100), detalhe: null };
-        comissoes_data[cIdx] = {...c, cliente: obj.cliente, industria: obj.industria, baseLiq: baseCom, pct: _calcUpd.pct, valor: _calcUpd.valor, detalhe: _calcUpd.detalhe, tipo: tipoUpd, mesPrevisao: mesLabelUpd};
+        comissoes_data[cIdx] = _comAplicarVencimentos({...c, cliente: obj.cliente, industria: obj.industria, baseLiq: baseCom, pct: _calcUpd.pct, valor: _calcUpd.valor, detalhe: _calcUpd.detalhe, tipo: tipoUpd, mesPrevisao: mesLabelUpd}, nfInline?.vencimentos);
       } else {
         // Cria comissão se não existia ainda
         gerarComissaoAuto({...obj, nf: nfInline}, baseCom);
@@ -6945,6 +7009,8 @@ function salvarPedido() {
   const _usoSaldo = _sincUsoSaldoCtrl(obj.id);
   pedItens=[]; pedEditId=null;
   _pedNFInlineArquivos = {pdf:null, xml:null};
+  if(el('ped-nf-venc')) el('ped-nf-venc').value = '';
+  if(el('ped-nf-venc-info')) el('ped-nf-venc-info').textContent = '';
   closeModal('modal-pedido');
   renderPedidos(); renderFaturamento(); renderLogistica();
   renderComissoes(); popularSelectsDinamicos(); renderDashboard();
@@ -7118,6 +7184,10 @@ function nfPedidoChange(pedId) {
   if(valEl) valEl.value = ped ? ped.total : '';
   // Inicializa data com hoje se vazio
   if(el('nf-data') && !el('nf-data').value) el('nf-data').value = today();
+  // v55: se o pedido já tem NF, traz a data de emissão dela (não a de hoje)
+  if(ped && ped.nf && ped.nf.data && el('nf-data')) el('nf-data').value = ped.nf.data;
+  if(ped && ped.nf && el('nf-venc')) el('nf-venc').value = _vencParaTexto(ped.nf.vencimentos);
+  _nfModalPrevia();
 }
 
 function calcNFLiquida() {
@@ -7138,6 +7208,7 @@ function salvarNF() {
   if(!num||!pedId){alert('Informe o número da NF e o pedido vinculado.');return;}
   const val=parsePrecoBR(el('nf-valor').value)||0;
   if(!val){alert('Informe o valor da NF (deve ser maior que zero).');return;}
+  if(!el('nf-data').value){alert('Informe a data de emissão da NF — é por ela que o mês da comissão é calculado.');el('nf-data').focus();return;}
   const abat=parsePrecoBR(el('nf-abat').value)||0;
   const dev=parsePrecoBR(el('nf-devolucoes').value)||0;
   const fin=parsePrecoBR(el('nf-desc-fin').value)||0;
@@ -7147,7 +7218,8 @@ function salvarNF() {
   const ped=pedidos.find(p=>p.id===pedId);
   const jaTemNF = !!(ped && ped.nf); // detecta re-registro
   const nfObj={numero:num,data:el('nf-data').value||today(),valorPedido:ped?ped.total:0,
-    valorNF:val,abatimentos:abat,devolucoes:dev,descFin:fin,nfd,bonif:bon,liquida:liq,pdf:null,xml:null};
+    valorNF:val,abatimentos:abat,devolucoes:dev,descFin:fin,nfd,bonif:bon,liquida:liq,pdf:null,xml:null,
+    vencimentos:_vencDoCampo(el('nf-venc')?.value, ped?.nf?.vencimentos)};
   if(ped){
     // Atualiza status do pedido (qualquer status pré-faturamento vira "Faturado total")
     const novoStatus = ['Recebido','Em digitação','Implantado','Faturado parcial'].includes(ped.status)
@@ -7157,7 +7229,9 @@ function salvarNF() {
     const _lNF=logisticaData.findIndex(l=>l.pedId===pedId);
     if(_lNF>=0) logisticaData[_lNF]={...logisticaData[_lNF],statusLog:'Faturado'};
     // Limpa formulário
-    ['nf-num','nf-valor','nf-abat','nf-devolucoes','nf-desc-fin','nf-nfd','nf-bonif','nf-obs'].forEach(id=>{const e=el(id);if(e)e.value='';});
+    ['nf-num','nf-valor','nf-abat','nf-devolucoes','nf-desc-fin','nf-nfd','nf-bonif','nf-obs','nf-venc','nf-data'].forEach(id=>{const e=el(id);if(e)e.value='';});
+    if(el('nf-venc-info')) el('nf-venc-info').textContent='';
+    if(el('nf-mes-prev')) el('nf-mes-prev').textContent='';
     if(el('nf-abat'))el('nf-abat').value='0';
     if(el('nf-devolucoes'))el('nf-devolucoes').value='0';
     if(el('nf-desc-fin'))el('nf-desc-fin').value='0';
@@ -7173,7 +7247,7 @@ function salvarNF() {
       toast('NF de bonificação '+(jaTemNF?'atualizada':'registrada')+'! (sem geração de comissão)');
     }else{
       if(!jaTemNF) {
-        gerarComissaoAuto(ped,liq); // CRÍTICO: não gera comissão duplicada
+        gerarComissaoAuto({...ped, nf: nfObj},liq); // CRÍTICO: não gera comissão duplicada
       } else {
         // Re-registro de NF: atualiza comissão existente com nova base e recalcula mês
         const cIdx = comissoes_data.findIndex(c => c.pedido === ped.id && c.status !== 'Recebida');
@@ -7188,9 +7262,9 @@ function salvarNF() {
           const cliCadNF = clientes.find(cl => cl.nome === ped.cliente || cl.id === ped.cliente);
           const prazoNF  = _regraNF?.prazo || ped.cond || cliCadNF?.prazo || '';
           const dataNFUpd = nfObj.data || ped.data || new Date();
-          const mesNF = _calcMesPrevisaoComissao(dataNFUpd, tipoNF, prazoNF);
+          const mesNF = _calcMesPrevisaoComissao(dataNFUpd, tipoNF, prazoNF, nfObj.vencimentos);
           const _calcNF = _regraNF ? _calcComissaoPorCategoria(_regraNF, ped, liq) : { pct: c.pct, valor: _r2(liq*c.pct/100), detalhe: null };
-          comissoes_data[cIdx] = {...c, cliente: ped.cliente, industria: ped.industria, baseLiq: liq, pct: _calcNF.pct, valor: _calcNF.valor, detalhe: _calcNF.detalhe, tipo: tipoNF, mesPrevisao: mesNF};
+          comissoes_data[cIdx] = _comAplicarVencimentos({...c, cliente: ped.cliente, industria: ped.industria, baseLiq: liq, pct: _calcNF.pct, valor: _calcNF.valor, detalhe: _calcNF.detalhe, tipo: tipoNF, mesPrevisao: mesNF}, nfObj.vencimentos);
         }
       }
       // v5: gerar saldo automaticamente se pedido > NF
@@ -7267,6 +7341,7 @@ function salvarNFSemPedido() {
 
   const val  = parsePrecoBR(el('nf-valor').value)||0;
   if(!val)  { alert('Informe o valor da NF (deve ser maior que zero).'); return; }
+  if(!el('nf-data-sp').value) { alert('Informe a data de emissão da NF — é por ela que o mês da comissão é calculado.'); el('nf-data-sp').focus(); return; }
   const abat = parsePrecoBR(el('nf-abat').value)||0;
   const dev  = parsePrecoBR(el('nf-devolucoes').value)||0;
   const fin  = parsePrecoBR(el('nf-desc-fin').value)||0;
@@ -7284,7 +7359,8 @@ function salvarNFSemPedido() {
     numero: num, data, valorPedido: val,
     valorNF: val, abatimentos: abat, devolucoes: dev,
     descFin: fin, nfd, bonif: bon, liquida: liq,
-    pdf: null, xml: null
+    pdf: null, xml: null,
+    vencimentos: _vencDoCampo(el('nf-venc')?.value)
   };
   const pedSP = {
     id: pedId, tipo, cliente: cli, industria: ind,
@@ -7303,7 +7379,8 @@ function salvarNFSemPedido() {
   if(tipo === 'venda') gerarComissaoAuto(pedSP, liq);
 
   // Limpa campos comuns
-  ['nf-valor','nf-abat','nf-devolucoes','nf-desc-fin','nf-nfd','nf-bonif','nf-obs'].forEach(id=>{const e=el(id);if(e)e.value='';});
+  ['nf-valor','nf-abat','nf-devolucoes','nf-desc-fin','nf-nfd','nf-bonif','nf-obs','nf-venc'].forEach(id=>{const e=el(id);if(e)e.value='';});
+  if(el('nf-venc-info')) el('nf-venc-info').textContent='';
   ['nf-abat','nf-devolucoes','nf-desc-fin','nf-nfd','nf-bonif'].forEach(id=>{if(el(id))el(id).value='0';});
   if(el('nf-liquida-val')) el('nf-liquida-val').textContent = 'R$ 0,00';
   el('nf-num-sp').value = '';
@@ -7475,12 +7552,161 @@ function _mesEfetivoComissao(c) {
   return c.mesPrevisao || '';
 }
 
+/* ══ v55: VENCIMENTOS DOS BOLETOS (duplicatas da NF) ═══════════════════════
+   Na regra de LIQUIDEZ a comissão segue o vencimento REAL de cada boleto,
+   lido do XML (<cobr><dup><dVenc>) ou do DANFE em PDF (bloco FATURA/DUPLICATA).
+   Gravado em nf.vencimentos = [{n:'001', venc:'2026-12-11', valor:1234.56}]
+   Ex.: boleto vence 11/12/2026 → comissão prevista para Jan/27.            */
+function _vencISO(s) {
+  s = String(s||'').trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return m[1]+'-'+m[2]+'-'+m[3];
+  m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);
+  if(!m) return '';
+  const a = m[3].length===2 ? '20'+m[3] : m[3];
+  const d = parseInt(m[1],10), mm = parseInt(m[2],10);
+  if(mm<1 || mm>12 || d<1 || d>31) return '';
+  return a+'-'+String(mm).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function _vencBR(iso) { const p = String(iso||'').split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : String(iso||''); }
+function _vencDate(iso) { const p = String(iso).split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+/* Mês da comissão de liquidez para um vencimento = mês SEGUINTE ao vencimento */
+function _vencMesComissao(iso) { return _dateToMesLabel(_addMeses(_vencDate(iso), 1)); }
+function _vencNormalizar(lista) {
+  if(!Array.isArray(lista)) return [];
+  const out = [];
+  lista.forEach((v,i) => {
+    const venc = _vencISO(v && v.venc);
+    if(!venc) return;
+    const valor = parseFloat(v.valor) || 0;
+    out.push({ n: String((v && v.n) || String(i+1).padStart(3,'0')), venc, valor: valor > 0 ? _r2(valor) : 0 });
+  });
+  out.sort((a,b) => a.venc < b.venc ? -1 : a.venc > b.venc ? 1 : 0);
+  return out;
+}
+function _vencParaTexto(lista) { return _vencNormalizar(lista).map(v => _vencBR(v.venc)).join('; '); }
+/* Lê as duplicatas do XML da NF-e. A tag oficial é <dVenc>; <dDup> fica como
+   fallback para arquivos antigos/fora do padrão. */
+function _vencimentosDoXML(xml) {
+  if(!xml) return [];
+  const dups = [...xml.querySelectorAll('dup')];
+  return _vencNormalizar(dups.map((d,i) => ({
+    n:     (d.querySelector('nDup')?.textContent || '').trim() || String(i+1).padStart(3,'0'),
+    venc:  (d.querySelector('dVenc')?.textContent || d.querySelector('dDup')?.textContent || '').trim().substring(0,10),
+    valor: parseFloat(d.querySelector('vDup')?.textContent || '0') || 0
+  })));
+}
+/* Lê as duplicatas do texto do DANFE (PDF). Procura o bloco FATURA/DUPLICATA
+   e para antes do CÁLCULO DO IMPOSTO. Cada data recebe o valor que vem logo
+   depois dela; se o layout empilhar datas e valores, pareia pela ordem.     */
+function _vencimentosDoDANFE(texto, dataNF) {
+  const T = String(texto || '');
+  const numBR = v => parseFloat(String(v).replace(/\./g,'').replace(',','.')) || 0;
+  const reIni = /FATURAS?|DUPLICATAS?/gi;
+  let mIni;
+  while((mIni = reIni.exec(T)) !== null) {
+    let seg = T.substring(mIni.index, mIni.index + 2500);
+    const fim = seg.search(/C[ÁA]LCULO\s+DO\s+IMPOSTO|TRANSPORTADOR|DADOS\s+DOS?\s+PRODUTOS?/i);
+    if(fim > 0) seg = seg.substring(0, fim);
+    const datas = [], valores = [];
+    let m;
+    const reD = /(\d{2}\/\d{2}\/\d{4})/g;
+    while((m = reD.exec(seg)) !== null) datas.push({ pos: m.index, fim: m.index + m[0].length, iso: _vencISO(m[1]) });
+    const reV = /(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})/g;
+    while((m = reV.exec(seg)) !== null) valores.push({ pos: m.index, v: numBR(m[1]) });
+    const validas = datas.filter(d => d.iso && (!dataNF || d.iso >= dataNF));
+    if(!validas.length) continue;
+    let lista = validas.map((d, i) => {
+      const prox = i < validas.length - 1 ? validas[i+1].pos : seg.length;
+      const val = valores.find(v => v.pos >= d.fim && v.pos < prox && v.pos - d.fim <= 40);
+      return { n: String(i+1).padStart(3,'0'), venc: d.iso, valor: val ? val.v : 0 };
+    });
+    if(lista.some(l => !l.valor)) {
+      const depois = valores.filter(v => v.pos > validas[0].pos);
+      lista = lista.map((l, i) => ({ ...l, valor: depois.length === lista.length ? depois[i].v : 0 }));
+    }
+    return _vencNormalizar(lista);
+  }
+  return [];
+}
+/* Converte o que está digitado no campo "Vencimento(s) do boleto" em lista,
+   reaproveitando os valores lidos do arquivo quando a data não mudou.       */
+function _vencDoCampo(texto, lidos) {
+  const datas = (String(texto||'').match(/\d{4}-\d{2}-\d{2}|\d{1,2}[\/.\-]\d{1,2}[\/.\-](?:\d{4}|\d{2})/g) || []).map(_vencISO).filter(Boolean);
+  const base = _vencNormalizar(lidos).slice();
+  return _vencNormalizar(datas.map((d,i) => {
+    const k = base.findIndex(b => b.venc === d);
+    if(k >= 0) return base.splice(k,1)[0];
+    return { n: String(i+1).padStart(3,'0'), venc: d, valor: 0 };
+  }));
+}
+/* Resumo mostrado abaixo do campo de vencimento. */
+function _vencInfoTexto(lista, tipo) {
+  const v = _vencNormalizar(lista);
+  if(!v.length) return '';
+  const partes = v.map(x => _vencBR(x.venc) + (x.valor ? ' (' + fmt(x.valor) + ')' : '') + ' → ' + _vencMesComissao(x.venc));
+  const pref = v.length === 1 ? '1 boleto: ' : v.length + ' boletos: ';
+  const suf = tipo === 'Liquidez' ? ' · indústria em LIQUIDEZ: a comissão segue estes vencimentos'
+            : tipo ? ' · indústria em ' + tipo.toUpperCase() + ': vencimentos só ficam registrados' : '';
+  return pref + partes.join(' · ') + suf;
+}
+/* Com 2+ boletos em meses diferentes, agenda uma parcela da comissão por
+   boleto (cada uma no mês seguinte ao seu vencimento), proporcional ao valor
+   do boleto. Não mexe se já houver parcela lançada à mão ou boleto já baixado. */
+function _comAplicarVencimentos(c, vencimentos) {
+  if(!c || c.status === 'Recebida' || c.excluido) return c;
+  const parcelas = Array.isArray(c.parcelas) ? c.parcelas : [];
+  const autos = parcelas.filter(p => p.autoVenc);
+  if(parcelas.some(p => !p.autoVenc) || autos.some(p => !p.pendente)) return c;
+  const vencs = _vencNormalizar(vencimentos);
+  const meses = new Set(vencs.map(v => _vencMesComissao(v.venc)));
+  if(c.tipo !== 'Liquidez' || vencs.length < 2 || meses.size < 2) {
+    return autos.length ? {...c, parcelas: []} : c;
+  }
+  const total = _r2(c.valor);
+  const usaValor = vencs.every(v => v.valor > 0);
+  const soma = vencs.reduce((s,v) => s + (v.valor || 0), 0);
+  let acum = 0;
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const novas = vencs.map((v,i) => {
+    const val = i === vencs.length - 1 ? _r2(total - acum)
+              : _r2(usaValor ? total * v.valor / soma : total / vencs.length);
+    acum = _r2(acum + val);
+    return { valor: val, mes: _vencMesComissao(v.venc), pendente: true, autoVenc: true,
+             obs: 'Boleto ' + v.n + ' · venc. ' + _vencBR(v.venc), data: hoje, usuario: 'sistema' };
+  });
+  return {...c, parcelas: novas};
+}
+/* Reaplica mês de previsão + parcelas por boleto na comissão de um pedido. */
+function _comSincVencimentosPedido(pedId) {
+  const ped = pedidos.find(p => p.id === pedId);
+  if(!ped || !ped.nf) return 0;
+  const vencs = _vencNormalizar(ped.nf.vencimentos);
+  let n = 0;
+  comissoes_data = comissoes_data.map(c => {
+    if(c.pedido !== pedId || c.status === 'Recebida' || c.excluido) return c;
+    let nc = c;
+    if(c.tipo === 'Liquidez' && vencs.length) {
+      const mes = _calcMesPrevisaoComissao(ped.nf.data || ped.data, 'Liquidez', '', vencs);
+      if(mes !== c.mesPrevisao) nc = {...nc, mesPrevisao: mes};
+    }
+    nc = _comAplicarVencimentos(nc, vencs);
+    if(nc !== c) n++;
+    return nc;
+  });
+  return n;
+}
+
 // ─── Calcula o mês de previsão de recebimento da comissão ────────────────────
 // Faturamento : recebe no mês SEGUINTE ao da NF
 //   ex: NF jan/26 → comissão fev/26
 // Liquidez    : recebe no mês SEGUINTE ao vencimento do boleto
-//   ex: NF 14/01/26, prazo 60 dias → vencimento 14/03/26 → comissão abr/26
-function _calcMesPrevisaoComissao(dataNF, tipoCom, prazoCliente) {
+//   v55: se a NF trouxe o vencimento dos boletos (XML/PDF ou digitado), ele
+//   tem prioridade sobre o prazo — vale o ÚLTIMO boleto (as parcelas por
+//   boleto são agendadas em _comAplicarVencimentos).
+//   ex: boleto vence 11/12/26 → comissão jan/27
+//   sem vencimento: NF 14/01/26, prazo 60 dias → vencimento 14/03/26 → comissão abr/26
+function _calcMesPrevisaoComissao(dataNF, tipoCom, prazoCliente, vencimentos) {
   // dataNF pode vir como "YYYY-MM-DD" ou Date
   let dNF;
   if(dataNF instanceof Date) {
@@ -7494,6 +7720,9 @@ function _calcMesPrevisaoComissao(dataNF, tipoCom, prazoCliente) {
   }
 
   if(tipoCom === 'Liquidez') {
+    // 0. Vencimento real do(s) boleto(s) informado(s) na NF
+    const _vencs = _vencNormalizar(vencimentos);
+    if(_vencs.length) return _vencMesComissao(_vencs[_vencs.length-1].venc);
     // 1. Calcula vencimento do boleto: data NF + prazo em dias
     const dias = _parsePrazoDias(prazoCliente);
     // Se dias = 0 (à vista ou prazo não identificado), trata como Faturamento
@@ -7569,10 +7798,14 @@ function auditarPrazosComissoes() {
     var pz     = _prazoDaComissao(c, ped, cliCad);
     var exp    = _explicaPrazo(pz.prazo);
     var dataNF = (ped && ped.nf && ped.nf.data) || (ped && ped.data) || c.dataNF || '';
+    var dataOrigem = (ped && ped.nf && ped.nf.data) ? '' : (dataNF ? '<br><span style="color:#c0392b">sem data na NF — usando data do pedido</span>' : '');
     // mês esperado calculado com o tipo CORRETO, não com o tipo gravado
-    var esperado = dataNF ? _calcMesPrevisaoComissao(dataNF, tp.tipo, pz.prazo) : '—';
+    var vencsNF = _vencNormalizar(ped && ped.nf && ped.nf.vencimentos);
+    var esperado = dataNF ? _calcMesPrevisaoComissao(dataNF, tp.tipo, pz.prazo, vencsNF) : '—';
     var venc = '—';
-    if(dataNF && tp.tipo === 'Liquidez' && exp.dias > 0) {
+    if(tp.tipo === 'Liquidez' && vencsNF.length) {
+      venc = vencsNF.map(function(v){ return _vencBR(v.venc); }).join('<br>') + '<br><span style="color:#1a7f37">boleto da NF</span>';
+    } else if(dataNF && tp.tipo === 'Liquidez' && exp.dias > 0) {
       var p = String(dataNF).split(/[-\/T]/);
       var dNF = new Date(parseInt(p[0]), parseInt(p[1])-1, parseInt(p[2]||1));
       var dV = _addDias(dNF, exp.dias);
@@ -7590,7 +7823,7 @@ function auditarPrazosComissoes() {
       + '<td style="padding:4px 6px;font-size:11px' + (errTipo?vermelho:'') + '">' + (c.tipo||'—') + '</td>'
       + '<td style="padding:4px 6px;font-size:11px' + (errTipo?';color:#1a7f37;font-weight:700':'') + '">' + tp.tipo + '</td>'
       + '<td style="padding:4px 6px;font-size:10px;color:#666">' + esc(tp.origem) + '</td>'
-      + '<td style="padding:4px 6px;font-size:11px">' + (dataNF||'—') + '</td>'
+      + '<td style="padding:4px 6px;font-size:11px">' + (dataNF||'—') + dataOrigem + '</td>'
       + '<td style="padding:4px 6px;font-size:11px"><b>' + esc(pz.prazo||'—') + '</b><br><span style="color:#888">' + pz.origem + '</span></td>'
       + '<td style="padding:4px 6px;font-size:11px' + (exp.dias===0 ? ';color:#c0392b' : '') + '">' + exp.nota + '</td>'
       + '<td style="padding:4px 6px;font-size:11px">' + venc + '</td>'
@@ -7674,14 +7907,14 @@ function gerarComissaoAuto(ped, baseLiq) {
   const dataNF = ped.nf?.data || ped.data || new Date();
 
   // ── Calcula mês de previsão conforme regra ─────────────────────────────────
-  const mesLabel = _calcMesPrevisaoComissao(dataNF, tipo, prazoCliente);
+  const mesLabel = _calcMesPrevisaoComissao(dataNF, tipo, prazoCliente, ped.nf?.vencimentos);
 
   // Verifica se já existe comissão para este pedido (re-registro de NF)
   const existente = comissoes_data.find(c => c.pedido === ped.id);
   if(existente) {
     // Atualiza a comissão existente com os novos valores
     const idx = comissoes_data.indexOf(existente);
-    comissoes_data[idx] = {...existente, cliente: ped.cliente, industria: ped.industria, baseLiq, pct, valor: _calc.valor, detalhe, tipo, mesPrevisao: mesLabel};
+    comissoes_data[idx] = _comAplicarVencimentos({...existente, cliente: ped.cliente, industria: ped.industria, baseLiq, pct, valor: _calc.valor, detalhe, tipo, mesPrevisao: mesLabel}, ped.nf?.vencimentos);
     if(detalhe) try { toast(`🏷️ Comissão ${existente.id} com exceção por categoria: ${detalhe.map(d=>d.cat+' '+d.pct+'%').join(' · ')} → ${pct}% efetivo = ${fmt(_calc.valor)}`); } catch(e){}
     return;
   }
@@ -7691,9 +7924,9 @@ function gerarComissaoAuto(ped, baseLiq) {
   do { comIdStr = 'COM-'+String(comN).padStart(4,'0'); comN++; } while(comissoes_data.some(x=>x.id===comIdStr));
   const id = comIdStr;
 
-  comissoes_data.push({id, pedido:ped.id, cliente:ped.cliente, industria:ped.industria,
+  comissoes_data.push(_comAplicarVencimentos({id, pedido:ped.id, cliente:ped.cliente, industria:ped.industria,
     tipo, baseLiq, pct, valor: _calc.valor, detalhe,
-    mesPrevisao:mesLabel, mesRecebimento:'', status:'Prevista'});
+    mesPrevisao:mesLabel, mesRecebimento:'', status:'Prevista'}, ped.nf?.vencimentos));
   if(detalhe) try { toast(`🏷️ Comissão ${id} com exceção por categoria: ${detalhe.map(d=>d.cat+' '+d.pct+'%').join(' · ')} → ${pct}% efetivo = ${fmt(_calc.valor)}`); } catch(e){}
 }
 
@@ -8139,8 +8372,13 @@ function anexarArquivoNF(pedId, tipo, input) {
         pedidos = pedidos.map(p => {
           if(p.id !== pedId) return p;
           const nfAtual = p.nf || {};
-          return {...p, nf: {...nfAtual, xml: file.name, xmlNNF: nNF, xmlValor: vNF, xmlData: dhEmi, xmlEmit: emitNome, xmlDest: destNome}};
+          const _vx = _vencimentosDoXML(xml);
+          return {...p, nf: {...nfAtual, xml: file.name, xmlNNF: nNF, xmlValor: vNF, xmlData: dhEmi, xmlEmit: emitNome, xmlDest: destNome,
+            ...(_vx.length ? {vencimentos: _vx} : {})}};
         });
+        // v55: com o vencimento do boleto em mãos, ajusta a comissão de liquidez
+        const _vencCmp = _vencimentosDoXML(xml);
+        if(_vencCmp.length && _comSincVencimentosPedido(pedId)) { try { renderComissoes(); } catch(e){} }
         syncAutoSaveHook();
 
         // Status visual
@@ -8194,6 +8432,7 @@ function anexarArquivoNF(pedId, tipo, input) {
                 ${vProd>0?`<tr><td style="padding:6px 8px;font-size:12px">Produtos (XML)</td><td class="bold" style="padding:6px 8px;font-size:12px">${fmt(vProd)}</td><td colspan="2" style="padding:6px 8px;font-size:11px;color:#888">Informativo</td></tr>`:''}
                 ${vDesc>0?`<tr><td style="padding:6px 8px;font-size:12px">Desconto (XML)</td><td class="bold vermelho" style="padding:6px 8px;font-size:12px">- ${fmt(vDesc)}</td><td colspan="2" style="padding:6px 8px;font-size:11px;color:#888">Já descontado no Valor Total NF</td></tr>`:''}
                 ${row('NF Líquida', vNF, nReg.liquida||0)}
+                ${_vencCmp.length?`<tr><td style="padding:6px 8px;font-size:12px">Vencimento(s) boleto</td><td class="bold" style="padding:6px 8px;font-size:12px">${_vencCmp.map(v=>_vencBR(v.venc)).join(' · ')}</td><td colspan="2" style="padding:6px 8px;font-size:11px;color:#888">Gravado na NF · comissão de liquidez em ${[...new Set(_vencCmp.map(v=>_vencMesComissao(v.venc)))].join(' · ')}</td></tr>`:''}
                 ${vFrete>0?`<tr><td style="padding:6px 8px;font-size:12px">Frete (XML)</td><td class="bold" style="padding:6px 8px;font-size:12px">${fmt(vFrete)}</td><td colspan="2" style="padding:6px 8px;font-size:11px;color:#888">Informativo</td></tr>`:''}
               </tbody>
             </table>
@@ -9201,11 +9440,11 @@ function recalcularPctComissoes() {
     const novoTipo = regra.tipo || indCad?.tipoCom || 'Faturamento';
     const prazo = regra.prazo || ped?.cond || cliObj?.prazo || '';
     const dataNF = ped?.nf?.data || ped?.data || c.dataNF || new Date();
-    const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo);
+    const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo, ped?.nf?.vencimentos);
     total++;
     if(novoPct !== c.pct || novoTipo !== c.tipo) alteradas++;
     if(_calcR.detalhe) window._recalcComCat = (window._recalcComCat||0)+1;
-    return {...c, pct: novoPct, valor: _calcR.valor, detalhe: _calcR.detalhe, tipo: novoTipo, mesPrevisao: novoMes};
+    return _comAplicarVencimentos({...c, pct: novoPct, valor: _calcR.valor, detalhe: _calcR.detalhe, tipo: novoTipo, mesPrevisao: novoMes}, ped?.nf?.vencimentos);
   });
   renderComissoes();
   syncAutoSaveHook();
@@ -9236,9 +9475,9 @@ function recalcularTipoTodasComissoes() {
     const cliCad = clientes.find(cl => cl.nome === c.cliente || cl.id === c.cliente);
     const prazo = ped?.cond || cliCad?.prazo || '';
     const dataNF = ped?.nf?.data || ped?.data || c.dataNF || new Date();
-    const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo);
+    const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo, ped?.nf?.vencimentos);
     alteradas++;
-    return {...c, tipo: novoTipo, mesPrevisao: novoMes};
+    return _comAplicarVencimentos({...c, tipo: novoTipo, mesPrevisao: novoMes}, ped?.nf?.vencimentos);
   });
   renderComissoes();
   syncAutoSaveHook();
@@ -9266,10 +9505,11 @@ function recalcularMesPrevisaoTodasComissoes() {
        diferente do que o próprio sistema calculou no faturamento. */
     const prazo  = _prazoDaComissao(c, ped, cliCad).prazo;
     const dataNF = ped?.nf?.data || ped?.data || c.dataNF || new Date();
-    const novoMes = _calcMesPrevisaoComissao(dataNF, c.tipo, prazo);
-    if(novoMes === c.mesPrevisao) return c;
+    const novoMes = _calcMesPrevisaoComissao(dataNF, c.tipo, prazo, ped?.nf?.vencimentos);
+    const _cv = _comAplicarVencimentos({...c, mesPrevisao: novoMes}, ped?.nf?.vencimentos);
+    if(novoMes === c.mesPrevisao && _cv.parcelas === c.parcelas) return c;
     alteradas++;
-    return {...c, mesPrevisao: novoMes};
+    return _cv;
   });
   renderComissoes();
   syncAutoSaveHook();
@@ -12054,25 +12294,16 @@ function _handleXMLNFe(file) {
       const vFret = parseFloat(gv('ICMSTot vFrete') || '0');
 
       // ── Condição de pagamento ─────────────────────────
+      // v55: a tag oficial de vencimento da duplicata é <dVenc> (antes o
+      // sistema procurava <dDup>, que não existe na NF-e, e a condição ficava vazia)
       const dups = gvAll('dup');
+      const vencimentos = _vencimentosDoXML(xml);
       let cond = '';
-      if(dups.length === 1) {
-        const vDup = parseFloat(dups[0].querySelector('vDup')?.textContent||'0');
-        const dDup = (dups[0].querySelector('dDup')?.textContent||'').substring(0,10);
-        if(dDup && dataNF) {
-          const d1 = new Date(dataNF), d2 = new Date(dDup);
-          const dias = Math.round((d2-d1)/(1000*60*60*24));
-          if(dias > 0) cond = dias+'D';
-        }
-      } else if(dups.length > 1) {
-        const prazos = dups.map(d=>{
-          const dDup = (d.querySelector('dDup')?.textContent||'').substring(0,10);
-          if(!dDup || !dataNF) return 0;
-          return Math.round((new Date(dDup)-new Date(dataNF))/(1000*60*60*24));
-        }).filter(n=>n>0);
+      if(vencimentos.length && dataNF) {
+        const prazos = vencimentos.map(v => Math.round((_vencDate(v.venc) - _vencDate(dataNF))/86400000)).filter(n=>n>0);
         if(prazos.length > 0) cond = prazos.join('/').replace(/(\d+)/g, '$1D');
-        else cond = dups.length + 'x';
       }
+      if(!cond && dups.length > 1) cond = dups.length + 'x';
 
       // ── Itens da NF ───────────────────────────────────
       const dets = gvAll('det');
@@ -12089,7 +12320,7 @@ function _handleXMLNFe(file) {
         return { cod, desc, qtd, precoUnit, total, ean, precoTab, descPct:0, ind:'' };
       });
 
-      _nfeRenderPreview({ nNF, serie, dataNF, chNFe, emitNomeEx, emitCNPJ, destNome, destCNPJ, vNF, vProd, vDesc, cond, itens, origem:'XML' });
+      _nfeRenderPreview({ nNF, serie, dataNF, chNFe, emitNomeEx, emitCNPJ, destNome, destCNPJ, vNF, vProd, vDesc, cond, vencimentos, itens, origem:'XML' });
 
     } catch(err) {
       _importPreviewMsg('❌ Erro ao processar XML: ' + err.message, 'danger');
@@ -12134,6 +12365,8 @@ function _nfeRenderPreview(d) {
             ${vDesc>0?`<b>Desconto:</b> <span class="vermelho">- ${fmt(vDesc)}</span> <span style="font-size:10px;color:#888">(já incluso no total)</span><br>`:''}
             <b>Valor Total NF (base comissão):</b> <span class="bold verde">${fmt(vNF)}</span><br>
             ${cond?`<b>Cond. Pgto:</b> ${esc(cond)}<br>`:''}
+            ${(d.vencimentos||[]).length?`<b>Vencimento(s) do boleto:</b> ${(d.vencimentos||[]).map(v=>_vencBR(v.venc)+(v.valor?' ('+fmt(v.valor)+')':'')).join(' · ')}<br>
+              <span style="font-size:10.5px;color:#7a5800">Se a indústria for Liquidez, a comissão cai em: ${[...new Set((d.vencimentos||[]).map(v=>_vencMesComissao(v.venc)))].join(' · ')}</span><br>`:''}
             ${chNFe?`<b>Chave:</b> <span style="font-size:9px;color:#aaa">${esc(chNFe.substring(0,20))}...</span>`:''}
           </div>
         </div>
@@ -12252,9 +12485,18 @@ function _parseDANFE(texto, linhas) {
 
   // ── Data de emissão
   let dataNF='';
-  const mEmi = T.match(/DATA\s+(?:DA\s+|DE\s+)?EMISS[ÃA]O[\s\S]{0,80}?(\d{2}\/\d{2}\/\d{4})/i);
+  const mEmi = T.match(/(?:DATA\s+(?:DA\s+|DE\s+)?|DT\.?\s*(?:DE\s+)?)EMISS[ÃA]O[\s\S]{0,80}?(\d{2}\/\d{2}\/\d{4})/i);
   if(mEmi) dataNF = dataISO(mEmi[1]);
-  if(!dataNF && chNFe.length===44) dataNF = `20${chNFe.substring(2,4)}-${chNFe.substring(4,6)}-01`;
+  /* v55: a chave de acesso traz ano/mês de EMISSÃO (posições 3–6, AAMM).
+     No faturamento a comissão depende só do mês da NF, então se a data lida
+     no texto não bater com a chave (pegou outra data do DANFE), vale a chave. */
+  if(chNFe.length===44) {
+    const aamm = `20${chNFe.substring(2,4)}-${chNFe.substring(4,6)}`;
+    if(!dataNF || dataNF.substring(0,7) !== aamm) {
+      const mesmoMes = (T.match(/\d{2}\/\d{2}\/\d{4}/g)||[]).map(dataISO).find(d => d && d.substring(0,7) === aamm);
+      dataNF = mesmoMes || aamm + '-01';
+    }
+  }
   if(!dataNF) { const m = T.match(/\d{2}\/\d{2}\/\d{4}/); if(m) dataNF = dataISO(m[0]); }
 
   // ── Valores: procura o rótulo e pega o número (formato BR) mais próximo
@@ -12334,14 +12576,11 @@ function _parseDANFE(texto, linhas) {
   }
 
   // ── Condição de pagamento (duplicatas / faturas)
+  // v55: vencimentos lidos do bloco FATURA/DUPLICATA (com valor de cada boleto)
   let cond='';
-  const dupDates = [];
-  const mFat = T.match(/FATURA|DUPLICATA/i);
-  if(mFat && dataNF) {
-    const seg = T.substring(mFat.index, mFat.index+1500);
-    (seg.match(/\d{2}\/\d{2}\/\d{4}/g)||[]).forEach(d=>{ const iso=dataISO(d); if(iso && iso>dataNF) dupDates.push(iso); });
-  }
-  if(dupDates.length) {
+  const vencimentos = _vencimentosDoDANFE(T, dataNF);
+  const dupDates = vencimentos.map(v => v.venc).filter(d => !dataNF || d > dataNF);
+  if(dupDates.length && dataNF) {
     const prazos=[...new Set(dupDates.map(d=>Math.round((new Date(d)-new Date(dataNF))/86400000)).filter(n=>n>0))];
     if(prazos.length) cond = prazos.join('/').replace(/(\d+)/g,'$1D');
   }
@@ -12350,7 +12589,7 @@ function _parseDANFE(texto, linhas) {
   if(!nNF) faltas.push('número da NF'); if(!vNF) faltas.push('valor total'); if(!itens.length) faltas.push('itens');
   const aviso = '📄 Lido a partir do PDF (DANFE) — confira os dados antes de confirmar.' + (faltas.length? ' Não foi possível identificar: <b>'+faltas.join(', ')+'</b>. Se possível, prefira o XML.' : '');
 
-  return { nNF, serie, dataNF, chNFe, emitNomeEx, emitCNPJ: emitCNPJ?fmtCNPJ(emitCNPJ):'', destNome, destCNPJ: destCNPJ.length===14?fmtCNPJ(destCNPJ):destCNPJ, vNF, vProd, vDesc, cond, itens, origem:'PDF', aviso };
+  return { nNF, serie, dataNF, chNFe, emitNomeEx, emitCNPJ: emitCNPJ?fmtCNPJ(emitCNPJ):'', destNome, destCNPJ: destCNPJ.length===14?fmtCNPJ(destCNPJ):destCNPJ, vNF, vProd, vDesc, cond, vencimentos, itens, origem:'PDF', aviso };
 }
 
 async function _handlePDFNFe(file) {
@@ -12393,6 +12632,7 @@ function confirmarImportNFe() {
     devolucoes:  0, descFin: 0, nfd: 0, bonif: 0,
     liquida:     p.vNF,
     pdf: null, xml: null,
+    vencimentos: _vencNormalizar(p.vencimentos),
     obs: 'Importado via '+(p.origem||'XML')+' NFe' + (p.chNFe ? ' · Chave: '+p.chNFe : '')
   };
 
@@ -12919,9 +13159,9 @@ function recalcularTipoComissoesIndustria(nomeInd, novoTipo) {
       const cliCad = clientes.find(cl => cl.nome === c.cliente);
       const prazo = ped?.cond || cliCad?.prazo || '';
       const dataNF = ped?.nf?.data || ped?.data || new Date();
-      const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo);
+      const novoMes = _calcMesPrevisaoComissao(dataNF, novoTipo, prazo, ped?.nf?.vencimentos);
       atualizados++;
-      return {...c, tipo: novoTipo, mesPrevisao: novoMes};
+      return _comAplicarVencimentos({...c, tipo: novoTipo, mesPrevisao: novoMes}, ped?.nf?.vencimentos);
     }
     return c;
   });
@@ -17098,7 +17338,7 @@ function cancelarTratativa(id) {
     const tipoCom = indCad?.tipoCom || 'Faturamento';
     const prazo = ped?.cond || cliCad?.prazo || '';
     const dataNF = ped?.nf?.data || ped?.data || new Date();
-    const mesOriginal = _calcMesPrevisaoComissao(dataNF, tipoCom, prazo);
+    const mesOriginal = _calcMesPrevisaoComissao(dataNF, tipoCom, prazo, ped?.nf?.vencimentos);
     comissoes_data=comissoes_data.map(c=>{
       if(c.pedido===t.pedido) return {...c,mesPrevisao:mesOriginal};
       return c;
