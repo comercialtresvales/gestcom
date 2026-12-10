@@ -1,7 +1,11 @@
 /* GestCom PWA — service worker
    Cache leve do app-shell para abrir offline.
-   Os DADOS ficam em localStorage (gestcom_cache), não aqui. */
-const CACHE = 'gestcom-v3';
+   Os DADOS ficam em localStorage (gestcom_cache), não aqui.
+
+   v2.5 (app) — trocar o nome do CACHE a cada publicação força os celulares
+   a baixarem a versão nova. A página (index.html) agora é "rede primeiro":
+   com internet abre sempre a versão publicada; sem internet usa a do cache. */
+const CACHE = 'gestcom-v2.5';
 const SHELL = [
   './',
   './index.html',
@@ -24,6 +28,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.method !== 'GET') return;            // PUT/POST (gravação) nunca passam pelo cache
   const url = new URL(req.url);
 
   // Firebase e CDNs: sempre rede (dados frescos), sem cache
@@ -34,11 +39,26 @@ self.addEventListener('fetch', e => {
     return; // deixa o browser tratar
   }
 
-  // App-shell: cache-first com atualização em segundo plano
+  // Página do app: rede primeiro (pega a versão nova na hora), cache se estiver offline
+  const ehPagina = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+  if (ehPagina) {
+    e.respondWith(
+      fetch(req).then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(()=>{});
+        }
+        return res;
+      }).catch(() => caches.match(req).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Ícones / manifest: cache-first com atualização em segundo plano
   e.respondWith(
     caches.match(req).then(cached => {
       const net = fetch(req).then(res => {
-        if (res && res.status === 200 && req.method === 'GET') {
+        if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(()=>{});
         }
