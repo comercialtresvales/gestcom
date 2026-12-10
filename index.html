@@ -2936,6 +2936,8 @@ tr:last-child td{border-bottom:none;}
             <div class="card-title">📊 Comparativo Sell In</div>
             <div class="si-ctrl">
               <select id="si-mes" onchange="_siExp=false;renderSellInComp()"></select>
+              <select id="si-fcli" onchange="_siExp=false;renderSellInComp()" title="Filtrar por cliente / grupo"><option value="">Todos os clientes</option></select>
+              <select id="si-find" onchange="_siExp=false;renderSellInComp()" title="Filtrar por indústria"><option value="">Todas as indústrias</option></select>
               <span class="si-seg"><button id="si-v-ind" class="on" onclick="siSetView('ind')">Por indústria</button><button id="si-v-cli" onclick="siSetView('cli')">Por cliente</button></span>
               <button class="btn btn-outline btn-sm" id="si-btn-lancar" onclick="abrirSellInModal()">➕ Lançar / importar</button>
               <button class="btn btn-info btn-sm" onclick="exportarSellInComp()">📤 Excel</button>
@@ -15776,9 +15778,23 @@ function _siPodeEditar(){
   if(!ok) toast('Você não tem permissão para lançar ou importar Sell In.','warning');
   return ok;
 }
+/* v56: o histórico importado vale por ANO × INDÚSTRIA. Antes, importar 2025 de
+   uma única indústria fazia o ano inteiro de 2025 ignorar o que estava no
+   sistema. Agora: indústria importada no ano → usa a planilha; as demais
+   continuam vindo do sistema. */
+function _siIndsImportadas(ano){
+  const s = new Set();
+  if(ano >= _siAnoAtual()) return s;
+  sellInHist.forEach(r=>{ if(+r.ano===ano) s.add(_siNorm(r.industria)); });
+  return s;
+}
 function _siFonteAno(ano){
   if(ano >= _siAnoAtual()) return 'sistema';
-  return sellInHist.some(r=>+r.ano===ano) ? 'importado' : 'sistema';
+  const imp = _siIndsImportadas(ano);
+  if(!imp.size) return 'sistema';
+  const temSis = pedidos.some(p=>!p.excluido && p.nf && p.tipo!=='bonificacao'
+    && String(p.nf.data||'').startsWith(ano+'-') && !imp.has(_siNorm(p.industria)));
+  return temSis ? 'misto' : 'importado';
 }
 function _siDadosAno(ano){
   const out = {};
@@ -15787,14 +15803,17 @@ function _siDadosAno(ano){
     if(!out[k]) out[k] = {cli, ind, m:Array(12).fill(0)};
     out[k].m[mi] += v;
   };
-  if(_siFonteAno(ano)==='importado') {
+  const imp = _siIndsImportadas(ano);
+  if(imp.size) {
     sellInHist.forEach(r=>{
       if(+r.ano!==ano) return;
       (r.meses||[]).forEach((v,i)=>{ const n=parseFloat(v)||0; if(n && i<12) add(r.cliente, r.industria, i, n); });
     });
-  } else {
+  }
+  {
     pedidos.forEach(p=>{
       if(p.excluido || !p.nf || p.tipo==='bonificacao') return;
+      if(imp.has(_siNorm(p.industria))) return; // v56: indústria já importada nesse ano
       const d = p.nf.data || '';
       if(!d.startsWith(ano+'-')) return;
       const mi = parseInt(d.slice(5,7),10)-1;
@@ -15808,13 +15827,23 @@ function _siComparativo(){
   const anos = _siAnos();
   const mes  = (el('si-mes')||{}).value || 'ano';
   const view = _siView;
+  const fCli = (el('si-fcli')||{}).value || '';
+  const fInd = (el('si-find')||{}).value || '';
+  const nfCli = _siNorm(fCli), nfInd = _siNorm(fInd);
+  const ate  = String(mes).startsWith('ate-') ? +String(mes).slice(4) : -1;
+  const valor = m => mes==='ano' ? m.reduce((s,x)=>s+x,0)
+                   : ate>=0     ? m.slice(0,ate+1).reduce((s,x)=>s+x,0)
+                   : m[+mes];
   const linhas = {};
   anos.forEach((ano,ai)=>{
     Object.values(_siDadosAno(ano)).forEach(L=>{
+      if(nfCli && _siNorm(L.cli)!==nfCli) return;   // v56: filtro cliente
+      if(nfInd && _siNorm(L.ind)!==nfInd) return;   // v56: filtro indústria
       const nome = view==='ind' ? L.ind : L.cli;
       if(!nome) return;
-      if(!linhas[nome]) linhas[nome] = {nome, v:[0,0,0]};
-      linhas[nome].v[ai] += (mes==='ano') ? L.m.reduce((s,x)=>s+x,0) : L.m[+mes];
+      const k = _siNorm(nome);
+      if(!linhas[k]) linhas[k] = {nome, v:[0,0,0]};
+      linhas[k].v[ai] += valor(L.m);
     });
   });
   const lista = Object.values(linhas)
@@ -15822,8 +15851,8 @@ function _siComparativo(){
     .sort((a,b)=>(b.v[2]-a.v[2]) || (b.v[1]-a.v[1]) || (b.v[0]-a.v[0]));
   const tot = [0,1,2].map(i=>lista.reduce((s,l)=>s+l.v[i],0));
   // mês do ano atual que ainda não chegou
-  const futuro = mes!=='ano' && (+mes > new Date().getMonth());
-  return {anos, mes, view, lista, tot, futuro};
+  const futuro = mes!=='ano' && ate<0 && (+mes > new Date().getMonth());
+  return {anos, mes, view, lista, tot, futuro, fCli, fInd, ate};
 }
 function _siVar(a,b){
   if(Math.abs(a)<0.005 && Math.abs(b)<0.005) return '<span class="si-vazio">—</span>';
@@ -15844,18 +15873,38 @@ function renderSellInComp(){
   const box = el('si-tabela'); if(!box) return;
   const sel = el('si-mes');
   if(sel && !sel.options.length) {
-    sel.innerHTML = '<option value="ano">Ano todo</option>' + SI_MESES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+    const mAt = new Date().getMonth();
+    sel.innerHTML = '<option value="ano">Ano todo</option>'
+      + '<optgroup label="Acumulado (mesmo período nos 3 anos)">'
+      + SI_MESES.map((m,i)=>`<option value="ate-${i}">Jan → ${m}${i===mAt?' (até o mês atual)':''}</option>`).join('')
+      + '</optgroup><optgroup label="Mês isolado">'
+      + SI_MESES.map((m,i)=>`<option value="${i}">${m}</option>`).join('') + '</optgroup>';
+  }
+  // v56: listas dos filtros cliente / indústria
+  {
+    const mp = _siMapas();
+    const fill = (id, vals, rot)=>{
+      const s = el(id); if(!s) return;
+      const cur = s.value;
+      s.innerHTML = `<option value="">${rot}</option>` + vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      if(cur && vals.includes(cur)) s.value = cur;
+    };
+    fill('si-fcli', [...new Set(Object.values(mp.cli))].sort((a,b)=>a.localeCompare(b)), 'Todos os clientes');
+    fill('si-find', [...new Set(Object.values(mp.ind))].sort((a,b)=>a.localeCompare(b)), 'Todas as indústrias');
   }
   const btnL = el('si-btn-lancar');
   if(btnL) btnL.style.display = (typeof hasEditAccess!=='function' || hasEditAccess('relatorios')) ? '' : 'none';
 
-  const {anos, mes, view, lista, tot, futuro} = _siComparativo();
+  const {anos, mes, view, lista, tot, futuro, fCli, fInd, ate} = _siComparativo();
   const fonte = anos.map(_siFonteAno);
   const yy = a => String(a).slice(2);
-  const rotMes = mes==='ano' ? 'Ano todo (janeiro a dezembro)' : `${SI_MESES[+mes]} de cada ano`;
-  el('si-info').innerHTML = `${rotMes} · ${anos[2]} vem do sistema${mes==='ano'?' (faturado até hoje)':''} · ${anos[0]} e ${anos[1]}: ${fonte[0]==='importado'&&fonte[1]==='importado'?'lançados / importados':'lançados / importados quando houver'}`;
+  const rotMes = mes==='ano' ? 'Ano todo (janeiro a dezembro)'
+               : ate>=0 ? `Acumulado janeiro a ${SI_MESES[ate].toLowerCase()} de cada ano`
+               : `${SI_MESES[+mes]} de cada ano`;
+  const rotFiltro = (fCli||fInd) ? ' · Filtro: <strong>' + [fCli,fInd].filter(Boolean).map(esc).join(' × ') + '</strong>' : '';
+  el('si-info').innerHTML = `${rotMes}${rotFiltro} · ${anos[2]} vem do sistema${(mes==='ano'||ate>=new Date().getMonth())?' (faturado até hoje)':''} · ${anos[0]} e ${anos[1]}: importados por indústria quando houver, senão do sistema`;
 
-  const semHist = fonte[0]!=='importado' && fonte[1]!=='importado';
+  const semHist = fonte[0]==='sistema' && fonte[1]==='sistema';
   const aviso = semHist
     ? `<div class="alert alert-info" style="margin-bottom:10px">Ainda não há Sell In de ${anos[0]} e ${anos[1]} lançado. Use <strong>➕ Lançar / importar</strong> para trazer os anos anteriores.</div>`
     : '';
@@ -15865,7 +15914,8 @@ function renderSellInComp(){
     return;
   }
   const mostra = _siExp ? lista : lista.slice(0,10);
-  const th = (ano,i)=>`<th>${mes==='ano'?ano:SI_MESES[+mes]+'/'+yy(ano)}<span class="si-fonte">${fonte[i]==='importado'?'importado':'sistema'}</span></th>`;
+  const rotF = f => f==='importado' ? 'importado' : f==='misto' ? 'importado + sistema' : 'sistema';
+  const th = (ano,i)=>`<th>${mes==='ano'?ano:(ate>=0?'Jan–'+SI_MESES[ate]+'/'+yy(ano):SI_MESES[+mes]+'/'+yy(ano))}<span class="si-fonte">${rotF(fonte[i])}</span></th>`;
   const c26 = v => futuro ? '<span class="si-vazio">—</span>' : _siVal(v);
   const v26 = (a,b) => futuro ? '<span class="si-vazio">—</span>' : _siVar(a,b);
   box.innerHTML = aviso + `
@@ -15902,12 +15952,13 @@ function renderSellInComp(){
 }
 
 function exportarSellInComp(){
-  const {anos, mes, view, lista, tot, futuro} = _siComparativo();
+  const {anos, mes, view, lista, tot, futuro, fCli, fInd, ate} = _siComparativo();
   if(!lista.length){ toast('Nada para exportar neste período.','warning'); return; }
   const pv = (a,b)=> Math.abs(a)<0.005 ? '' : _r2((b-a)/a*100);
-  const per = mes==='ano' ? 'Ano todo' : SI_MESES[+mes];
+  const per = mes==='ano' ? 'Ano todo' : ate>=0 ? 'Jan a '+SI_MESES[ate] : SI_MESES[+mes];
+  const filt = [fCli,fInd].filter(Boolean).join(' x ');
   const rows = [
-    ['Comparativo Sell In — '+per+' — '+(view==='ind'?'por indústria':'por cliente')],
+    ['Comparativo Sell In — '+per+' — '+(view==='ind'?'por indústria':'por cliente')+(filt?' — '+filt:'')],
     [],
     [view==='ind'?'Indústria':'Cliente / Grupo', String(anos[0]), String(anos[1]), `Var. ${anos[1]}×${anos[0]} (%)`, String(anos[2]), `Var. ${anos[2]}×${anos[1]} (%)`]
   ];
@@ -15917,7 +15968,8 @@ function exportarSellInComp(){
   ws['!cols'] = [{wch:40},{wch:16},{wch:16},{wch:14},{wch:16},{wch:14}];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Comparativo');
-  XLSX.writeFile(wb, `SellIn_Comparativo_${per.replace(/\s+/g,'')}_${view}_TresVales.xlsx`);
+  const fn = (per+(filt?'_'+filt:'')).replace(/[^A-Za-z0-9]+/g,'_');
+  XLSX.writeFile(wb, `SellIn_Comparativo_${fn}_${view}_TresVales.xlsx`);
   toast('Comparativo exportado!');
 }
 
