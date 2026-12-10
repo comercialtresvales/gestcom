@@ -120,7 +120,7 @@ button{cursor:pointer;border:none;background:none;}
 .card-id{font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;}
 .card-status{font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
 .st-green{background:#e8f5e9;color:var(--verde);}.st-yellow{background:var(--amarelo-claro);color:#8a6d00;}
-.st-blue{background:#e3f2fd;color:var(--azul);}.st-orange{background:#fff7ed;color:var(--laranja);}.st-red{background:#fef2f2;color:var(--vermelho);}.st-gray{background:var(--cinza);color:#777;}
+.st-blue{background:#e3f2fd;color:var(--azul);}.st-red{background:#fef2f2;color:var(--vermelho);}.st-gray{background:var(--cinza);color:#777;}
 .card-cli{font-size:14px;font-weight:600;margin-bottom:2px;}
 .card-meta{font-size:11.5px;color:#999;margin-bottom:11px;}
 .card-r2{display:flex;justify-content:space-between;align-items:center;padding-top:11px;border-top:1px dashed #eee;}
@@ -135,6 +135,9 @@ button{cursor:pointer;border:none;background:none;}
 #sheet-backdrop.open{opacity:1;pointer-events:auto;}
 #sheet{position:fixed;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:8px 20px calc(28px + var(--safe-bot));box-shadow:0 -10px 40px rgba(0,0,0,.2);z-index:301;transform:translateY(100%);transition:transform .28s ease;}
 #sheet.open{transform:translateY(0);}
+/* v56: listas longas (clientes, períodos) rolam dentro do painel */
+#sheet{max-height:85vh;display:flex;flex-direction:column;}
+#sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;}
 .sheet-handle{width:40px;height:4px;background:#ddd;border-radius:4px;margin:6px auto 18px;}
 .sheet-title{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:16px;text-align:center;}
 .sheet-opt{display:flex;align-items:center;gap:14px;padding:15px;border-radius:14px;background:var(--cinza);margin-bottom:10px;transition:transform .1s;}
@@ -226,10 +229,7 @@ select.ed-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg 
 .app-kpi{background:#fff;border-radius:14px;padding:13px;border:1px solid #eee;box-shadow:0 2px 6px rgba(0,0,0,.04);}
 .app-kpi .l{font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.4px;font-weight:700;}
 .app-kpi .v{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;margin-top:4px;line-height:1.1;}
-.app-kpi .v.sm{font-size:13px;}
-.app-kpi .v{overflow-wrap:anywhere;letter-spacing:-.2px;}
-.app-kpis.k3 .app-kpi .v{font-size:13px;}
-.app-kpis.k3 .app-kpi .v.sm{font-size:11.5px;}
+.app-kpi .v.sm{font-size:14.5px;}
 .app-kpi .s{font-size:9px;color:#aaa;margin-top:2px;}
 .app-kpi.hl{background:var(--preto);}
 .app-kpi.hl .l{color:#bbb;}.app-kpi.hl .v{color:var(--amarelo);}.app-kpi.hl .s{color:#888;}
@@ -285,6 +285,27 @@ select.ed-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg 
 .saldo-linhas>div{display:flex;flex-direction:column;gap:2px;flex:1;}
 .saldo-linhas .sl-l{font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.3px;}
 .saldo-linhas .sl-v{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:600;}
+
+/* v56: estilo dos cards das telas especiais (as classes c-* estavam sem CSS) */
+.c-r1{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px;}
+.c-id{font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;}
+.c-st{font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.c-cli{font-size:14px;font-weight:600;margin-bottom:2px;}
+.c-meta{font-size:11.5px;color:#999;margin-bottom:8px;}
+.c-r2{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed #eee;}
+.c-val{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--verde);}
+.c-date{font-size:10px;color:#aaa;}
+.st-orange{background:#fff7ed;color:var(--laranja);}
+
+/* v56: Comparativo Sell In */
+.si-anos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed #eee;}
+.si-anos>div{display:flex;flex-direction:column;gap:2px;}
+.si-anos .sl-l{font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.3px;}
+.si-anos .sl-v{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:600;}
+.si-anos .sl-f{font-size:8.5px;color:#bbb;}
+.si-var{font-size:10.5px;font-weight:700;margin-top:2px;}
+.si-up{color:var(--verde);}.si-dn{color:var(--vermelho);}.si-nv{color:var(--azul);}.si-vz{color:#ccc;}
+.card.si-tot{background:#faf9f6;border-color:#e8e6e0;}
 </style>
 </head>
 <body>
@@ -374,7 +395,7 @@ select.ed-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg 
       <div class="info-card">
         <div class="info-row"><span class="k">Manter conectado</span><span class="v" id="pf-remember">—</span></div>
         <div class="info-row"><span class="k">Biometria (digital / Face ID)</span><span class="v" id="pf-bio">—</span></div>
-        <div class="info-row"><span class="k">Versão do app</span><span class="v">2.2</span></div>
+        <div class="info-row"><span class="k">Versão do app</span><span class="v">2.5</span></div>
       </div>
       <button class="btn-full btn-dark" id="pf-bio-btn" onclick="toggleBiometriaPerfil()" style="display:none">Ativar biometria</button>
       <button class="btn-full btn-danger" onclick="logout()">Sair da conta</button>
@@ -450,8 +471,6 @@ const perfilLabels = {
 };
 
 const TODOS_MODULOS = [
-  {key:'financeiro',     label:'Financeiro',        icone:'💵', cls:'i-green'},
-  {key:'conta-corrente', label:'Conta Corrente',    icone:'🏦', cls:'i-blue'},
   {key:'crm',            label:'Clientes',          icone:'👥', cls:'i-blue'},
   {key:'tarefas',        label:'Tarefas',           icone:'✅', cls:'i-yellow'},
   {key:'atas',           label:'Atas',              icone:'📝', cls:'i-yellow'},
@@ -459,6 +478,7 @@ const TODOS_MODULOS = [
   {key:'orcamentos',     label:'Orçamento',         icone:'📝', cls:'i-yellow'},
   {key:'pedidos',        label:'Pedido',            icone:'📋', cls:'i-blue'},
   {key:'faturamento',    label:'Faturamento',       icone:'🧾', cls:'i-green'},
+  {key:'nfcompare',      label:'Pedido × NF',       icone:'⚖️', cls:'i-yellow'},
   {key:'logistica',      label:'Logística',         icone:'🚚', cls:'i-orange'},
   {key:'tratativas',     label:'Tratativas',        icone:'🔗', cls:'i-gray'},
   {key:'saldo',          label:'Saldo Cli×Ind',     icone:'📊', cls:'i-purple'},
@@ -467,6 +487,7 @@ const TODOS_MODULOS = [
   {key:'sellinout',      label:'Sell Out',     icone:'↕️', cls:'i-purple'},
   {key:'metas',          label:'Metas',             icone:'🎯', cls:'i-red'},
   {key:'relatorios',     label:'Relatórios',        icone:'📈', cls:'i-purple'},
+  {key:'analise',        label:'Análise Cli×Ind',   icone:'🔎', cls:'i-blue'},
   {key:'mix',            label:'Mix Produtos',      icone:'🧩', cls:'i-gray'},
   {key:'redes',          label:'Redes/Grupos',      icone:'🔗', cls:'i-gray'},
   {key:'clientes',       label:'Clientes',          icone:'👥', cls:'i-blue'},
@@ -478,16 +499,20 @@ const TODOS_MODULOS = [
 /* Ordem de exibição na home. Dashboard primeiro (é o resumo do negócio).
    Sell Out: tela única (lançamento manual de vendas), igual ao site.
    'crm' fica fora da home pra não duplicar o ícone de clientes. */
-const ORDEM_HOME = ['dashboard','pedidos','orcamentos','faturamento','comissoes','logistica',
-  'fatmensal','sellinout','saldo','metas','tratativas',
+const ORDEM_HOME = ['dashboard','pedidos','orcamentos','faturamento','nfcompare','bonificacoes','comissoes','logistica',
+  'fatmensal','sellincomp','sellinout','saldo','metas','tratativas','analise',
   'clientes','industrias','produtos','mix','redes','relatorios',
-  'financeiro','conta-corrente','tarefas','atas','regras'];
+  'tarefas','atas','regras'];
 
 /* Módulos que NÃO aparecem como tile próprio na home (evita duplicação visual) */
 const OCULTAR_HOME = ['crm'];
 
 /* Sem extras: Sell Out como no site */
-const HOME_EXTRA = [];
+const HOME_EXTRA = [
+  {key:'sellincomp', label:'Sell In Ano×Ano', icone:'📊', cls:'i-purple', permKey:'relatorios'},
+  // Bonificações: no site fica no grupo Comercial e segue o acesso de Pedidos
+  {key:'bonificacoes', label:'Bonificações', icone:'🎁', cls:'i-orange', permKey:'pedidos'},
+];
 
 function defaultPerms(perfil){
   const allEdit = Object.fromEntries(TODOS_MODULOS.map(m=>[m.key,'editar']));
@@ -495,16 +520,16 @@ function defaultPerms(perfil){
     diretoria: {...allEdit},
     admin:     {...allEdit},
     financeiro: {
-      'financeiro':'editar','conta-corrente':'ver','tarefas':'editar','atas':'ver',
+      'tarefas':'editar','atas':'ver',
       dashboard:'ver',faturamento:'editar',nfcompare:'ver',saldo:'ver',comissoes:'editar',
-      fatmensal:'ver',tratativas:'editar',metas:'ver',relatorios:'ver',clientes:'ver',
+      fatmensal:'ver',tratativas:'editar',metas:'ver',relatorios:'ver',clientes:'ver',analise:'ver',
       orcamentos:'nenhum',pedidos:'ver',logistica:'nenhum',sellinout:'nenhum',mix:'nenhum',
       industrias:'nenhum',produtos:'nenhum',regras:'nenhum',
     },
     comercial: {
       'tarefas':'editar','atas':'editar','crm':'editar',
       dashboard:'ver',orcamentos:'editar',pedidos:'editar',faturamento:'ver',nfcompare:'ver',
-      fatmensal:'ver',sellinout:'editar',metas:'ver',relatorios:'ver',mix:'editar',clientes:'ver',
+      fatmensal:'ver',sellinout:'editar',metas:'ver',relatorios:'ver',analise:'ver',mix:'editar',clientes:'ver',
       industrias:'ver',produtos:'ver',logistica:'nenhum',tratativas:'ver',saldo:'nenhum',
       comissoes:'nenhum',regras:'nenhum',
     },
@@ -517,7 +542,7 @@ function defaultPerms(perfil){
     },
     representante: {
       'tarefas':'editar','atas':'ver',
-      dashboard:'ver',orcamentos:'editar',pedidos:'ver',sellinout:'ver',mix:'ver',clientes:'ver',
+      dashboard:'ver',orcamentos:'editar',pedidos:'ver',sellinout:'ver',mix:'ver',clientes:'ver',analise:'ver',
       faturamento:'nenhum',nfcompare:'nenhum',logistica:'nenhum',tratativas:'nenhum',fatmensal:'nenhum',
       saldo:'nenhum',comissoes:'nenhum',metas:'nenhum',relatorios:'nenhum',industrias:'nenhum',
       produtos:'nenhum',regras:'nenhum',
@@ -529,9 +554,14 @@ function defaultPerms(perfil){
 
 function getPerms(userId){
   // Prioriza permissões granulares salvas na nuvem (userPerms), senão usa padrão do perfil
-  if(USERPERMS[userId]) return USERPERMS[userId];
   const u = (DADOS?.usuarios||[]).find(x=>x.id===userId);
-  return defaultPerms(u?.perfil || 'representante');
+  const pad = defaultPerms(u?.perfil || 'representante');
+  if(USERPERMS[userId]){
+    const p = {...USERPERMS[userId]};
+    ['analise','nfcompare'].forEach(k=>{ if(!(k in p)) p[k] = pad[k]; });
+    return p;
+  }
+  return pad;
 }
 function nivelDoModulo(permKey){
   if(!usuarioLogado) return 'nenhum';
@@ -808,8 +838,6 @@ function entrarNoApp(){
   atualizarPerfil();
   if(ehGestor()){ atualizarSync(); montarPainel(); }
   switchTab('home');
-  _rtdbUltimoTs = DADOS?._ts || 0;
-  ativarAtualizacaoAutomatica(); // v36
 }
 
 function iniciais(nome){
@@ -879,10 +907,7 @@ function montarHome(){
 function contarPendentes(tipo){
   if(!DADOS) return 0;
   if(tipo==='pedidos'){
-    return (DADOS.pedidos||[]).filter(p=>{
-      const s=(p.status||'').toLowerCase();
-      return s.includes('pend')||s.includes('anális')||s.includes('aberto')||s==='';
-    }).length;
+    return (DADOS.pedidos||[]).filter(p=>!p.excluido && !p.nf && normStatusPedido(p.status,false)==='Implantado').length;
   }
   return 0;
 }
@@ -902,16 +927,19 @@ function abrirModulo(m){
   const tools = document.getElementById('dt-tools');
   const podeEditar = nivel==='editar';
   let html='';
-  if(podeEditar) html += `<div class="tool-btn tb-primary" onclick="abrirNovo()">＋ Novo</div>`;
+  if(podeEditar && !SEM_CRIAR.includes(m.key) && CHAVE_DADOS[m.key]) html += `<div class="tool-btn tb-primary" onclick="abrirNovo()">＋ Novo</div>`;
   html += `<div class="tool-btn tb-out" onclick="openSheet('${m.key}')">📥 Importar</div>`;
   html += `<div class="tool-btn tb-out" onclick="exportarModulo()">📤 Exportar</div>`;
   tools.innerHTML = html;
 
   document.getElementById('dt-search').value='';
-  resetFiltros();
+  resetFiltros(); _anaSelM = null;
+  if(m.key==='comissoes') FILTROS.mes = _mesLblAtual();
   // Dashboard e Fat. Mensal não precisam de busca por texto
   const searchBox = document.querySelector('.detail-search');
-  if(searchBox) searchBox.style.display = (m.key==='dashboard'||m.key==='fatmensal') ? 'none' : '';
+  if(searchBox) searchBox.style.display = (m.key==='dashboard'||m.key==='fatmensal'||m.key==='analise') ? 'none' : '';
+  if(m.key==='sellincomp') document.getElementById('dt-search').placeholder='🔍 Buscar cliente ou indústria...';
+  else document.getElementById('dt-search').placeholder='🔍 Buscar...';
   renderModuleList();
   document.getElementById('detail').classList.add('open');
 }
@@ -923,7 +951,7 @@ function dadosDoModulo(key){
   if(!DADOS) return [];
   // PRODUTOS_CAT é um OBJETO {codigo:{...}} no site — converte pra array preservando o código
   const produtosArr = (DADOS.PRODUTOS_CAT && typeof DADOS.PRODUTOS_CAT==='object' && !Array.isArray(DADOS.PRODUTOS_CAT))
-    ? Object.entries(DADOS.PRODUTOS_CAT).map(([cod,p])=>({codigo:cod, cod, ...(p||{})}))
+    ? Object.entries(DADOS.PRODUTOS_CAT).map(([cod,p])=>({...(p||{}), id:cod, codigo:cod, cod}))
     : (Array.isArray(DADOS.PRODUTOS_CAT)?DADOS.PRODUTOS_CAT:[]);
   const map = {
     orcamentos: DADOS.orcamentos,
@@ -938,16 +966,16 @@ function dadosDoModulo(key){
     metas: DADOS.metasData,
     tratativas: DADOS.tratativas,
     produtos: produtosArr,
-    mix: DADOS.mixProdutos,
+    mix: mixExpandido(),
     logistica: DADOS.logisticaData,
     regras: DADOS.regrasComerciais,
     atas: DADOS.atasData,
     tarefas: DADOS.tarefasData,
     fatmensal: DADOS.pedidos,
-    'conta-corrente': DADOS.contaCorrenteData,
-    financeiro: DADOS.finCRData,
     relatorios: DADOS.pedidos,
+    nfcompare: (DADOS.pedidos||[]).filter(p=>!p.excluido),
     bonificacoes: DADOS.bonificacoesData,
+    sellincomp: _siLinhasExport(),
   };
   const arr = map[key];
   return Array.isArray(arr) ? arr : [];
@@ -959,26 +987,47 @@ function dadosDoModulo(key){
    tipos: text | number | money | date | textarea | select | status
    Onde não há esquema, o editor deduz os campos do 1º registro.
 ════════════════════════════════════════════════ */
+/* v56: mesmos status do site. Pedido: Expedido/Agendado/Entregue passaram para a
+   Logística; Logística: transportadora foi descontinuada. */
+const STATUS_PEDIDO_VALIDOS = ['Implantado','Faturado total','Cancelado'];
+const STATUS_LOG_VALIDOS    = ['Pedido Digitado','Faturado','Em Transporte','Entregue','Cancelado'];
 const STATUS_OPCOES = {
-  /* v36: mesmos status do sistema web — evita gravar valores que o site não reconhece */
   orcamentos: ['Rascunho','Em análise','Enviado','Aprovado','Reprovado','Cancelado','Convertido em pedido'],
-  pedidos:    ['Implantado','Faturado total','Cancelado','Excluído'],
+  pedidos:    STATUS_PEDIDO_VALIDOS,
   comissoes:  ['Prevista','Parcial','Recebida','Atrasada'],
-  tipoCom:    ['Faturamento','Liquidez'],
-  tipoMeta:   ['faturamento','pedidos','clientes','implantado'],
+  tipoPedido: ['venda','bonificacao'],
+  tipoMeta:   ['faturamento','implantado','pedidos','clientes'],
+  produtosUn: ['UN','CX','PCT','KG','L','DZ'],
   clientes:   ['Ativo','Inativo'],
   crm:        ['Ativo','Inativo'],
   industrias: ['Ativo','Inativo'],
   produtos:   ['Ativo','Inativo'],
   tarefas:    ['Aberta','Em andamento','Concluída'],
   atas:       ['Agendada','Realizada','Cancelada'],
-  logistica:  ['Pedido Digitado','Faturado','Em Transporte','Entregue','Cancelado'],
+  logistica:  STATUS_LOG_VALIDOS,
 };
+const ROTULO_OPCAO = { venda:'🛒 Venda', bonificacao:'🎁 Bonificação',
+  faturamento:'💰 Faturamento', implantado:'📦 Implantado', pedidos:'📋 Nº de pedidos', clientes:'👥 Nº de clientes' };
+
+/* Converte status antigos gravados por versões anteriores (igual migrarStatusV30 do site) */
+function normStatusPedido(st, temNF){
+  const s=(st||'').trim();
+  if(!s) return temNF?'Faturado total':'Implantado';
+  if(STATUS_PEDIDO_VALIDOS.includes(s) || s==='Excluído' || s==='Excluido') return s;
+  if(s==='Faturado parcial') return 'Faturado total';
+  return temNF?'Faturado total':'Implantado';
+}
+function normStatusLog(st){
+  const s=(st||'').trim();
+  if(!s) return 'Pedido Digitado';
+  if(STATUS_LOG_VALIDOS.includes(s)) return s;
+  return ({'Finalizado':'Entregue','Pedido Enviado':'Pedido Digitado','Em Separação':'Pedido Digitado','Em Separacao':'Pedido Digitado','Aguardando Coleta':'Faturado','Em trânsito':'Em Transporte'})[s] || 'Pedido Digitado';
+}
 
 const CAMPOS_MODULO = {
   orcamentos: [
-    {k:'cliente', l:'Cliente', t:'text', req:true},
-    {k:'industria', l:'Indústria', t:'text'},
+    {k:'cliente', l:'Cliente', t:'text', req:true, lista:'clientes'},
+    {k:'industria', l:'Indústria', t:'text', lista:'industrias'},
     {k:'data', l:'Data', t:'date'},
     {k:'validade', l:'Validade', t:'date'},
     {k:'cond', l:'Condição de pagamento', t:'text'},
@@ -987,8 +1036,10 @@ const CAMPOS_MODULO = {
     {k:'obs', l:'Observações', t:'textarea'},
   ],
   pedidos: [
-    {k:'cliente', l:'Cliente', t:'text', req:true},
-    {k:'industria', l:'Indústria', t:'text'},
+    {k:'numPedidoCliente', l:'Nº do pedido do cliente', t:'text'},
+    {k:'cliente', l:'Cliente', t:'text', req:true, lista:'clientes'},
+    {k:'industria', l:'Indústria', t:'text', req:true, lista:'industrias'},
+    {k:'tipo', l:'Tipo', t:'select', opts:'tipoPedido'},
     {k:'data', l:'Data', t:'date'},
     {k:'cond', l:'Condição de pagamento', t:'text'},
     {k:'status', l:'Status', t:'select', opts:'pedidos'},
@@ -1021,32 +1072,32 @@ const CAMPOS_MODULO = {
     {k:'email', l:'E-mail', t:'text'},
     {k:'status', l:'Status', t:'select', opts:'industrias'},
   ],
+  /* PRODUTOS_CAT do site: {codigo:{desc, ind, preco, unid, status, ...}} */
   produtos: [
-    {k:'nome', l:'Nome do produto', t:'text', req:true},
-    {k:'codigo', l:'Código', t:'text'},
-    {k:'industria', l:'Indústria', t:'text'},
-    {k:'preco', l:'Preço', t:'money'},
+    {k:'cod', l:'Código', t:'text', req:true, soNovo:true},
+    {k:'desc', l:'Descrição do produto', t:'text', req:true},
+    {k:'ind', l:'Indústria', t:'text', req:true, lista:'industrias'},
+    {k:'preco', l:'Preço de tabela', t:'money'},
+    {k:'unid', l:'Unidade', t:'select', opts:'produtosUn'},
     {k:'status', l:'Status', t:'select', opts:'produtos'},
   ],
   comissoes: [
-    /* v36: mesmos nomes de campo do sistema web (pct / baseLiq / tipo / mesPrevisao) */
     {k:'cliente', l:'Cliente', t:'text', req:true},
     {k:'industria', l:'Indústria', t:'text'},
-    {k:'nf', l:'Nº NF', t:'text'},
-    {k:'baseLiq', l:'Base líquida da NF (R$)', t:'money'},
-    {k:'pct', l:'% Comissão', t:'number'},
-    {k:'valor', l:'Valor previsto da comissão (R$)', t:'money'},
-    {k:'tipo', l:'Tipo de comissão', t:'select', opts:'tipoCom'},
-    {k:'mesPrevisao', l:'Mês de previsão (ex: Fev/26)', t:'text'},
+    {k:'nf', l:'NF', t:'text'},
+    {k:'base', l:'Base de cálculo', t:'money'},
+    {k:'percentual', l:'Percentual (%)', t:'number'},
+    {k:'valor', l:'Valor da comissão', t:'money'},
+    {k:'mesPrevisao', l:'Mês previsto', t:'text'},
     {k:'status', l:'Status', t:'select', opts:'comissoes'},
   ],
+  /* metasData do site: {id:'META-001', industria, mes:'Dez/26', tipo, valor, realizado, obs} */
   metas: [
-    /* v36: mesmos campos do site (industria / mes / tipo / valor / realizado / obs) */
-    {k:'industria', l:'Indústria', t:'text', req:true},
-    {k:'mes', l:'Mês (ex: Set/26)', t:'text', req:true},
+    {k:'industria', l:'Indústria', t:'text', req:true, lista:'industrias'},
+    {k:'mes', l:'Mês (ex.: Dez/26)', t:'text', req:true},
     {k:'tipo', l:'Tipo de meta', t:'select', opts:'tipoMeta'},
-    {k:'valor', l:'Valor da meta (R$ ou quantidade)', t:'money'},
-    {k:'realizado', l:'Realizado no mês', t:'money'},
+    {k:'valor', l:'Valor da meta', t:'money', req:true},
+    {k:'realizado', l:'Realizado (manual)', t:'money'},
     {k:'obs', l:'Observações', t:'textarea'},
   ],
   tarefas: [
@@ -1071,29 +1122,12 @@ const CAMPOS_MODULO = {
     {k:'data', l:'Data', t:'date'},
     {k:'descricao', l:'Descrição', t:'textarea'},
   ],
+  /* logisticaData: chave = pedId. Previsão automática = NF + 15 dias úteis; a manual vence. */
   logistica: [
-    {k:'cliente', l:'Cliente', t:'text', req:true},
-    {k:'industria', l:'Indústria', t:'text'},
-    {k:'transportadora', l:'Transportadora', t:'text'},
-    {k:'previsao', l:'Previsão de entrega', t:'date'},
-    {k:'dataEntrega', l:'Data de entrega', t:'date'},
     {k:'statusLog', l:'Status', t:'select', opts:'logistica'},
+    {k:'previsaoManual', l:'Previsão manual (vazio = automática)', t:'date'},
+    {k:'dataEntrega', l:'Data de entrega', t:'date'},
     {k:'obs', l:'Observações', t:'textarea'},
-  ],
-  'conta-corrente': [
-    {k:'cliente', l:'Cliente', t:'text', req:true},
-    {k:'industria', l:'Indústria', t:'text'},
-    {k:'tipo', l:'Tipo (crédito/débito)', t:'text'},
-    {k:'valor', l:'Valor', t:'money'},
-    {k:'data', l:'Data', t:'date'},
-    {k:'obs', l:'Observações', t:'textarea'},
-  ],
-  financeiro: [
-    {k:'descricao', l:'Descrição', t:'text', req:true},
-    {k:'cliente', l:'Cliente/Fornecedor', t:'text'},
-    {k:'valor', l:'Valor', t:'money'},
-    {k:'vencimento', l:'Vencimento', t:'date'},
-    {k:'status', l:'Status', t:'text'},
   ],
   redes: [
     {k:'nome', l:'Nome da rede/grupo', t:'text', req:true},
@@ -1107,11 +1141,14 @@ const CAMPOS_MODULO = {
 };
 
 /* Qual variável do payload cada módulo grava */
+/* Módulos em que o app NÃO cria registro novo (no site eles nascem de outro fluxo:
+   comissão e logística saem do pedido/NF; NF é registrada no pedido). */
+const SEM_CRIAR = ['comissoes','logistica','faturamento','nfcompare','bonificacoes','analise','sellincomp','fatmensal','dashboard','saldo','relatorios'];
 const CHAVE_DADOS = {
   orcamentos:'orcamentos', pedidos:'pedidos', clientes:'clientes', crm:'clientes',
   industrias:'industrias', produtos:'PRODUTOS_CAT', comissoes:'comissoes_data',
   metas:'metasData', tarefas:'tarefasData', atas:'atasData', tratativas:'tratativas',
-  logistica:'logisticaData', 'conta-corrente':'contaCorrenteData', financeiro:'finCRData',
+  logistica:'logisticaData',
   redes:'redes', mix:'mixProdutos', sellinout:'sellOutData', sellout:'sellOutData',
   fatmensal:'pedidos',
 };
@@ -1119,8 +1156,8 @@ const CHAVE_DADOS = {
 /* Prefixo de ID por módulo */
 const PREFIXO_ID = {
   orcamentos:'ORC', pedidos:'PED', clientes:'CLI', crm:'CLI', industrias:'IND',
-  produtos:'PRD', comissoes:'COM', metas:'MET', tarefas:'TAR', atas:'ATA',
-  tratativas:'TRA', logistica:'LOG', 'conta-corrente':'CC', financeiro:'FIN',
+  produtos:'PRD', comissoes:'COM', metas:'META', tarefas:'TAR', atas:'ATA',
+  tratativas:'TRA', logistica:'LOG',
   redes:'RED', mix:'MIX',
 };
 
@@ -1143,8 +1180,30 @@ function camposDoModulo(modKey){
   // Fallback genérico
   return [{k:'descricao', l:'Descrição', t:'text', req:true}, {k:'valor', l:'Valor', t:'money'}, {k:'obs', l:'Observações', t:'textarea'}];
 }
+/* v56: o site grava o mix sem desc/ind (vêm do catálogo pelo código) — igual _mixExpandir */
+function mixExpandido(){
+  const cat = (DADOS && DADOS.PRODUTOS_CAT && !Array.isArray(DADOS.PRODUTOS_CAT)) ? DADOS.PRODUTOS_CAT : {};
+  return (Array.isArray(DADOS&&DADOS.mixProdutos)?DADOS.mixProdutos:[]).map(m=>{
+    const p = cat[m.cod] || {};
+    return {...m, desc: m.desc!==undefined?m.desc:p.desc, ind: m.ind!==undefined?m.ind:p.ind,
+      tabela: m.tabela!==undefined?m.tabela:p.preco, ativo: m.ativo!==false, desc_pct: m.desc_pct||0};
+  });
+}
 function rotuloBonito(k){
   return k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()).replace(/_/g,' ');
+}
+
+/* ── Registro que o editor abre (logística é por pedId; produtos por código) ── */
+function registroParaEditar(modKey, id){
+  if(modKey==='logistica'){
+    const l = montarLogistica().find(x=>String(x.pedId)===String(id));
+    if(!l) return null;
+    const salvo = (DADOS.logisticaData||[]).find(x=>String(x.pedId)===String(id)) || {};
+    return {...salvo, pedId:l.pedId, cliente:l.cliente, industria:l.industria, data:l.data,
+      statusLog:l.statusLog, previsaoManual:salvo.previsaoManual||'', dataEntrega:l.dataEntrega, obs:l.obs,
+      _prevAuto:l.previsaoAuto};
+  }
+  return dadosDoModulo(modKey).find(r=>String(r.id)===String(id)) || null;
 }
 
 /* ── Abrir editor (novo) ── */
@@ -1152,7 +1211,7 @@ function abrirNovo(){
   if(!moduloAtual){ toast('Abra um módulo primeiro','err'); return; }
   const modKey = moduloAtual.key;
   if(!podeEditarModulo(modKey)){ toast('Seu perfil não permite criar aqui','err'); return; }
-  if(!CHAVE_DADOS[modKey]){ toast('Este módulo ainda não permite criação pelo app','err'); return; }
+  if(SEM_CRIAR.includes(modKey) || !CHAVE_DADOS[modKey]){ toast('Neste módulo o registro é criado no sistema web','err'); return; }
   edContext = { modKey, editId:null };
   document.getElementById('ed-title').textContent = 'Novo · ' + moduloAtual.label;
   montarFormulario(modKey, null);
@@ -1161,30 +1220,38 @@ function abrirNovo(){
 
 /* ── Abrir editor (editar registro existente) ── */
 function abrirEdicao(modKey, id){
-  if(!podeEditarModulo(modKey)){
-    // Só visualização: abre em modo leitura
+  if(modKey==='comissoes'){ abrirAcoesComissao(id); return; }
+  if(!podeEditarModulo(modKey) || !CHAVE_DADOS[modKey] || ['faturamento','nfcompare','bonificacoes'].includes(modKey)){
     abrirVisualizacao(modKey, id); return;
   }
-  if(!CHAVE_DADOS[modKey]){ toast('Edição não disponível neste módulo','err'); return; }
-  const arr = dadosDoModulo(modKey);
-  const rec = arr.find(r=>String(r.id)===String(id));
+  const rec = registroParaEditar(modKey, id);
+  if(!rec){ toast('Registro não encontrado','err'); return; }
   edContext = { modKey, editId:id };
-  document.getElementById('ed-title').textContent = 'Editar · ' + (moduloAtual?moduloAtual.label:modKey);
+  const sub = modKey==='logistica' ? (' · '+id+' · '+(rec.cliente||'')) : '';
+  document.getElementById('ed-title').textContent = 'Editar · ' + (moduloAtual?moduloAtual.label:modKey) + sub;
   montarFormulario(modKey, rec);
   document.getElementById('editor').classList.add('open');
 }
 
 function abrirVisualizacao(modKey, id){
-  const arr = dadosDoModulo(modKey);
-  const rec = arr.find(r=>String(r.id)===String(id));
+  let rec = registroParaEditar(modKey, id);
+  if(!rec && (modKey==='faturamento'||modKey==='nfcompare')) rec = (DADOS.pedidos||[]).find(p=>String(p.id)===String(id));
+  if(!rec && modKey==='bonificacoes') rec = (DADOS.bonificacoesData||[]).find(b=>String(b.id)===String(id));
   if(!rec) return;
-  const campos = camposDoModulo(modKey);
-  let html = '<div class="ed-hint">👁 Somente leitura — seu perfil não permite editar este módulo.</div>';
-  campos.forEach(c=>{
-    let v = rec[c.k]; if(v===undefined||v===null||v==='') v='—';
-    if(c.t==='money' && v!=='—') v = fmtMoeda(v);
-    html += `<div class="ed-field"><label>${esc(c.l)}</label><div class="ed-input" style="background:#f8f8f8;color:#555">${esc(String(v))}</div></div>`;
-  });
+  let html = '';
+  if(modKey==='faturamento' || modKey==='nfcompare'){
+    html = detalheNFHTML(rec);
+  } else {
+    html = '<div class="ed-hint">👁 Somente leitura — '+(podeEditarModulo(modKey)?'este registro é alterado no sistema web.':'seu perfil não permite editar este módulo.')+'</div>';
+    let campos = camposDoModulo(modKey);
+    if(modKey==='bonificacoes') campos = [{k:'pedido',l:'Pedido'},{k:'cliente',l:'Cliente'},{k:'industria',l:'Indústria'},{k:'data',l:'Data'},{k:'nf',l:'NF'},{k:'valorPedido',l:'Valor do pedido',t:'money'},{k:'valorNF',l:'Valor da NF',t:'money'},{k:'mes',l:'Mês'},{k:'status',l:'Status'}];
+    campos.forEach(c=>{
+      let v = rec[c.k]; if(v===undefined||v===null||v==='') v='—';
+      if(c.t==='money' && v!=='—') v = fmtMoeda(v);
+      if(ROTULO_OPCAO[v]) v = ROTULO_OPCAO[v];
+      html += `<div class="ed-field"><label>${esc(c.l)}</label><div class="ed-input" style="background:#f8f8f8;color:#555">${esc(String(v))}</div></div>`;
+    });
+  }
   document.getElementById('ed-title').textContent = (moduloAtual?moduloAtual.label:modKey);
   document.getElementById('ed-body').innerHTML = html;
   document.getElementById('ed-save').style.display='none';
@@ -1192,45 +1259,87 @@ function abrirVisualizacao(modKey, id){
   document.getElementById('editor').classList.add('open');
 }
 
+/* Detalhe Pedido × NF (igual ao "Ver detalhes" do site) */
+function detalheNFHTML(p){
+  const n = p.nf;
+  const linha = (k,v,cor)=>`<div class="info-row"><span class="k">${k}</span><span class="v" ${cor?`style="color:${cor}"`:''}>${v}</span></div>`;
+  let h = `<div class="info-card"><div style="font-family:Syne,sans-serif;font-weight:700;margin-bottom:6px">📋 Pedido ${esc(p.id)}</div>`
+    + linha('Cliente', esc(p.cliente||'—')) + linha('Indústria', esc(p.industria||'—'))
+    + linha('Data', esc(rotuloDataCurta(p.data)||'—')) + linha('Condição', esc(p.cond||'—'))
+    + linha('Itens', (p.itens||[]).length+' produto(s)') + linha('Total do pedido', fmtBRL(p.total), 'var(--verde)') + `</div>`;
+  if(!n) return h + `<div class="app-alert a-yellow" style="margin:0">NF ainda não registrada — o registro da NF é feito no sistema web.</div>`;
+  const abat = (n.abatimentos||0)+(n.devolucoes||0)+(n.descFin||0)+(n.nfd||0)+(n.bonif||0);
+  const dif = (n.valorNF||0)-(p.total||0);
+  h += `<div class="info-card"><div style="font-family:Syne,sans-serif;font-weight:700;margin-bottom:6px">🧾 NF ${esc(n.numero||'—')}</div>`
+    + linha('Emissão', esc(rotuloDataCurta(n.data)||'—')) + linha('Valor da NF', fmtBRL(n.valorNF))
+    + (n.abatimentos?linha('Abatimentos','- '+fmtBRL(n.abatimentos),'var(--vermelho)'):'')
+    + (n.devolucoes?linha('Devoluções','- '+fmtBRL(n.devolucoes),'var(--vermelho)'):'')
+    + (n.descFin?linha('Desconto financeiro','- '+fmtBRL(n.descFin),'var(--vermelho)'):'')
+    + (n.nfd?linha('NFD','- '+fmtBRL(n.nfd),'var(--vermelho)'):'')
+    + (n.bonif?linha('Bonif. s/ comissão','- '+fmtBRL(n.bonif),'var(--vermelho)'):'')
+    + linha('NF líquida', fmtBRL(n.liquida), 'var(--verde)')
+    + (Array.isArray(n.vencimentos)&&n.vencimentos.length?linha('Vencimentos', esc(n.vencimentos.map(v=>rotuloDataCurta(v.data||v)).join(' · '))):'')
+    + `</div>`;
+  h += Math.abs(dif)>1
+    ? `<div class="app-alert a-yellow" style="margin:0">⚠️ Diferença NF × pedido: ${dif>0?'+':'-'}${fmtBRL(Math.abs(dif))}${abat?` · abatimentos ${fmtBRL(abat)}`:''}</div>`
+    : `<div class="alert-ok" style="margin:0">✓ Sem divergência entre pedido e NF</div>`;
+  return h;
+}
+
 function montarFormulario(modKey, rec){
   document.getElementById('ed-save').style.display='';
   const campos = camposDoModulo(modKey);
+  const temItens = (modKey==='orcamentos'||modKey==='pedidos') && rec && Array.isArray(rec.itens) && rec.itens.length;
   let html = '';
+  if(modKey==='logistica'){
+    html += `<div class="ed-hint" style="margin:0 0 14px">Pedido <b>${esc(rec.pedId)}</b> · ${esc(rec.industria||'')}<br>Previsão automática: <b>${rec._prevAuto?esc(rotuloDataCurta(rec._prevAuto)):'aguardando faturamento (NF + 15 dias úteis)'}</b></div>`;
+  }
+  // listas de sugestão (clientes / indústrias cadastrados)
+  const listas = {
+    clientes: [...new Set((DADOS.clientes||[]).map(c=>c.nome).filter(Boolean))].sort(),
+    industrias: [...new Set((DADOS.industrias||[]).map(i=>i.nome).filter(Boolean))].sort(),
+  };
   campos.forEach(c=>{
-    const val = rec ? (rec[c.k] ?? '') : '';
+    if(c.soNovo && rec) return;                       // ex.: código do produto não muda
+    if(c.k==='total' && temItens) return;             // total vem dos itens (site)
+    const val = rec ? (rec[c.k] ?? '') : (c.k==='status' && modKey==='pedidos' ? 'Implantado' : c.k==='tipo' && modKey==='pedidos' ? 'venda' : c.k==='tipo' && modKey==='metas' ? 'faturamento' : '');
     const req = c.req ? '<span class="req"> *</span>' : '';
     html += `<div class="ed-field"><label>${esc(c.l)}${req}</label>`;
     if(c.t==='textarea'){
       html += `<textarea class="ed-input" id="ef-${c.k}" placeholder="—">${esc(String(val))}</textarea>`;
     } else if(c.t==='select'){
-      const opts = STATUS_OPCOES[c.opts] || [];
+      let opts = STATUS_OPCOES[c.opts] || [];
+      if(val && !opts.includes(String(val))) opts = [String(val), ...opts];   // preserva valor antigo
       html += `<select class="ed-input" id="ef-${c.k}">`;
       html += `<option value="">Selecione…</option>`;
-      opts.forEach(o=>{ html += `<option value="${esc(o)}" ${String(val)===o?'selected':''}>${esc(o)}</option>`; });
+      opts.forEach(o=>{ html += `<option value="${esc(o)}" ${String(val)===o?'selected':''}>${esc(ROTULO_OPCAO[o]||o)}</option>`; });
       html += `</select>`;
     } else if(c.t==='date'){
       html += `<input class="ed-input" id="ef-${c.k}" type="date" value="${esc(dateToInput(val))}">`;
     } else if(c.t==='money' || c.t==='number'){
       html += `<input class="ed-input" id="ef-${c.k}" type="number" inputmode="decimal" step="${c.t==='money'?'0.01':'any'}" value="${val!==''?Number(val):''}" placeholder="0">`;
     } else {
-      html += `<input class="ed-input" id="ef-${c.k}" type="text" value="${esc(String(val))}" placeholder="—">`;
+      const dl = c.lista ? ` list="dl-${c.k}"` : '';
+      html += `<input class="ed-input" id="ef-${c.k}" type="text" value="${esc(String(val))}" placeholder="—"${dl}>`;
+      if(c.lista) html += `<datalist id="dl-${c.k}">${(listas[c.lista]||[]).map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`;
     }
     html += `</div>`;
   });
-  // Aviso sobre itens (orçamento/pedido têm itens de produto)
-  if((modKey==='orcamentos'||modKey==='pedidos') && rec && Array.isArray(rec.itens) && rec.itens.length){
-    html += `<div class="ed-section-lbl">Itens do ${modKey==='pedidos'?'pedido':'orçamento'}</div>`;
+  if(temItens){
+    html += `<div class="ed-section-lbl">Itens do ${modKey==='pedidos'?'pedido':'orçamento'} · total ${fmtMoeda(rec.total)}</div>`;
     html += `<div class="ed-items">`;
     rec.itens.forEach(it=>{
-      const nome = it.produto||it.nome||it.descricao||'Item';
+      const nome = it.desc||it.produto||it.nome||it.descricao||it.cod||'Item';
       const q = it.qtd||it.quantidade||'';
       const t = it.total!=null?fmtMoeda(it.total):'';
       html += `<div class="ed-item-row"><span>${esc(String(nome))} ${q?'· '+q+'un':''}</span><span style="color:var(--verde);font-weight:600">${t}</span></div>`;
     });
-    html += `</div><div class="ed-hint">A edição detalhada de itens (adicionar/remover produtos) é feita no sistema web. Aqui você ajusta os demais campos.</div>`;
+    html += `</div><div class="ed-hint">Itens e valor total são alterados no sistema web. Aqui você ajusta os demais campos.</div>`;
+  }
+  if(modKey==='pedidos' && rec && rec.nf){
+    html += `<div class="ed-hint">🧾 Este pedido já tem NF ${esc(rec.nf.numero||'')} — a NF é alterada no sistema web.</div>`;
   }
   document.getElementById('ed-body').innerHTML = html;
-  // foco no primeiro campo
   const first = document.querySelector('#ed-body .ed-input');
   if(first && !rec) setTimeout(()=>first.focus(), 350);
 }
@@ -1250,24 +1359,59 @@ function dateToInput(v){
 }
 function inputToDate(v){ return v || ''; } // guarda ISO; o web aceita
 
-/* ── Gera novo ID único no padrão do módulo ── */
-function gerarId(modKey){
-  const arr = dadosDoModulo(modKey);
+/* ── Gera novo ID único no padrão do site ── */
+function gerarIdEm(arr, modKey){
+  if(modKey==='clientes'||modKey==='crm'||modKey==='industrias'){
+    let id, n=0; do { id = PREFIXO_ID[modKey]+'-'+String(Date.now()+n).slice(-5); n++; } while(arr.some(x=>String(x.id)===id));
+    return id;
+  }
   const pref = PREFIXO_ID[modKey] || 'REG';
+  const pad = modKey==='metas' ? 3 : 4;
   let n = arr.length + 1, id;
-  do { id = pref + '-' + String(n).padStart(4,'0'); n++; } while(arr.some(x=>String(x.id)===id));
+  do { id = pref + '-' + String(n).padStart(pad,'0'); n++; } while(arr.some(x=>String(x.id)===id));
   return id;
 }
+function gerarId(modKey){ return gerarIdEm(dadosDoModulo(modKey), modKey); }
 
 /* ════════════════════════════════════════════════
-   SALVAR — grava na nuvem no MESMO formato do web
+   SALVAR — v56: grava SÓ o registro alterado, por cima da versão MAIS NOVA da nuvem.
+   Antes o app enviava a base inteira que tinha baixado: se alguém salvou no site
+   nesse meio tempo, o trabalho dessa pessoa era apagado. Agora o app baixa a base
+   atual, troca apenas o registro editado (carimbado com _upd, igual ao site, para a
+   mesclagem por registro do site reconhecer a alteração) e envia.
 ════════════════════════════════════════════════ */
+function _chaveRegM(col, r){
+  if(!r || typeof r!=='object') return null;
+  if(r.id!==undefined && r.id!==null && r.id!=='') return 'i:'+r.id;
+  if(col==='logisticaData' && r.pedId) return 'p:'+r.pedId;
+  if(r.nome) return 'n:'+r.nome;
+  if(r.cod) return 'c:'+r.cod;
+  return null;
+}
+async function _baseMaisNova(){
+  if(!RTDB) return DADOS;
+  const res = await fetch(rtdbUrl('gestcom/dados'));
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const d = await res.json();
+  return d || DADOS;
+}
+async function _enviarBase(base){
+  base._ts = Date.now();
+  base._usuario = usuarioLogado?.login || 'app';
+  if(RTDB){
+    const res = await fetch(rtdbUrl('gestcom/dados'), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(base) });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+  }
+  DADOS = base; USERPERMS = base.userPerms || {};
+  try{ localStorage.setItem('gestcom_cache', JSON.stringify(base)); }catch(e){}
+}
+
 async function salvarRegistro(){
+  if(edContext.modKey==='comissoes-receber') return salvarRecebimentoApp();
   const { modKey, editId } = edContext;
   const campos = camposDoModulo(modKey);
   const saveBtn = document.getElementById('ed-save');
 
-  // Coleta valores
   const obj = {};
   for(const c of campos){
     const elx = document.getElementById('ef-'+c.k);
@@ -1276,63 +1420,66 @@ async function salvarRegistro(){
     if(c.req && !String(v).trim()){ toast('Preencha: '+c.l,'err'); elx.focus(); return; }
     if(c.t==='money' || c.t==='number'){ v = v===''? '' : Number(v); }
     if(c.t==='date'){ v = inputToDate(v); }
-    obj[c.k] = v;
+    obj[c.k] = typeof v==='string' ? v.trim() : v;
   }
-
+  if(modKey==='metas'){
+    if(!/^(Jan|Fev|Mar|Abr|Mai|Jun|Jul|Ago|Set|Out|Nov|Dez)\/\d{2}$/.test(obj.mes||'')){ toast('Mês no formato do site: Jan/26, Fev/26…','err'); return; }
+    if(!obj.tipo) obj.tipo='faturamento';
+    if(obj.realizado==='') obj.realizado = 0;
+  }
   const chave = CHAVE_DADOS[modKey];
   if(!chave){ toast('Módulo sem gravação','err'); return; }
 
-  // v36: o app grava a base INTEIRA (PUT). Se a cópia local estiver velha,
-  // apagaria o que outra pessoa lançou no site. Por isso, antes de gravar,
-  // busca a versão mais nova da nuvem e só então aplica esta edição.
   saveBtn.disabled = true;
-  try{ if(RTDB) await puxarSeMudou(); }catch(e){ /* sem rede: segue com a cópia local */ }
-  if(!Array.isArray(DADOS[chave])) DADOS[chave] = [];
-
-  if(editId){
-    // Edita: mantém id, itens e criador
-    const idx = DADOS[chave].findIndex(r=>String(r.id)===String(editId));
-    if(idx>=0){
-      DADOS[chave][idx] = { ...DADOS[chave][idx], ...obj };
-    }
-  } else {
-    obj.id = gerarId(modKey);
-    obj.criadorPor = usuarioLogado?.login || 'app';
-    if((modKey==='orcamentos'||modKey==='pedidos') && !obj.itens) obj.itens = [];
-    if(!obj.data && campos.some(c=>c.k==='data')) obj.data = hoje();
-    DADOS[chave].push(obj);
-  }
-
-  // Marca timestamp e autor (igual ao web)
-  DADOS._ts = Date.now();
-  DADOS._usuario = usuarioLogado?.login || 'app';
-
-  // Grava
   const oldTxt = saveBtn.textContent;
   saveBtn.innerHTML = '<span class="ed-saving"><span class="spinner"></span></span>';
-
+  const agora = Date.now();
   try{
-    if(RTDB){
-      const res = await fetch(rtdbUrl('gestcom/dados'), {
-        method:'PUT',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify(DADOS)
-      });
-      if(!res.ok) throw new Error('HTTP '+res.status);
+    const base = await _baseMaisNova();
+
+    if(chave==='PRODUTOS_CAT'){
+      // Catálogo é um OBJETO {código: produto} — nunca vira lista
+      if(!base.PRODUTOS_CAT || typeof base.PRODUTOS_CAT!=='object' || Array.isArray(base.PRODUTOS_CAT)) base.PRODUTOS_CAT = base.PRODUTOS_CAT && !Array.isArray(base.PRODUTOS_CAT) ? base.PRODUTOS_CAT : {};
+      const cod = editId ? String(editId) : String(obj.cod||'').trim();
+      if(!cod) throw new Error('Informe o código');
+      if(!editId && base.PRODUTOS_CAT[cod]) throw new Error('Já existe produto com o código '+cod);
+      const {cod:_c, ...resto} = obj;
+      base.PRODUTOS_CAT[cod] = { ...(base.PRODUTOS_CAT[cod]||{}), ...resto, status: resto.status||'Ativo', unid: resto.unid||(base.PRODUTOS_CAT[cod]||{}).unid||'UN' };
+    } else {
+      if(!Array.isArray(base[chave])) base[chave] = [];
+      const arr = base[chave];
+      if(modKey==='logistica'){
+        let i = arr.findIndex(r=>String(r.pedId)===String(editId));
+        const ped = (base.pedidos||[]).find(p=>String(p.id)===String(editId)) || {};
+        const atual = i>=0 ? arr[i] : {pedId:editId, cliente:ped.cliente, industria:ped.industria, data:ped.data, previsao:'', dataEntrega:'', statusLog:'Pedido Digitado', obs:''};
+        const novo = {...atual, ...obj, _upd:agora};
+        delete novo.transportadora;
+        if(i>=0) arr[i] = novo; else arr.push(novo);
+      } else if(editId){
+        const i = arr.findIndex(r=>String(r.id)===String(editId));
+        if(i<0) throw new Error('o registro foi excluído no sistema');
+        arr[i] = { ...arr[i], ...obj, _upd:agora };
+      } else {
+        obj.id = gerarIdEm(arr, modKey);
+        obj.criadorPor = usuarioLogado?.login || 'app';
+        if(modKey==='orcamentos'||modKey==='pedidos'){ if(!obj.itens) obj.itens = []; }
+        if(modKey==='pedidos'){ obj.tipo = obj.tipo||'venda'; obj.status = obj.status||'Implantado'; }
+        if(modKey==='metas'){ obj.usuario = usuarioLogado?.login||'app'; obj.criado = new Date().toLocaleDateString('pt-BR'); }
+        if(!obj.data && campos.some(c=>c.k==='data')) obj.data = hoje();
+        obj._upd = agora;
+        arr.push(obj);
+      }
     }
-    // atualiza cache local também
-    try{ localStorage.setItem('gestcom_cache', JSON.stringify(DADOS)); }catch(e){}
-    _rtdbUltimoTs = DADOS._ts;
+    await _enviarBase(base);
 
     saveBtn.disabled=false; saveBtn.textContent=oldTxt;
     closeEditor();
     renderModuleList();
-    montarHome(); montarPainel(); atualizarSync();
+    montarHome(); if(ehGestor()){ montarPainel(); atualizarSync(); }
     toast(editId ? 'Registro atualizado ✓' : 'Registro criado ✓','ok');
   }catch(e){
     saveBtn.disabled=false; saveBtn.textContent=oldTxt;
-    // Reverte alteração local em caso de falha de rede
-    toast('Erro ao salvar: '+e.message+'. Verifique a internet.','err');
+    toast('Não salvou: '+e.message+(/HTTP|fetch|Failed/i.test(e.message)?' — verifique a internet.':''),'err');
   }
 }
 
@@ -1416,11 +1563,15 @@ const MESES_CURTO = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'
 const MESES_LONGO = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
 /* Moeda idêntica ao site: R$ 12.400,00 (com centavos) */
-function num(v){ return parseFloat(v)||0; } // v36: soma segura (site usa parseFloat)
 function fmtBRL(n){ return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
-/* v36: valores COMPLETOS, iguais ao site (R$ 284.512,37) — antes arredondava
-   para "R$ 284,5 mil" e os KPIs não batiam com o sistema web. */
-function fmtCompacto(n){ return fmtBRL(n); }
+/* Versão compacta pra KPI apertado: R$ 284,5 mil / R$ 1,2 mi */
+function fmtCompacto(n){
+  n = Number(n||0);
+  const abs = Math.abs(n);
+  if(abs >= 1e6) return 'R$ '+(n/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi';
+  if(abs >= 1e3) return 'R$ '+(n/1e3).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:1})+' mil';
+  return fmtBRL(n);
+}
 
 /* Extrai chave AAAA-MM de uma data em qualquer formato (ISO ou dd/mm/aaaa) — igual ao site */
 function chaveMes(dataStr){
@@ -1449,12 +1600,9 @@ function grupoCliente(nomeCliente){
   if(!nomeCliente) return nomeCliente;
   const cli = (DADOS.clientes||[]).find(c => c.nome === nomeCliente);
   if(cli && cli.rede) return cli.rede;
-  // v36: igual ao site — rede cujo nome esteja contido no nome do cliente
-  const up = String(nomeCliente).toUpperCase();
-  const redeMatch = (DADOS.redes||[]).find(r => r && r.nome && up.includes(String(r.nome).toUpperCase()));
-  if(redeMatch) return redeMatch.nome;
-  if(up.includes('COELHO DINIZ')) return 'COELHO DINIZ';
-  if(up.includes('LOJAS REDE')) return 'LOJAS REDE';
+  const n = String(nomeCliente).toUpperCase();
+  if(n.includes('COELHO DINIZ')) return 'COELHO DINIZ';
+  if(n.includes('LOJAS REDE')) return 'LOJAS REDE';
   return nomeCliente;
 }
 
@@ -1471,6 +1619,30 @@ function mesesDisponiveis(registros, campoData){
   });
   return Array.from(set).sort().reverse();
 }
+/* Prazo de entrega igual ao site: 15 dias úteis a partir da NF (sem sáb/dom/feriados) */
+const PRAZO_ENTREGA_LOG_DIAS = 15;
+function _isoM(dt){ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
+function _pascoaM(ano){ const a=ano%19,b=Math.floor(ano/100),c=ano%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1; return new Date(ano,mes-1,dia); }
+const _ferCacheM = {};
+function _feriadosM(ano){
+  const extras = (DADOS && DADOS.configSistema && DADOS.configSistema.feriadosExtras) || '';
+  const k = ano+'|'+extras; if(_ferCacheM[k]) return _ferCacheM[k];
+  const set = new Set();
+  ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].forEach(md=>set.add(ano+'-'+md));
+  const p=_pascoaM(ano); [-48,-47,-2,60].forEach(o=>{ const d=new Date(p); d.setDate(d.getDate()+o); set.add(_isoM(d)); });
+  String(extras).split(/[\s,;]+/).forEach(t=>{ const m=t.trim().match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/); if(!m) return; if(m[3]&&+m[3]!==ano) return; set.add(ano+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')); });
+  return (_ferCacheM[k]=set);
+}
+function _logPrevisaoPorNF(nfData){
+  if(!nfData) return '';
+  const str=String(nfData).trim(); let y,m,d,mt;
+  if((mt=str.match(/^(\d{4})-(\d{2})-(\d{2})/))){ y=+mt[1]; m=+mt[2]; d=+mt[3]; }
+  else if((mt=str.match(/^(\d{2})\/(\d{2})\/(\d{4})/))){ d=+mt[1]; m=+mt[2]; y=+mt[3]; }
+  else return '';
+  const dt=new Date(y,m-1,d); let n=0;
+  while(n<PRAZO_ENTREGA_LOG_DIAS){ dt.setDate(dt.getDate()+1); const ds=dt.getDay(); if(ds!==0&&ds!==6&&!_feriadosM(dt.getFullYear()).has(_isoM(dt))) n++; }
+  return _isoM(dt);
+}
 function _logAtrasado(l){
   if(!l.previsao) return false;
   if(['Entregue','Finalizado','Cancelado'].includes(l.statusLog)) return false;
@@ -1484,7 +1656,7 @@ let FILTROS = { mes:'', status:'', ind:'', tipo:'', extra:'', ano:String(new Dat
 function resetFiltros(){ FILTROS = { mes:'', status:'', ind:'', tipo:'', extra:'', ano:String(new Date().getFullYear()) }; }
 
 /* Módulos que têm tela especial (KPIs + filtros). Os demais usam a lista simples. */
-const MODULOS_ESPECIAIS = ['dashboard','pedidos','orcamentos','faturamento','comissoes','logistica','fatmensal','sellinout','metas','saldo','produtos','mix'];
+const MODULOS_ESPECIAIS = ['sellincomp','nfcompare','bonificacoes','analise','dashboard','pedidos','orcamentos','faturamento','comissoes','logistica','fatmensal','sellinout','metas','saldo','produtos','mix'];
 
 function renderModuleList(){
   if(!moduloAtual) return;
@@ -1502,6 +1674,10 @@ function renderModuleList(){
   if(key==='saldo')      return renderSaldoApp();
   if(key==='produtos')   return renderProdutosApp();
   if(key==='mix')        return renderMixApp();
+  if(key==='sellincomp') return renderSellInCompApp();
+  if(key==='nfcompare')  return renderNFCompareApp();
+  if(key==='bonificacoes') return renderBonificacoesApp();
+  if(key==='analise')    return renderAnaliseApp();
   return renderListaSimples();
 }
 
@@ -1551,12 +1727,17 @@ function abrirFiltro(id){
   const def = _filtroDefs[id];
   if(!def) return;
   document.getElementById('sheet-title').textContent = def.titulo || 'Filtrar';
-  document.getElementById('sheet-body').innerHTML = def.options.map(o=>`
-    <div class="sheet-opt" onclick="aplicarFiltro('${def.campo}','${esc(String(o.v))}')">
+  document.getElementById('sheet-body').innerHTML = def.options.map((o,i)=>`
+    <div class="sheet-opt" onclick="aplicarFiltroIdx('${id}',${i})">
       <div class="so-ic ${o.v===def.value?'i-yellow':'i-gray'}">${o.v===def.value?'✓':'○'}</div>
       <div class="so-tx"><div class="t">${esc(o.label)}</div></div>
     </div>`).join('');
   abrirSheet();
+}
+/* v56: aplica pela posição da opção — nomes com apóstrofo (ex.: D'Avó) quebravam o clique */
+function aplicarFiltroIdx(id, i){
+  const def = _filtroDefs[id]; if(!def || !def.options[i]) return;
+  aplicarFiltro(def.campo, def.options[i].v);
 }
 function aplicarFiltro(campo, valor){
   FILTROS[campo] = valor;
@@ -1586,9 +1767,9 @@ function renderDashboardApp(){
   const agora = new Date();
 
   const pedsMes = peds.filter(p => chaveMes(p.data)===prefix && (p.tipo||'venda')==='venda');
-  const fatLiq  = peds.filter(p => p.nf && (p.tipo||'venda')==='venda').reduce((s,p)=>s+num(p.nf.liquida),0);
+  const fatLiq  = peds.filter(p => p.nf && (p.tipo||'venda')==='venda').reduce((s,p)=>s+(p.nf.liquida||0),0);
   const nfCount = peds.filter(p => p.nf && (p.tipo||'venda')==='venda').length;
-  const comPrev = (DADOS.comissoes_data||[]).filter(c=>!c.excluido&&(c.status==='Prevista'||c.status==='Atrasada')).reduce((s,c)=>s+num(c.valor),0);
+  const comPrev = (DADOS.comissoes_data||[]).map(_comComStatus).filter(c=>!c.excluido&&(c.status==='Prevista'||c.status==='Atrasada')).reduce((s,c)=>s+(c.valor||0),0);
   const orcAbertos = (DADOS.orcamentos||[]).filter(o=>!['Cancelado','Convertido em pedido','Reprovado'].includes(o.status)).length;
   const podeDinheiro = ['editar','ver'].includes(nivelDoModulo('faturamento')) || ['editar','ver'].includes(nivelDoModulo('comissoes'));
 
@@ -1622,7 +1803,7 @@ function renderDashboardApp(){
 
   // Alertas
   const alertas = [];
-  const atrasadasCom = (DADOS.comissoes_data||[]).filter(c=>!c.excluido&&c.status==='Atrasada').length;
+  const atrasadasCom = (DADOS.comissoes_data||[]).map(_comComStatus).filter(c=>!c.excluido&&c.status==='Atrasada').length;
   const logAtras = montarLogistica().filter(_logAtrasado).length;
   if(logAtras>0) alertas.push({t:`🚚 ${logAtras} entrega(s) atrasada(s)`, cls:'a-red'});
   if(podeDinheiro && atrasadasCom>0) alertas.push({t:`💰 ${atrasadasCom} comissão(ões) em atraso`, cls:'a-red'});
@@ -1632,9 +1813,19 @@ function renderDashboardApp(){
     ? `<div class="alert-ok">✅ Nenhum alerta no momento</div>`
     : alertas.map(a=>`<div class="app-alert ${a.cls}">${esc(a.t)}</div>`).join('');
 
+  let fatIndHTML = '';
+  if(podeDinheiro){
+    const indFat = {};
+    peds.filter(p=>p.nf).forEach(p=>{ indFat[p.industria]=(indFat[p.industria]||0)+(p.nf.liquida||0); });
+    const rk = Object.entries(indFat).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    fatIndHTML = `<div class="dtable"><div class="dh">Faturamento por indústria</div>` + (rk.length===0
+      ? `<div class="dz-empty">Nenhum faturamento ainda</div>`
+      : rk.map(([i,v])=>`<div class="drow"><div class="dc">${esc(i||'—')}</div><div class="dv">${fmtBRL(v)}</div></div>`).join('')) + `</div>`;
+  }
   list.innerHTML = `
     ${kpiHTML(kpis)}
     <div class="dtable"><div class="dh">Pedidos recentes</div>${recentesHTML}</div>
+    ${fatIndHTML}
     ${comHTML}
     <div class="seclbl-app">Alertas do sistema</div>
     ${alertHTML}
@@ -1654,6 +1845,7 @@ function abrirDetalheRegistro(modKey, id){
 ════════════════════════════════════════════════ */
 function statusClsSite(s){
   s=(s||'').toLowerCase();
+  if(s.includes('implantado')) return 'st-blue';
   if(s.includes('faturado total')||s.includes('entregue')||s.includes('aprovado')||s.includes('recebida')||s.includes('ativo')) return 'st-green';
   if(s.includes('recebido')||s.includes('digitação')||s.includes('rascunho')||s.includes('prevista')||s.includes('agendado')) return 'st-yellow';
   if(s.includes('separação')||s.includes('transporte')||s.includes('análise')||s.includes('enviado')||s.includes('implantado')||s.includes('parcial')) return 'st-blue';
@@ -1668,7 +1860,7 @@ function renderPedidosApp(){
 
   // Opções de filtro
   const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat(mesesDisponiveis(peds,'data').map(m=>({v:m,label:rotuloMes(m)})));
-  const statusOpt = [{v:'',label:'Todos os status'}].concat(['Implantado','Faturado total','Cancelado','Excluído'].map(s=>({v:s,label:s})));
+  const statusOpt = [{v:'',label:'Todos os status'}].concat(STATUS_PEDIDO_VALIDOS.map(s=>({v:s,label:s})));
   const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(peds.map(p=>p.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
   const tipoOpt = [{v:'',label:'Todos os tipos'},{v:'venda',label:'🛒 Venda'},{v:'bonificacao',label:'🎁 Bonificação'}];
   _filtroDefs = {
@@ -1680,13 +1872,13 @@ function renderPedidosApp(){
 
   // Aplica filtros
   if(FILTROS.mes)    peds = peds.filter(p=>chaveMes(p.data)===FILTROS.mes);
-  if(FILTROS.status) peds = peds.filter(p=>p.status===FILTROS.status);
+  if(FILTROS.status) peds = peds.filter(p=>normStatusPedido(p.status,!!p.nf)===FILTROS.status);
   if(FILTROS.ind)    peds = peds.filter(p=>p.industria===FILTROS.ind);
   if(FILTROS.tipo)   peds = peds.filter(p=>(p.tipo||'venda')===FILTROS.tipo);
   if(q) peds = peds.filter(p=>JSON.stringify(p).toLowerCase().includes(q));
 
-  const total   = peds.reduce((s,p)=>s+num(p.total),0);
-  const fatLiq  = peds.filter(p=>p.nf).reduce((s,p)=>s+num(p.nf.liquida),0);
+  const total   = peds.reduce((s,p)=>s+(p.total||0),0);
+  const fatLiq  = peds.filter(p=>p.nf).reduce((s,p)=>s+(p.nf.liquida||0),0);
   const podeDinheiro = ['editar','ver'].includes(nivelDoModulo('faturamento'));
 
   let kpis = [{l:'Pedidos', v:peds.length}];
@@ -1709,7 +1901,7 @@ function renderPedidosApp(){
         const nItens = Array.isArray(p.itens)?p.itens.length:0;
         const tipoIco = (p.tipo==='bonificacao')?'🎁 ':'';
         return cardHTML({
-          id: p.id, status: p.status, statusCls: statusClsSite(p.status),
+          id: p.id, status: normStatusPedido(p.status,!!p.nf), statusCls: statusClsSite(normStatusPedido(p.status,!!p.nf)),
           titulo: tipoIco+(p.cliente||'—'),
           meta: [p.industria, nItens?nItens+' itens':'', rotuloMes(chaveMes(p.data))].filter(Boolean).join(' · '),
           valor: podeDinheiro?fmtBRL(p.total):null,
@@ -1742,7 +1934,7 @@ function renderOrcamentosApp(){
   if(FILTROS.ind)    arr = arr.filter(o=>o.industria===FILTROS.ind);
   if(q) arr = arr.filter(o=>JSON.stringify(o).toLowerCase().includes(q));
 
-  const total = arr.reduce((s,o)=>s+num(o.total),0);
+  const total = arr.reduce((s,o)=>s+(o.total||0),0);
   const abertos = arr.filter(o=>!['Cancelado','Convertido em pedido','Reprovado'].includes(o.status)).length;
 
   const filtros = filtrosHTML([
@@ -1775,62 +1967,44 @@ function renderOrcamentosApp(){
 /* ════════════════════════════════════════════════
    4) FATURAMENTO / NF — lista de NFs com valor líquido
 ════════════════════════════════════════════════ */
-function _fatEhBonificacao(p){ return p.tipo === 'bonificacao'; }
-function _fatValores(p){
-  // idêntico ao site: NF de bonificação conta inteira como bonificação;
-  // NF de venda: venda = líquida, bonif = bonificação dentro da NF
-  const n = p.nf || {};
-  if(_fatEhBonificacao(p)){ const v = num(n.valorNF) || num(p.total); return {bruto:0, venda:0, bonif:v, total:v}; }
-  const bruto = num(n.valorNF), venda = num(n.liquida), bonif = num(n.bonif);
-  return {bruto, venda, bonif, total: venda + bonif};
-}
 function renderFaturamentoApp(){
   const list = document.getElementById('dt-list');
   const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
-  // Só pedidos que têm NF (inclui NFs sem pedido, como no site)
+  // Só pedidos que têm NF
   let arr = pedidosValidos().filter(p=>p.nf);
 
   const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat(mesesDisponiveis(arr,p=>p.nf&&p.nf.data).map(m=>({v:m,label:rotuloMes(m)})));
   const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(p=>p.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
-  const tipoOpt = [{v:'',label:'Todos os tipos'},{v:'venda',label:'🛒 Venda'},{v:'bonificacao',label:'🎁 Bonificação'}];
   _filtroDefs = {
     fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Filtrar por mês'},
     find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Filtrar por indústria'},
-    ftipo:{campo:'tipo',value:FILTROS.tipo,options:tipoOpt,titulo:'Filtrar por tipo'},
   };
-  if(FILTROS.mes)  arr = arr.filter(p=>chaveMes(p.nf.data)===FILTROS.mes);
-  if(FILTROS.ind)  arr = arr.filter(p=>p.industria===FILTROS.ind);
-  if(FILTROS.tipo==='venda')       arr = arr.filter(p=>!_fatEhBonificacao(p));
-  if(FILTROS.tipo==='bonificacao') arr = arr.filter(p=> _fatEhBonificacao(p));
-  if(q) arr = arr.filter(p=>[(p.nf.numero||''),p.id,p.cliente].join(' ').toLowerCase().includes(q));
+  if(FILTROS.mes) arr = arr.filter(p=>chaveMes(p.nf.data)===FILTROS.mes);
+  if(FILTROS.ind) arr = arr.filter(p=>p.industria===FILTROS.ind);
+  if(q) arr = arr.filter(p=>JSON.stringify(p).toLowerCase().includes(q));
 
-  let kVenda=0, kBonif=0, kBruto=0, nVenda=0, nBonif=0;
-  arr.forEach(p=>{ const v=_fatValores(p); kVenda+=v.venda; kBonif+=v.bonif; kBruto+=v.bruto; if(_fatEhBonificacao(p)) nBonif++; else nVenda++; });
-  const kTotal = kVenda + kBonif;
-  const pctBon = kTotal>0 ? (kBonif/kTotal*100) : 0;
+  const totLiq = arr.reduce((s,p)=>s+(p.nf.liquida||0),0);
+  const totBruto = arr.reduce((s,p)=>s+(p.nf.valorNF||0),0);
 
   const filtros = filtrosHTML([
     {type:'select',id:'fmes',label:'Mês',value:FILTROS.mes,mes:true,icon:'📅'},
     {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
-    {type:'select',id:'ftipo',label:'Tipo',value:FILTROS.tipo},
   ]);
   const kpis = [
-    {l:'🛒 Faturado — Vendas', v:fmtCompacto(kVenda), sm:true, cor:'var(--verde)', s:nVenda+' NF'+(nVenda!==1?'s':'')+' · bruto '+fmtBRL(kBruto)},
-    {l:'🎁 Faturado — Bonificação', v:fmtCompacto(kBonif), sm:true, cor:'#b8900a', s:nBonif+' NF'+(nBonif!==1?'s':'')+' de bonif. + bonif. em vendas'},
-    {l:'Σ Total Faturado', v:fmtCompacto(kTotal), sm:true, hl:true, s:'Venda + bonificação'},
-    {l:'% Bonificação', v:pctBon.toFixed(1).replace('.',',')+'%', s:'sobre o total faturado', cor: pctBon>15?'var(--vermelho)':''},
+    {l:'NFs', v:arr.length},
+    {l:'NF Líquida', v:fmtCompacto(totLiq), sm:true, hl:true, s:'Base comissão'},
+    {l:'NF Bruta', v:fmtCompacto(totBruto), sm:true},
   ];
   const cards = arr.length===0
     ? `<div class="list-empty"><div class="ic">🧾</div>Nenhuma NF com esses filtros.</div>`
     : [...arr].sort((a,b)=>String(b.nf.data||'').localeCompare(String(a.nf.data||''))).slice(0,150).map(p=>{
-        const n=p.nf; const isBon=_fatEhBonificacao(p); const v=_fatValores(p);
-        const abat = num(n.abatimentos)+num(n.devolucoes)+num(n.descFin)+num(n.nfd)+num(n.bonif);
+        const n=p.nf;
+        const temAbat = (n.abatimentos||0)+(n.devolucoes||0)+(n.descFin||0)+(n.nfd||0)+(n.bonif||0) > 0;
         return cardHTML({
-          id:'NF '+(n.numero||'—'), status: isBon?'🎁 Bonif.':'🛒 Venda', statusCls: isBon?'st-orange':'st-blue',
+          id:'NF '+(n.numero||'—'), status: temAbat?'C/ abatimento':'Sem abatimento', statusCls: temAbat?'st-yellow':'st-green',
           titulo:p.cliente||'—',
-          meta:[p.industria, p._semPedido?'Sem pedido':('Ped '+p.id), rotuloMes(chaveMes(n.data)), abat>0?('abat. '+fmtBRL(abat)):''].filter(Boolean).join(' · '),
-          valor: isBon ? fmtBRL(v.bonif) : fmtBRL(n.liquida),
-          valorCor: isBon ? '#b8900a' : undefined,
+          meta:[p.industria, 'Ped '+p.id, rotuloMes(chaveMes(n.data))].filter(Boolean).join(' · '),
+          valor:fmtBRL(n.liquida),
           direita: n.valorNF?('Bruto '+fmtBRL(n.valorNF)):'',
           onclick:`abrirVisualizacao('faturamento','${esc(String(p.id))}')`
         });
@@ -1841,150 +2015,319 @@ function renderFaturamentoApp(){
 /* ════════════════════════════════════════════════
    5) COMISSÕES — 4 KPIs (Previsto/Recebido/A Receber/Diferença) + filtro mês previsão
 ════════════════════════════════════════════════ */
-/* v36: MESMA MATEMÁTICA DO SITE (renderComissoes / _previstoNoMes / _recNoMes /
-   _restanteNoMes / _mesEfetivoComissao / premiações e descontos). Antes o app
-   somava valor cheio de tudo que tinha mesPrevisao no mês, e por isso os KPIs
-   de ZALIKE em Set/26 (e outros) não batiam com o sistema web. */
+/* ── Motor de comissões: cópia fiel das regras do site (v36–v42) ──
+   · Parcela recebida conta no mês em que entrou
+   · Restante (valor − recebido) vai primeiro para as parcelas agendadas (no mês
+     de cada uma) e o que sobra fica no mês de previsão da comissão
+   · Status "Atrasada" é recalculado na hora pelo mês de previsão (ou 1ª parcela agendada)
+   · Premiações / descontos (comissoesExtras) somam / abatem no Recebido e no A Receber */
 function _r2(v){ return Math.round(((parseFloat(v)||0) + Number.EPSILON) * 100) / 100; }
-function _parcReais(c){ return (c.parcelas||[]).filter(p => (parseFloat(p.valor)||0) > 0); }
-function _recTotal(c){ const r=_parcReais(c); return r.length ? r.reduce((s,p)=>s+(parseFloat(p.valor)||0),0) : (c.valorRecebido||0); }
-// Mês efetivo: se já Recebida, vale o mês do recebimento; senão, o mês de previsão
-function _mesEfetivoComissao(c){
+function _parcReais(c){ return (c && c.parcelas ? c.parcelas : []).filter(p => (parseFloat(p.valor)||0) > 0 && !p.pendente); }
+function _parcPend(c){ return (c && c.parcelas ? c.parcelas : []).filter(p => (parseFloat(p.valor)||0) > 0 && p.pendente); }
+function _recTotalCom(c){ const r=_parcReais(c); return _r2(r.length ? r.reduce((s,p)=>s+(parseFloat(p.valor)||0),0) : (c.valorRecebido||0)); }
+function _mesEfetivoCom(c){
   if(!c) return '';
-  if(c.status === 'Recebida'){
-    const parcs = _parcReais(c).filter(p=>p.mes);
-    if(parcs.length) return parcs[parcs.length-1].mes;
-    if(c.mesRecebimento) return c.mesRecebimento;
-  }
+  if(c.status==='Recebida'){ const ps=_parcReais(c).filter(p=>p.mes); if(ps.length) return ps[ps.length-1].mes; if(c.mesRecebimento) return c.mesRecebimento; }
   return c.mesPrevisao || '';
 }
-// Status exibido igual ao site: Prevista com mês já passado aparece como Atrasada
-function _statusExibicao(c){
-  if(!c.mesPrevisao || (c.status!=='Prevista' && c.status!=='Atrasada')) return c.status;
-  const [m,a] = c.mesPrevisao.split('/'); const mi = MESES_CURTO.indexOf(m);
-  if(mi<0) return c.status;
-  const ano = 2000+parseInt(a,10), hj=new Date();
-  const passou = ano<hj.getFullYear() || (ano===hj.getFullYear() && mi<hj.getMonth());
-  return passou ? 'Atrasada' : 'Prevista';
-}
-function _previstoNoMes(c, mes){
+function _recNoMes(c, mes){
   if(!c) return 0;
-  if(!mes) return _r2(c.valor);
-  if(c.status === 'Recebida') return _mesEfetivoComissao(c) === mes ? _r2(c.valor) : 0;
-  const recTotal = _recTotal(c);
-  const recMes = _parcReais(c).filter(p=>p.mes===mes).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);
-  let v = recMes;
-  if((c.mesPrevisao||'') === mes) v += Math.max(0, _r2(c.valor) - recTotal);
+  const reais = _parcReais(c);
+  if(!mes) return _recTotalCom(c);
+  if(reais.length){
+    let v = reais.filter(p=>p.mes===mes).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);
+    const semMes = reais.filter(p=>!p.mes).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);
+    if(semMes>0 && ((c.mesRecebimento||c.mesPrevisao)||'')===mes) v += semMes;
+    return _r2(v);
+  }
+  return ((c.mesRecebimento||c.mesPrevisao)||'')===mes ? _r2(c.valorRecebido||0) : 0;
+}
+function _restanteDistrib(c, mes){
+  let restante = Math.max(0, _r2(c.valor) - _recTotalCom(c));
+  if(!mes) return _r2(restante);
+  let v = 0;
+  _parcPend(c).forEach(p=>{ const pv=Math.min(parseFloat(p.valor)||0, restante); restante=Math.max(0, restante-pv); if((p.mes||c.mesPrevisao||'')===mes) v+=pv; });
+  if(restante>0.001 && ((c.mesPrevisao||'') || _mesEfetivoCom(c))===mes) v += restante;
   return _r2(v);
 }
-function _restanteNoMes(c, mes){
-  if(!c || c.status === 'Recebida') return 0;
-  if(mes && (c.mesPrevisao||'') !== mes) return 0;
-  return _r2(Math.max(0, _r2(c.valor) - _recTotal(c)));
+function _prevNoMes(c, mes){ if(!c) return 0; if(!mes) return _r2(c.valor); return _r2(_recNoMes(c,mes) + _restanteDistrib(c,mes)); }
+function _restNoMes(c, mes){ if(!c || c.status==='Recebida') return 0; return _restanteDistrib(c, mes); }
+/* igual _atualizarStatusAtrasadas do site */
+function _comComStatus(c){
+  let x = c;
+  if(typeof x.valor==='number' && Math.abs(x.valor-_r2(x.valor))>0) x = {...x, valor:_r2(x.valor)};
+  if(x.excluido || x.status==='Recebida') return x;
+  const pend = _parcPend(x).filter(p=>p.mes);
+  const ref = pend.length ? pend[0].mes : x.mesPrevisao;
+  if(!ref) return x;
+  const pt = String(ref).split('/'); if(pt.length!==2) return x;
+  const mi = MESES_CURTO.indexOf(pt[0]); if(mi<0) return x;
+  const ano = 2000+parseInt(pt[1]), ag = new Date();
+  const passou = ano < ag.getFullYear() || (ano===ag.getFullYear() && mi < ag.getMonth());
+  if(passou && x.status==='Prevista') return {...x, status:'Atrasada'};
+  if(!passou && x.status==='Atrasada') return {...x, status:'Prevista'};
+  return x;
 }
-function _recNoMes(c, mes){
-  const reais = _parcReais(c);
-  if(mes){
-    if(c.status === 'Recebida' && _mesEfetivoComissao(c) === mes) return _recTotal(c);
-    return reais.filter(p => p.mes === mes).reduce((s,p)=>s+(parseFloat(p.valor)||0), 0);
-  }
-  return _recTotal(c);
-}
-// Premiações / descontos (comissoesExtras) — mesmo filtro e sinal do site
-function _comExtrasTotais(filtInd, filtMes, q){
-  const l = (DADOS.comissoesExtras||[]).filter(r=>{
-    if(filtInd && r.industria !== filtInd) return false;
-    if(filtMes && r.mes !== filtMes) return false;
-    if(q && !JSON.stringify([r.industria,r.cliente,r.descricao,r.id]).toLowerCase().includes(q)) return false;
-    return true;
-  });
-  const t = { premRec:0, descRec:0, premPrev:0, descPrev:0, qtd:l.length };
-  l.forEach(r=>{
-    const v = parseFloat(r.valor)||0, efet = r.status !== 'Prevista';
-    if(r.tipo === 'desconto'){ if(efet) t.descRec += v; else t.descPrev += v; }
-    else { if(efet) t.premRec += v; else t.premPrev += v; }
-  });
-  t.liquidoRecebido = t.premRec - t.descRec;
-  t.liquidoPrevisto = t.premPrev - t.descPrev;
+function _mesLblAtual(){ const d=new Date(); return MESES_CURTO[d.getMonth()]+'/'+String(d.getFullYear()).slice(2); }
+function _ordMes(m){ const [n,a]=String(m).split('/'); return parseInt(a,10)*12 + MESES_CURTO.indexOf(n); }
+function _comExtrasTot(lista){
+  const t={premRec:0,descRec:0,premPrev:0,descPrev:0};
+  lista.forEach(r=>{ const v=parseFloat(r.valor)||0, ef=r.status!=='Prevista';
+    if(r.tipo==='desconto'){ if(ef) t.descRec+=v; else t.descPrev+=v; } else { if(ef) t.premRec+=v; else t.premPrev+=v; } });
+  t.liqRec = t.premRec - t.descRec; t.liqPrev = t.premPrev - t.descPrev;
   return t;
 }
+
 function renderComissoesApp(){
   const list = document.getElementById('dt-list');
-  const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
-  let arr = (DADOS.comissoes_data||[]).filter(c=>!c.excluido);
+  const busca = (document.getElementById('dt-search').value||'').toLowerCase().trim();
+  const todas = (DADOS.comissoes_data||[]).map(_comComStatus);
+  const extras = Array.isArray(DADOS.comissoesExtras) ? DADOS.comissoesExtras : [];
+  const pedPorId = new Map(); (DADOS.pedidos||[]).forEach(p=>{ if(!pedPorId.has(p.id)) pedPorId.set(p.id,p); });
 
-  // Meses disponíveis (formato "Jul/26")
+  // Meses do filtro: os que existem nas comissões / parcelas / extras + mês atual (igual ao site)
   const mesesSet = new Set();
-  arr.forEach(c=>{ if(c.mesPrevisao) mesesSet.add(c.mesPrevisao); const me=_mesEfetivoComissao(c); if(me) mesesSet.add(me); (c.parcelas||[]).forEach(p=>{if(p.mes)mesesSet.add(p.mes);}); });
-  (DADOS.comissoesExtras||[]).forEach(r=>{ if(r.mes) mesesSet.add(r.mes); });
-  const ordenarMesPt = (a,b)=>{ const pa=a.split('/'),pb=b.split('/'); const va=parseInt(pa[1])*12+MESES_CURTO.indexOf(pa[0]); const vb=parseInt(pb[1])*12+MESES_CURTO.indexOf(pb[0]); return vb-va; };
-  const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat(Array.from(mesesSet).sort(ordenarMesPt).map(m=>({v:m,label:m})));
+  const addM = m=>{ if(m && /^[A-Za-z]{3}\/\d{2}$/.test(m) && MESES_CURTO.includes(m.split('/')[0])) mesesSet.add(m); };
+  todas.forEach(c=>{ if(c.excluido) return; addM(c.mesPrevisao); addM(c.mesRecebimento); addM(_mesEfetivoCom(c)); (c.parcelas||[]).forEach(p=>{ if((parseFloat(p.valor)||0)>0) addM(p.mes); }); });
+  extras.forEach(r=>addM(r.mes)); addM(_mesLblAtual());
+  const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat([...mesesSet].sort((a,b)=>_ordMes(b)-_ordMes(a)).map(m=>({v:m,label:m})));
   const statusOpt = [{v:'',label:'Todos os status'}].concat(['Prevista','Parcial','Recebida','Atrasada'].map(s=>({v:s,label:s})));
-  const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(c=>c.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
+  const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(todas.filter(c=>!c.excluido).map(c=>c.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
   _filtroDefs = {
-    fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Mês de previsão'},
-    fstatus:{campo:'status',value:FILTROS.status,options:statusOpt,titulo:'Filtrar por status'},
-    find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Filtrar por indústria'},
+    fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Mês'},
+    fstatus:{campo:'status',value:FILTROS.status,options:statusOpt,titulo:'Status'},
+    find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Indústria'},
   };
-  const filtMes = FILTROS.mes;
-  if(q) arr = arr.filter(c=>[c.cliente,c.industria,c.nf,c.pedido,c.id].join(' ').toLowerCase().includes(q));
-  if(FILTROS.ind)    arr = arr.filter(c=>c.industria===FILTROS.ind);
-  if(FILTROS.status) arr = arr.filter(c=>_statusExibicao(c)===FILTROS.status);
-  if(filtMes) arr = arr.filter(c=>{
-    // igual ao site: Recebida só no mês efetivo; as demais no mês de previsão OU com parcela no mês
-    const mesEf = _mesEfetivoComissao(c);
-    if(c.status === 'Recebida') return mesEf === filtMes;
-    const temParc = _parcReais(c).some(p=>p.mes===filtMes);
-    return mesEf === filtMes || temParc;
+  const filtMes = FILTROS.mes, filtInd = FILTROS.ind, filtSt = FILTROS.status;
+
+  const lista = todas.filter(c=>{
+    if(c.excluido) return false;
+    if(busca){
+      const pv = pedPorId.get(c.pedido);
+      const nfn = (pv?.nf?.numero||'').toLowerCase();
+      if(!(c.cliente||'').toLowerCase().includes(busca) && !(c.industria||'').toLowerCase().includes(busca) && !nfn.includes(busca) && !(c.pedido||'').toLowerCase().includes(busca)) return false;
+    }
+    if(filtInd && c.industria!==filtInd) return false;
+    if(filtSt && c.status!==filtSt) return false;
+    if(filtMes){
+      const tem = _recNoMes(c,filtMes)>0.001 || _prevNoMes(c,filtMes)>0.001 || (c.status!=='Recebida' && (c.mesPrevisao||'')===filtMes);
+      if(!tem) return false;
+    }
+    return true;
+  });
+  const extF = extras.filter(r=>{
+    if(filtInd && r.industria!==filtInd) return false;
+    if(filtMes && r.mes!==filtMes) return false;
+    if(busca && ![r.industria,r.cliente,r.descricao,r.id].some(x=>String(x||'').toLowerCase().includes(busca))) return false;
+    return true;
   });
 
-  const totPrev = _r2(arr.reduce((s,c)=>s+_previstoNoMes(c,filtMes),0));
-  const totRec  = _r2(arr.reduce((s,c)=>s+_recNoMes(c,filtMes),0));
+  const totPrev = _r2(lista.reduce((s,c)=>s+_prevNoMes(c,filtMes),0));
+  const totRec  = _r2(lista.reduce((s,c)=>s+_recNoMes(c,filtMes),0));
   const totDif  = _r2(totPrev - totRec);
-  const totRest = _r2(arr.reduce((s,c)=>s+_restanteNoMes(c,filtMes),0));
-  const ext = _comExtrasTotais(FILTROS.ind, filtMes, q);
-  const totRecExt  = _r2(totRec  + ext.liquidoRecebido);
-  const totRestExt = _r2(totRest + ext.liquidoPrevisto);
+  const totRest = _r2(lista.reduce((s,c)=>s+_restNoMes(c,filtMes),0));
+  const ext = _comExtrasTot(extF);
+  const recComExtra = totRec + ext.liqRec, restComExtra = totRest + ext.liqPrev;
 
   const filtros = filtrosHTML([
-    {type:'select',id:'fmes',label:'Mês prev.',value:FILTROS.mes,mes:true,icon:'📅'},
+    {type:'select',id:'fmes',label:'Todos os meses',value:FILTROS.mes,mes:true,icon:'📅'},
     {type:'select',id:'fstatus',label:'Status',value:FILTROS.status},
     {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
   ]);
-  const kpis = [
-    {l:'Total previsto', v:fmtCompacto(totPrev), sm:true},
-    {l:'Total recebido', v:fmtCompacto(totRecExt), sm:true, cor:'var(--verde)', s: Math.abs(ext.liquidoRecebido)>0.001 ? ('inclui '+(ext.liquidoRecebido>=0?'+':'−')+fmtBRL(Math.abs(ext.liquidoRecebido))+' de premiações/descontos') : ''},
-    {l:'Diferença', v:fmtCompacto(Math.abs(totDif)), sm:true, cor: totDif>0.01?'var(--vermelho)':'var(--verde)'},
-    {l:'A receber', v:fmtCompacto(Math.max(0,totRestExt)), sm:true, hl:true},
-  ];
-  let extrasHTML = '';
-  if(ext.qtd>0){
-    extrasHTML = kpiHTML([
-      {l:'🏆 Premiações', v:fmtBRL(ext.premRec), sm:true, cor:'var(--verde)', s: ext.premPrev>0 ? fmtBRL(ext.premPrev)+' ainda previsto' : 'valores já efetivados'},
-      {l:'🏷️ Descontos', v: ext.descRec>0 ? '- '+fmtBRL(ext.descRec) : fmtBRL(0), sm:true, cor:'var(--vermelho)', s: ext.descPrev>0 ? fmtBRL(ext.descPrev)+' ainda previsto' : 'valores já efetivados'},
-      {l:'Σ Impacto', v:(ext.liquidoRecebido>=0?'+ ':'- ')+fmtBRL(Math.abs(ext.liquidoRecebido)), sm:true, cor: ext.liquidoRecebido<0?'var(--vermelho)':'var(--verde)', s: ext.qtd+' lançamento'+(ext.qtd!==1?'s':'')},
-    ]);
-  }
-  const cards = arr.length===0
+  const kpis = kpiHTML([
+    {l:'Total previsto', v:fmtBRL(totPrev), sm:true},
+    {l:'Total recebido', v:fmtBRL(recComExtra), sm:true, cor:'var(--verde)', s:Math.abs(ext.liqRec)>0.001?('inclui '+(ext.liqRec>=0?'+':'−')+fmtBRL(Math.abs(ext.liqRec))+' de premiações/descontos'):''},
+    {l:'Diferença', v:fmtBRL(Math.abs(totDif)), sm:true, cor:totDif>0.01?'var(--vermelho)':'var(--verde)'},
+    {l:'A receber', v:fmtBRL(Math.max(0,restComExtra)), sm:true, hl:true},
+  ]) + kpiHTML([
+    {l:'🏆 Premiações', v:fmtBRL(ext.premRec), sm:true, cor:'var(--verde)', s:ext.premPrev>0?fmtBRL(ext.premPrev)+' ainda previsto':'já efetivados'},
+    {l:'🏷️ Descontos', v:(ext.descRec>0?'- ':'')+fmtBRL(ext.descRec), sm:true, cor:'var(--vermelho)', s:ext.descPrev>0?fmtBRL(ext.descPrev)+' ainda previsto':'já efetivados'},
+    {l:'Σ Impacto', v:(ext.liqRec>=0?'+ ':'- ')+fmtBRL(Math.abs(ext.liqRec)), sm:true, cor:ext.liqRec<0?'var(--vermelho)':'var(--verde)', s:extF.length+' lançamento(s)'},
+  ]);
+
+  const podeEd = podeEditarModulo('comissoes');
+  const stCls = {Prevista:'st-yellow',Parcial:'st-blue',Recebida:'st-green',Atrasada:'st-red'};
+  const cards = lista.length===0
     ? `<div class="list-empty"><div class="ic">💰</div>Nenhuma comissão com esses filtros.</div>`
-    : arr.slice(0,150).map(c=>{
-        const editavel = podeEditarModulo('comissoes');
-        const st = _statusExibicao(c);
-        const pm = _previstoNoMes(c, filtMes);
+    : lista.slice(0,200).map(c=>{
+        const pv = pedPorId.get(c.pedido);
+        const pm = _prevNoMes(c,filtMes), rm = _recNoMes(c,filtMes), recTot = _r2(c.valorRecebido||_recTotalCom(c));
         const parcial = filtMes && Math.abs(pm-_r2(c.valor))>0.001;
-        const rec = _recNoMes(c, filtMes);
-        const me = _mesEfetivoComissao(c);
-        const mesTxt = me && me!==c.mesPrevisao ? (me+' (prev. '+(c.mesPrevisao||'—')+')') : (c.mesPrevisao||'');
-        return cardHTML({
-          id:c.industria||'—', status:st, statusCls:statusClsSite(st),
-          titulo:c.cliente||'—',
-          meta:[c.nf?('NF '+c.nf):(c.pedido?('Ped '+c.pedido):''), (c.pct||c.percentual)?('base '+fmtBRL(c.baseLiq??c.base??0)+' · '+(c.pct??c.percentual)+'%'):'', c.tipo||'', rec>0?('rec. '+fmtBRL(rec)):''].filter(Boolean).join(' · '),
-          valor: parcial ? (fmtBRL(pm)+' <span style="font-size:10px;color:#888;font-weight:400">de '+fmtBRL(c.valor)+'</span>') : fmtBRL(c.valor),
-          direita: mesTxt ? ('Prev: '+esc(mesTxt)) : '',
-          onclick: editavel?`abrirEdicao('comissoes','${esc(String(c.id))}')`:`abrirVisualizacao('comissoes','${esc(String(c.id))}')`
-        });
+        const pend = _parcPend(c);
+        const mesesRec = [...new Set(_parcReais(c).map(p=>p.mes).filter(Boolean))];
+        const me = _mesEfetivoCom(c);
+        const mesTxt = mesesRec.length>1 ? mesesRec.join(' + ') : (me && me!==c.mesPrevisao ? me+' (prev. '+(c.mesPrevisao||'—')+')' : (c.mesPrevisao||'—'));
+        return `<div class="card" onclick="abrirAcoesComissao('${esc(String(c.id))}')">
+          <div class="c-r1"><div class="c-id">${esc(c.industria||'—')}</div><div class="c-st ${stCls[c.status]||'st-gray'}">${esc(c.status||'')}</div></div>
+          <div class="c-cli">${esc(c.cliente||'—')}</div>
+          <div class="c-meta">${esc([c.id, c.pedido?('Ped '+c.pedido):'', pv?.nf?.numero?('NF '+pv.nf.numero):'', c.tipo, c.pct!=null?(c.pct+'% s/ '+fmtCompacto(c.baseLiq||0)):''].filter(Boolean).join(' · '))}</div>
+          <div class="saldo-linhas">
+            <div><span class="sl-l">Previsto${parcial?' no mês':''}</span><span class="sl-v">${fmtBRL(pm)}</span>${parcial?`<span class="sl-l" style="text-transform:none">de ${fmtBRL(c.valor)}</span>`:''}</div>
+            <div><span class="sl-l">Recebido</span><span class="sl-v" style="color:var(--verde)">${rm>0?fmtBRL(rm):'—'}</span>${filtMes&&rm>0&&Math.abs(rm-recTot)>0.001?`<span class="sl-l" style="text-transform:none">total ${fmtBRL(recTot)}</span>`:''}</div>
+            <div><span class="sl-l">Mês</span><span class="sl-v">${esc(mesTxt)}</span></div>
+          </div>
+          ${pend.length?`<div class="card-date" style="margin-top:8px;color:#a17700">⏳ ${pend.length} parcela(s) agendada(s): ${esc(pend.map(p=>fmtCompacto(p.valor)+' '+(p.mes||'')).join(' · '))}</div>`:''}
+        </div>`;
       }).join('');
-  list.innerHTML = filtros + kpiHTML(kpis) + extrasHTML + `<div class="cards-wrap">${cards}</div>`;
+
+  const extHTML = extF.length ? `<div class="seclbl-app">Premiações e descontos</div><div class="cards-wrap">` + [...extF].sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))).map(r=>{
+      const d = r.tipo==='desconto';
+      return `<div class="card" style="cursor:default;${r.status==='Prevista'?'opacity:.75':''}">
+        <div class="c-r1"><div class="c-id">${d?'🏷️ Desconto':'🏆 Premiação'} · ${esc(r.industria||'')}</div><div class="c-st ${r.status==='Prevista'?'st-yellow':'st-green'}">${r.status==='Prevista'?'Previsto':'Efetivado'}</div></div>
+        <div class="c-meta">${esc([r.cliente, r.descricao, r.mes].filter(Boolean).join(' · '))}</div>
+        <div class="c-r2"><div class="c-val" style="color:${d?'var(--vermelho)':'var(--verde)'}">${d?'- ':'+ '}${fmtBRL(r.valor)}</div><div class="c-date">${esc(r.id||'')}</div></div>
+      </div>`; }).join('') + `</div>` : '';
+
+  list.innerHTML = filtros + kpis + `<div class="lista-contador">${lista.length} comissão(ões)${podeEd?' · toque para lançar recebimento':''}</div><div class="cards-wrap">${cards}</div>` + extHTML;
+}
+
+/* ── Ações da comissão (igual aos botões da linha no site) ── */
+function abrirAcoesComissao(id){
+  const c = (DADOS.comissoes_data||[]).map(_comComStatus).find(x=>String(x.id)===String(id)); if(!c) return;
+  const podeEd = podeEditarModulo('comissoes');
+  const pend = (c.parcelas||[]).map((p,i)=>({p,i})).filter(o=>o.p.pendente && (parseFloat(o.p.valor)||0)>0);
+  let h = '';
+  if(podeEd && c.status!=='Recebida') h += `<div class="sheet-opt" onclick="closeSheet();abrirRecebimento('${esc(String(c.id))}')"><div class="so-ic i-green">💰</div><div class="so-tx"><div class="t">Lançar recebimento</div><div class="s">Saldo ${fmtBRL(Math.max(0,_r2(c.valor)-_recTotalCom(c)))}</div></div></div>`;
+  if(podeEd) pend.forEach(o=>{ h += `<div class="sheet-opt" onclick="marcarParcelaRecebidaApp('${esc(String(c.id))}',${o.i})"><div class="so-ic i-yellow">✔</div><div class="so-tx"><div class="t">Recebi a parcela P${o.i+1}</div><div class="s">${fmtBRL(o.p.valor)} · ${esc(o.p.mes||'sem mês')}</div></div></div>`; });
+  h += `<div class="sheet-opt" onclick="closeSheet();verComissao('${esc(String(c.id))}')"><div class="so-ic i-gray">👁</div><div class="so-tx"><div class="t">Ver detalhes</div><div class="s">${esc(c.cliente||'')} · ${esc(c.industria||'')}</div></div></div>`;
+  document.getElementById('sheet-title').textContent = 'Comissão '+c.id;
+  document.getElementById('sheet-body').innerHTML = h;
+  abrirSheet();
+}
+function verComissao(id){
+  const c = (DADOS.comissoes_data||[]).map(_comComStatus).find(x=>String(x.id)===String(id)); if(!c) return;
+  const pv = (DADOS.pedidos||[]).find(p=>p.id===c.pedido);
+  const L = (k,v,cor)=>`<div class="info-row"><span class="k">${k}</span><span class="v" ${cor?`style="color:${cor}"`:''}>${v}</span></div>`;
+  let h = `<div class="info-card">` + L('Cliente',esc(c.cliente||'—')) + L('Indústria',esc(c.industria||'—')) + L('Pedido',esc(c.pedido||'—')) + L('NF',esc(pv?.nf?.numero||'—'))
+    + L('Tipo',esc(c.tipo||'—')) + L('Base',fmtBRL(c.baseLiq)) + L('%',esc(String(c.pct??'—'))+'%') + L('Previsto',fmtBRL(c.valor)) + L('Recebido',fmtBRL(_recTotalCom(c)),'var(--verde)')
+    + (c.desconto?L('Desconto aceito','- '+fmtBRL(c.desconto),'var(--vermelho)'):'') + L('Mês previsão',esc(c.mesPrevisao||'—')) + L('Status',esc(c.status||'')) + `</div>`;
+  if(Array.isArray(c.detalhe) && c.detalhe.length) h += `<div class="info-card"><div style="font-weight:700;margin-bottom:6px">🏷️ Média ponderada por categoria</div>`+c.detalhe.map(d=>L(esc(d.cat),`${d.pct}% · ${fmtBRL(d.base)}`)).join('')+`</div>`;
+  const ps = c.parcelas||[];
+  h += `<div class="info-card"><div style="font-weight:700;margin-bottom:6px">Parcelas</div>` + (ps.length? ps.map((p,i)=>L((p.pendente?'⏳ ':'✅ ')+'P'+(i+1)+' · '+esc(p.mes||''), fmtBRL(p.valor)+(p.obs?`<div style="font-size:10px;color:#aaa;font-weight:400">${esc(p.obs)}</div>`:''))).join('') : '<div class="ed-hint" style="margin:0">Nenhum recebimento lançado.</div>') + `</div>`;
+  document.getElementById('ed-title').textContent = 'Comissão '+c.id;
+  document.getElementById('ed-body').innerHTML = h;
+  document.getElementById('ed-save').style.display='none';
+  edContext = {modKey:'comissoes', editId:null};
+  document.getElementById('editor').classList.add('open');
+}
+
+/* Formulário "Lançar recebimento" (modo simples do site) */
+function _opsMeses(sel){
+  const h=new Date(); let o='';
+  for(let i=-12;i<36;i++){ const t=h.getMonth()+i, idx=((t%12)+12)%12, ano=h.getFullYear()+Math.floor(t/12); const l=MESES_CURTO[idx]+'/'+String(ano).slice(2); o+=`<option value="${l}"${l===sel?' selected':''}>${l}</option>`; }
+  return o;
+}
+function abrirRecebimento(id){
+  const c = (DADOS.comissoes_data||[]).find(x=>String(x.id)===String(id)); if(!c) return;
+  if(!podeEditarModulo('comissoes')){ toast('Seu perfil não permite lançar recebimento','err'); return; }
+  const ja = c.valorRecebido||0, saldo = _r2(Math.max(0, c.valor - ja));
+  const pend = _parcPend(c);
+  const vIni = pend.length ? (parseFloat(pend[0].valor)||0) : saldo;
+  const mIni = pend.length && pend[0].mes ? pend[0].mes : _mesLblAtual();
+  edContext = { modKey:'comissoes-receber', editId:id };
+  document.getElementById('ed-title').textContent = 'Receber · '+c.id;
+  document.getElementById('ed-body').innerHTML = `
+    <div class="info-card" style="margin-bottom:16px">
+      <div class="info-row"><span class="k">${esc(c.cliente||'')} · ${esc(c.industria||'')}</span><span class="v">${esc(c.tipo||'')}</span></div>
+      <div class="info-row"><span class="k">Previsto</span><span class="v">${fmtBRL(c.valor)}</span></div>
+      <div class="info-row"><span class="k">Já recebido</span><span class="v" style="color:var(--verde)">${fmtBRL(ja)}</span></div>
+      <div class="info-row"><span class="k">Saldo</span><span class="v" style="color:var(--laranja)">${fmtBRL(saldo)}</span></div>
+    </div>
+    <div class="ed-field"><label>Valor recebido <span class="req">*</span></label><input class="ed-input" id="rc-valor" type="number" inputmode="decimal" step="0.01" value="${vIni?vIni.toFixed(2):''}" oninput="recPreviewApp(${saldo})"></div>
+    <div class="ed-field"><label>Mês do recebimento</label><select class="ed-input" id="rc-mes">${_opsMeses(mIni)}</select></div>
+    <div class="ed-field"><label>Observação</label><input class="ed-input" id="rc-obs" type="text" placeholder="—"></div>
+    <label id="rc-aceitar-bloco" style="display:none;align-items:center;gap:10px;margin:-4px 2px 14px;font-size:13px"><input type="checkbox" id="rc-aceitar" onchange="recPreviewApp(${saldo})" style="width:20px;height:20px"> Aceitar a diferença como desconto/abatimento (fica Recebida)</label>
+    <div class="note-app" id="rc-preview" style="margin:0"></div>`;
+  document.getElementById('ed-save').style.display='';
+  document.getElementById('editor').classList.add('open');
+  recPreviewApp(saldo);
+}
+function recPreviewApp(saldo){
+  const v = parseFloat(document.getElementById('rc-valor').value)||0;
+  const dif = _r2(saldo - v);
+  const bl = document.getElementById('rc-aceitar-bloco'); bl.style.display = dif>0.01 && v>0 ? 'flex' : 'none';
+  const ac = document.getElementById('rc-aceitar').checked;
+  const pr = document.getElementById('rc-preview');
+  pr.innerHTML = !v ? 'Informe o valor recebido.'
+    : Math.abs(dif)<=0.01 ? '✅ Quita a comissão → <b>Recebida</b>'
+    : dif < 0 ? `💰 Recebeu ${fmtBRL(-dif)} a mais → <b>Recebida</b>`
+    : ac ? `🏷️ Diferença de ${fmtBRL(dif)} aceita como desconto → <b>Recebida</b>`
+    : `⏳ Parcial — falta ${fmtBRL(dif)} → <b>Parcial</b>`;
+}
+
+/* aplica no registro as mesmas regras de confirmarRecebimento / _recalcRecebidoStatus do site */
+function _aplicarRecebimento(c, novoVal, mes, obs, aceitou){
+  const ja = c.valorRecebido||0, totalRec = ja + novoVal, saldo = c.valor - totalRec;
+  const nova = {valor:novoVal, mes, obs, data:new Date().toLocaleDateString('pt-BR'), usuario:usuarioLogado?.login||'app'};
+  let resto = novoVal, pos = -1; const base = [];
+  (c.parcelas||[]).forEach(q=>{
+    if(q.pendente && resto>0.001){
+      if(pos<0) pos = base.length;
+      const qv = parseFloat(q.valor)||0;
+      if(qv <= resto+0.01){ resto -= qv; return; }
+      base.push({...q, valor:parseFloat((qv-resto).toFixed(2))}); resto = 0; return;
+    }
+    base.push({...q});
+  });
+  if(pos<0) pos = base.length;
+  base.splice(pos, 0, nova);
+  let st, desc = 0;
+  if(Math.abs(saldo)<=0.01) st='Recebida';
+  else if(saldo < -0.01) st='Recebida';
+  else if(saldo > 0.01 && aceitou){ st='Recebida'; desc=parseFloat(saldo.toFixed(2)); nova.obs=(obs?obs+' · ':'')+'Desconto/abatimento: -'+fmtBRL(desc); }
+  else st='Parcial';
+  const up = {...c, valorRecebido:totalRec, parcelas:base, status:st, mesRecebimento:mes};
+  if(desc>0) up.desconto = (c.desconto||0)+desc;
+  return up;
+}
+function _recalcStatusRec(x){
+  const recebido = _recTotalCom({...x, valorRecebido:0});
+  const coberto = recebido + (x.desconto||0);
+  let st = x.status;
+  if(x.valor>0 && (Math.abs(x.valor-coberto)<=0.01 || coberto>=x.valor)) st='Recebida';
+  else if(recebido>0) st='Parcial';
+  else if(st==='Recebida'||st==='Parcial') st='Prevista';
+  const reais = _parcReais(x).filter(p=>p.mes);
+  return {...x, valorRecebido:recebido, status:st, mesRecebimento: reais.length ? reais[reais.length-1].mes : (x.mesRecebimento||'')};
+}
+async function _gravarComissao(id, transforma, auditTxt){
+  const base = await _baseMaisNova();
+  const arr = Array.isArray(base.comissoes_data) ? base.comissoes_data : [];
+  const i = arr.findIndex(x=>String(x.id)===String(id));
+  if(i<0) throw new Error('comissão não encontrada na nuvem');
+  arr[i] = {...transforma(arr[i]), _upd:Date.now()};
+  base.comissoes_data = arr;
+  if(!Array.isArray(base.auditLog)) base.auditLog = [];
+  base.auditLog.unshift({user:usuarioLogado?.login||'app', acao:auditTxt+' (app)', time:new Date().toLocaleString('pt-BR').substring(0,14), icon:'💰'});
+  if(base.auditLog.length>500) base.auditLog.length = 500;
+  await _enviarBase(base);
+  return arr[i];
+}
+async function salvarRecebimentoApp(){
+  const id = edContext.editId;
+  const v = parseFloat(document.getElementById('rc-valor').value)||0;
+  if(v<=0){ toast('Informe um valor maior que zero','err'); return; }
+  const mes = document.getElementById('rc-mes').value, obs = document.getElementById('rc-obs').value.trim();
+  const ac = document.getElementById('rc-aceitar').checked;
+  const btn = document.getElementById('ed-save'); btn.disabled = true; const old = btn.textContent; btn.innerHTML='<span class="spinner"></span>';
+  try{
+    const n = await _gravarComissao(id, c=>_aplicarRecebimento(c, v, mes, obs, ac), `Recebimento lançado: ${id} — ${fmtBRL(v)} (${mes})`);
+    btn.disabled=false; btn.textContent=old; closeEditor(); renderModuleList(); montarHome();
+    toast('Recebimento lançado ✓ · '+n.status,'ok');
+  }catch(e){ btn.disabled=false; btn.textContent=old; toast('Não salvou: '+e.message,'err'); }
+}
+async function marcarParcelaRecebidaApp(id, idx){
+  closeSheet();
+  const c = (DADOS.comissoes_data||[]).find(x=>String(x.id)===String(id)); const p = c && (c.parcelas||[])[idx];
+  if(!p || !p.pendente) return;
+  if(!confirm(`Confirmar recebimento da parcela P${idx+1} de ${fmtBRL(p.valor)} (${p.mes||'sem mês'})?`)) return;
+  try{
+    const n = await _gravarComissao(id, x=>{
+      const parcelas = (x.parcelas||[]).map((q,i)=> i===idx ? {...q, pendente:false, data:new Date().toLocaleDateString('pt-BR'), usuario:usuarioLogado?.login||'app'} : q);
+      return _recalcStatusRec({...x, parcelas});
+    }, `Parcela recebida: ${id} — P${idx+1} ${fmtBRL(p.valor)} (${p.mes})`);
+    renderModuleList(); toast('Parcela recebida ✓ · '+n.status,'ok');
+  }catch(e){ toast('Não salvou: '+e.message,'err'); }
 }
 
 /* ════════════════════════════════════════════════
@@ -1995,11 +2338,13 @@ function montarLogistica(){
   const logs = DADOS.logisticaData||[];
   return peds.map(p=>{
     const l = logs.find(x=>x.pedId===p.id) || {};
+    const auto = _logPrevisaoPorNF(p.nf?.data);
     return {
       pedId:p.id, numPedidoCliente:p.numPedidoCliente||'', nfNumero:p.nf?.numero||'',
       cliente:p.cliente, industria:p.industria, data:p.data,
-      transportadora:l.transportadora||'', previsao:l.previsao||'', dataEntrega:l.dataEntrega||'',
-      statusLog:l.statusLog||((p.nf && ['Faturado total','Expedido','Agendado','Entregue'].includes(p.status))?'Faturado':'Pedido Digitado'), obs:l.obs||''
+      previsao: l.previsaoManual || auto, previsaoAuto: auto, previsaoManual: !!l.previsaoManual,
+      dataEntrega:l.dataEntrega||'',
+      statusLog: l.statusLog ? normStatusLog(l.statusLog) : (p.nf?'Faturado':'Pedido Digitado'), obs:l.obs||''
     };
   });
 }
@@ -2009,8 +2354,8 @@ function renderLogisticaApp(){
   let arr = montarLogistica();
 
   const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat(mesesDisponiveis(arr,'data').map(m=>({v:m,label:rotuloMes(m)})));
-  const statusOpt = [{v:'',label:'Todos os status'}].concat(['Pedido Digitado','Faturado','Em Transporte','Entregue','Cancelado'].map(s=>({v:s,label:s})));
-  const alertaOpt = [{v:'',label:'Todas as situações'},{v:'atrasado',label:'⚠️ Só atrasados'},{v:'sem-previsao',label:'❓ Sem previsão'},{v:'hoje',label:'📅 Entrega hoje'}];
+  const statusOpt = [{v:'',label:'Todos os status'}].concat(STATUS_LOG_VALIDOS.map(s=>({v:s,label:s})));
+  const alertaOpt = [{v:'',label:'Todas as situações'},{v:'atrasado',label:'⚠️ Só atrasados'},{v:'sem-previsao',label:'❓ Aguardando faturamento'},{v:'hoje',label:'📅 Entrega hoje'}];
   const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(l=>l.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
   _filtroDefs = {
     fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Filtrar por mês'},
@@ -2047,7 +2392,7 @@ function renderLogisticaApp(){
   const kpis = [
     {l:'Em andamento', v:totAtivos},
     {l:'⚠️ Atrasados', v:atrasadosAll.length, hl:true, cor: atrasadosAll.length>0?'var(--vermelho)':''},
-    {l:'Sem previsão', v:totSemPrev},
+    {l:'Aguard. faturamento', v:totSemPrev, s:'Prazo conta da NF'},
     {l:'Entregues', v:totEntreg, cor:'var(--verde)'},
   ];
   const cards = arr.length===0
@@ -2061,13 +2406,13 @@ function renderLogisticaApp(){
         } else if(l.previsao){
           valor = 'Prev: '+esc(rotuloDataCurta(l.previsao)); valorCor='var(--azul)'; direita=l.dataEntrega?'Entregue':'No prazo';
         } else {
-          valor='Sem previsão'; valorCor='#aaa'; direita='';
+          valor='Aguardando NF'; valorCor='#aaa'; direita='';
         }
         const editavel = podeEditarModulo('logistica');
         return cardHTML({
           id:l.pedId, status:l.statusLog, statusCls:statusClsSite(l.statusLog),
           titulo:l.cliente||'—',
-          meta:[l.industria, l.transportadora?('Transp: '+l.transportadora):'Sem transportadora'].filter(Boolean).join(' · '),
+          meta:[l.industria, l.nfNumero?('NF '+l.nfNumero):'', l.previsao?(l.previsaoManual?'previsão manual':'NF + 15 dias úteis'):''].filter(Boolean).join(' · '),
           valor, valorCor, direita,
           borda: atrasado?'#fecaca':null,
           onclick: editavel?`abrirEdicao('logistica','${esc(String(l.pedId))}')`:`abrirVisualizacao('logistica','${esc(String(l.pedId))}')`
@@ -2108,7 +2453,7 @@ function renderFatMensalApp(){
   INDS.forEach(ind=>{
     matrix[ind] = MESES_CURTO.map((_,i)=>{
       const prefix = `${ano}-${String(i+1).padStart(2,'0')}`;
-      return peds.filter(p=>p.industria===ind && chaveMes(p.nf.data)===prefix).reduce((s,p)=>s+num(p.nf.liquida),0);
+      return peds.filter(p=>p.industria===ind && chaveMes(p.nf.data)===prefix).reduce((s,p)=>s+(p.nf.liquida||0),0);
     });
   });
   const totPorMes = MESES_CURTO.map((_,i)=>INDS.reduce((s,ind)=>s+(matrix[ind][i]||0),0));
@@ -2123,16 +2468,15 @@ function renderFatMensalApp(){
   ]);
 
   // Tabela rolável
-  const thMeses = mesesMostrar.map(x=>`<th>${x.m}</th>`).join('') + `<th>Total ${ano}</th>`;
+  const thMeses = mesesMostrar.map(x=>`<th>${x.m}</th>`).join('');
   const rows = INDS.filter(ind=>matrix[ind].some(v=>v>0)).map((ind,ci)=>{
-    const cells = mesesMostrar.map(x=>{ const v=matrix[ind][x.i]; return `<td>${v>0?fmtBRL(v).replace('R$ ',''):'—'}</td>`; }).join('');
-    const indTot = matrix[ind].reduce((s,v)=>s+v,0);
-    return `<tr><td class="ind">${esc(ind)}</td>${cells}<td><b>${fmtBRL(indTot).replace('R$ ','')}</b></td></tr>`;
+    const cells = mesesMostrar.map(x=>{ const v=matrix[ind][x.i]; return `<td>${v>0?fmtCompacto(v).replace('R$ ',''):'—'}</td>`; }).join('');
+    return `<tr><td class="ind">${esc(ind)}</td>${cells}</tr>`;
   }).join('');
-  const totRow = `<tr><td>TOTAL</td>${mesesMostrar.map(x=>`<td>${fmtBRL(totPorMes[x.i]).replace('R$ ','')}</td>`).join('')}<td><b>${fmtBRL(totalGeral).replace('R$ ','')}</b></td></tr>`;
+  const totRow = `<tr><td>TOTAL</td>${mesesMostrar.map(x=>`<td>${fmtCompacto(totPorMes[x.i]).replace('R$ ','')}</td>`).join('')}</tr>`;
 
   const tabela = rows
-    ? `<div class="note-app">Deslize a tabela para o lado ▸. Valores em R$.</div>
+    ? `<div class="note-app">Deslize a tabela para o lado ▸. Valores em R$ (mil).</div>
        <div class="fatgrid-app"><table><thead><tr><th>Indústria</th>${thMeses}</tr></thead><tbody>${rows}${totRow}</tbody></table></div>`
     : `<div class="list-empty"><div class="ic">📅</div>Sem faturamento em ${ano}.</div>`;
 
@@ -2177,8 +2521,8 @@ function renderSellInOutApp(){
     const grupo=grupoCliente(s.cliente), ind=s.industria, mes=s.mes;
     const k=`${grupo}|${ind}|${mes}`;
     if(!linhasMap[k]) linhasMap[k]={grupo,ind,mes,sellOut:0,positivacao:0};
-    linhasMap[k].sellOut += num(s.valor);
-    linhasMap[k].positivacao += num(s.positivacao);
+    linhasMap[k].sellOut += (s.valor||0);
+    linhasMap[k].positivacao += (s.positivacao||0);
   });
   let linhas = Object.values(linhasMap);
 
@@ -2226,8 +2570,9 @@ function renderMetasApp(){
   const list = document.getElementById('dt-list');
   const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
   let arr = (DADOS.metasData||[]).slice();
-  const ordM = (a,b)=>{const pa=a.split('/'),pb=b.split('/');return (parseInt(pb[1])*12+MESES_CURTO.indexOf(pb[0]))-(parseInt(pa[1])*12+MESES_CURTO.indexOf(pa[0]));};
-  const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat([...new Set(arr.map(m=>m.mes).filter(Boolean))].sort(ordM).map(m=>({v:m,label:m})));
+
+  const _mesVal = m=>{ const p=String(m).split('/'); return (parseInt(p[1])||0)*12+MESES_CURTO.indexOf(p[0]); };
+  const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat([...new Set(arr.map(m=>m.mes).filter(Boolean))].sort((a,b)=>_mesVal(b)-_mesVal(a)).map(m=>({v:m,label:m})));
   const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(m=>m.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
   _filtroDefs = {
     fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Filtrar por mês'},
@@ -2237,43 +2582,33 @@ function renderMetasApp(){
   if(FILTROS.ind) arr = arr.filter(m=>m.industria===FILTROS.ind);
   if(q) arr = arr.filter(m=>JSON.stringify(m).toLowerCase().includes(q));
 
-  // v36: igual ao site — meta fica em m.valor; KPIs em R$ só para metas de faturamento
-  const metaDe = m => num(m.valor ?? m.meta);
-  const listaFat = arr.filter(m=>!m.tipo||m.tipo==='faturamento');
-  const totMeta = listaFat.reduce((s,m)=>s+metaDe(m),0);
-  const totReal = listaFat.reduce((s,m)=>s+num(m.realizado),0);
+  const vMeta = m => Number(m.valor ?? m.meta) || 0;
+  const arrFat = arr.filter(m=>!m.tipo || m.tipo==='faturamento');   // KPIs em R$: só metas de faturamento (igual ao site)
+  const totMeta = arrFat.reduce((s,m)=>s+vMeta(m),0);
+  const totReal = arrFat.reduce((s,m)=>s+(Number(m.realizado)||0),0);
   const pct = totMeta>0?((totReal/totMeta)*100):0;
-  const hoje = new Date();
-  const mesEncerrado = (mes)=>{ const pt=(mes||'').split('/'); const mi=MESES_CURTO.indexOf(pt[0]); if(mi<0) return false; const ano=2000+parseInt(pt[1],10); return ano<hoje.getFullYear() || (ano===hoje.getFullYear() && mi<hoje.getMonth()); };
-  const fmtTipo = (m,v)=> m.tipo==='pedidos' ? (v+' ped.') : m.tipo==='clientes' ? (v+' cli.') : fmtBRL(v);
-  const tipoLbl = t => t==='pedidos'?'📋 Pedidos':t==='clientes'?'👥 Clientes':t==='implantado'?'📦 Implantado':'💰 Faturamento';
 
   const filtros = filtrosHTML([
     {type:'select',id:'fmes',label:'Mês',value:FILTROS.mes,mes:true,icon:'📅'},
     {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
   ]);
   const kpis = [
-    {l:'Meta total', v:fmtCompacto(totMeta), sm:true, s:'metas de faturamento'},
+    {l:'Meta total', v:fmtCompacto(totMeta), sm:true},
     {l:'Realizado', v:fmtCompacto(totReal), sm:true, cor:'var(--verde)'},
-    {l:'% Atingido', v:pct.toFixed(1).replace('.',',')+'%', hl:true},
+    {l:'% Atingido', v:pct.toFixed(0)+'%', hl:true},
   ];
   const cards = arr.length===0
     ? `<div class="list-empty"><div class="ic">🎯</div>Nenhuma meta com esses filtros.</div>`
     : arr.slice(0,150).map(m=>{
-        const meta=metaDe(m), real=num(m.realizado);
+        const meta=vMeta(m), real=Number(m.realizado)||0;
         const p = meta>0?((real/meta)*100):0;
-        const saldo = meta-real;
-        let cls,lbl;
-        if(p>=100){cls='st-green';lbl='✅ Atingida';}
-        else if(mesEncerrado(m.mes)){cls='st-red';lbl='❌ Não atingida';}
-        else if(p>=80){cls='st-yellow';lbl='⏳ Em andamento';}
-        else {cls='st-red';lbl='⚠️ Abaixo da meta';}
         const editavel = podeEditarModulo('metas');
+        const fmtV = v => m.tipo==='pedidos' ? v+' ped.' : m.tipo==='clientes' ? v+' cli.' : fmtBRL(v);
         return cardHTML({
-          id:'🎯 '+(m.industria||'—'), status:lbl+' · '+p.toFixed(1).replace('.',',')+'%', statusCls:cls,
-          titulo:null, meta:(m.mes||'')+' · '+tipoLbl(m.tipo||'faturamento'),
-          valor:fmtTipo(m,real)+' / '+fmtTipo(m,meta),
-          direita: saldo<=0 ? ('Superada! +'+fmtTipo(m,Math.abs(saldo))) : ('Falta '+fmtTipo(m,saldo)),
+          id:'🎯 '+(m.industria||'—'), status:p.toFixed(0)+'%', statusCls:p>=100?'st-green':(p>=80?'st-yellow':'st-red'),
+          titulo:null, meta:(m.mes||'')+' · '+(ROTULO_OPCAO[m.tipo||'faturamento']||m.tipo),
+          valor:fmtV(real)+' / '+fmtV(meta),
+          direita:'',
           onclick: editavel?`abrirEdicao('metas','${esc(String(m.id))}')`:`abrirVisualizacao('metas','${esc(String(m.id))}')`
         });
       }).join('');
@@ -2298,27 +2633,21 @@ function renderSaldoApp(){
     find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Filtrar por indústria'},
   };
 
-  // v36: igual ao site — pedido com saldoZerado conta pelo valor da NF (_pedZ);
-  // linhas zeradas (pedido = NF, sem pedido pendente) ficam ocultas salvo "Mostrar zerados"
-  const zeradosOpt = [{v:'',label:'Ocultar zerados'},{v:'zerados',label:'Mostrar zerados'}];
-  _filtroDefs.fextra = {campo:'extra',value:FILTROS.extra,options:zeradosOpt,titulo:'Linhas zeradas'};
-  const mostrarZerados = FILTROS.extra==='zerados';
-  const _pedZ = p => (!p || !p.saldoZerado) ? p : {...p, total: p.nf ? num(p.nf.valorNF) : 0};
+  // Monta linhas cliente×indústria com saldo
   let linhas = [];
   let totalPed=0, totalNF=0, totalLiq=0, totalSaldo=0;
   clientesNomes.forEach(cli=>{
     if(FILTROS.ind && !indNomes.includes(FILTROS.ind)) return;
     const indsUsar = FILTROS.ind ? [FILTROS.ind] : indNomes;
     indsUsar.forEach(ind=>{
-      let pedsInd = peds.filter(p=>p.cliente===cli && p.industria===ind).map(_pedZ);
+      let pedsInd = peds.filter(p=>p.cliente===cli && p.industria===ind);
       if(FILTROS.mes) pedsInd = pedsInd.filter(p=>{ const ref=(p.nf&&p.nf.data)?p.nf.data:p.data; return chaveMes(ref)===FILTROS.mes; });
       if(pedsInd.length===0) return;
-      const pTot = pedsInd.reduce((s,p)=>s+num(p.total),0);
-      const nfTot = pedsInd.filter(p=>p.nf).reduce((s,p)=>s+num(p.nf.valorNF),0);
-      const liq = pedsInd.filter(p=>p.nf).reduce((s,p)=>s+num(p.nf.liquida),0);
+      const pTot = pedsInd.reduce((s,p)=>s+(p.total||0),0);
+      const nfTot = pedsInd.filter(p=>p.nf).reduce((s,p)=>s+(p.nf.valorNF||0),0);
+      const liq = pedsInd.filter(p=>p.nf).reduce((s,p)=>s+(p.nf.liquida||0),0);
       const saldo = parseFloat((pTot-nfTot).toFixed(2));
       const semNF = pedsInd.filter(p=>!p.nf).length;
-      if(!mostrarZerados && Math.abs(saldo)<0.01 && semNF===0) return;
       linhas.push({cli, ind, pTot, nfTot, liq, saldo, semNF, nPed:pedsInd.length});
       totalPed+=pTot; totalNF+=nfTot; totalLiq+=liq; totalSaldo+=saldo;
     });
@@ -2329,7 +2658,6 @@ function renderSaldoApp(){
   const filtros = filtrosHTML([
     {type:'select',id:'fmes',label:'Mês',value:FILTROS.mes,mes:true,icon:'📅'},
     {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
-    {type:'select',id:'fextra',label:'Zerados',value:FILTROS.extra},
   ]);
   const kpis = [
     {l:'Total pedidos', v:fmtCompacto(totalPed), sm:true},
@@ -2342,7 +2670,7 @@ function renderSaldoApp(){
         const zerado = Math.abs(l.saldo)<0.01;
         const cor = zerado?'#aaa':(l.saldo>0?'var(--laranja)':'var(--verde)');
         return `<div class="card">
-          <div class="c-r1"><div class="c-id">${esc(l.cli)}</div><div class="c-st ${zerado?'st-gray':(l.saldo>0?'st-yellow':'st-green')}">${l.semNF>0?('⚠️ '+l.semNF+' sem NF'):zerado?'✅ Ok':(l.saldo>0?'Saldo aberto':'NF maior que pedido')}</div></div>
+          <div class="c-r1"><div class="c-id">${esc(l.cli)}</div><div class="c-st ${zerado?'st-gray':(l.saldo>0?'st-yellow':'st-green')}">${zerado?'Zerado':(l.saldo>0?'Em aberto':'NF > Ped')}</div></div>
           <div class="c-meta">${esc(l.ind)} · ${l.nPed} pedido(s)${l.semNF?(' · '+l.semNF+' sem NF'):''}</div>
           <div class="saldo-linhas">
             <div><span class="sl-l">Pedidos</span><span class="sl-v">${fmtBRL(l.pTot)}</span></div>
@@ -2393,7 +2721,7 @@ function renderProdutosApp(){
 function renderMixApp(){
   const list = document.getElementById('dt-list');
   const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
-  let arr = (DADOS.mixProdutos||[]).slice();
+  let arr = mixExpandido();
 
   // Cada item do mix pertence a uma rede OU a um cliente específico
   const donos = [...new Set(arr.map(m=>m.rede||m.clienteEspecifico).filter(Boolean))].sort();
@@ -2442,6 +2770,395 @@ function renderMixApp(){
         </div>`;
       }).join('');
   list.innerHTML = filtros + kpiHTML(kpis) + `<div class="cards-wrap">${cards}</div>`;
+}
+
+/* ════════════════════════════════════════════════
+   13) COMPARATIVO SELL IN — espelha o Relatórios › Comparativo Sell In do site (v56)
+   · Ano atual → NF líquida das vendas do sistema (sem bonificação)
+   · Anos anteriores → sellInHist (importado), por ANO × INDÚSTRIA;
+     indústria sem importação no ano → vem do sistema
+   · Filtros: período (ano todo / acumulado jan→mês / mês), cliente, indústria, visão
+════════════════════════════════════════════════ */
+function _siNormM(s){ return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim(); }
+function _siAnoAtualM(){ return new Date().getFullYear(); }
+function _siHist(){ return Array.isArray(DADOS&&DADOS.sellInHist) ? DADOS.sellInHist : []; }
+function _siIndsImpM(ano){
+  const s = new Set(); if(ano >= _siAnoAtualM()) return s;
+  _siHist().forEach(r=>{ if(+r.ano===ano) s.add(_siNormM(r.industria)); });
+  return s;
+}
+function _siFonteM(ano){
+  if(ano >= _siAnoAtualM()) return 'sistema';
+  const imp = _siIndsImpM(ano); if(!imp.size) return 'sistema';
+  const temSis = pedidosValidos().some(p=>p.nf && p.tipo!=='bonificacao' && String(p.nf.data||'').startsWith(ano+'-') && !imp.has(_siNormM(p.industria)));
+  return temSis ? 'misto' : 'importado';
+}
+function _siDadosAnoM(ano){
+  const out = {};
+  const add = (cli,ind,mi,v)=>{ const k=cli+'||'+ind; if(!out[k]) out[k]={cli,ind,m:Array(12).fill(0)}; out[k].m[mi]+=v; };
+  const imp = _siIndsImpM(ano);
+  if(imp.size) _siHist().forEach(r=>{
+    if(+r.ano!==ano) return;
+    (r.meses||[]).forEach((v,i)=>{ const n=parseFloat(v)||0; if(n && i<12) add(r.cliente, r.industria, i, n); });
+  });
+  pedidosValidos().forEach(p=>{
+    if(!p.nf || p.tipo==='bonificacao') return;
+    if(imp.has(_siNormM(p.industria))) return;
+    const d = String(p.nf.data||''); if(!d.startsWith(ano+'-')) return;
+    const mi = parseInt(d.slice(5,7),10)-1; if(!(mi>=0 && mi<=11)) return;
+    add(grupoCliente(p.cliente), p.industria, mi, parseFloat(p.nf.liquida)||0);
+  });
+  return out;
+}
+function _siCompM(){
+  const a = _siAnoAtualM(), anos = [a-2, a-1, a];
+  const per  = FILTROS.mes || 'ano';
+  const view = FILTROS.tipo || 'ind';
+  const nfCli = _siNormM(FILTROS.extra), nfInd = _siNormM(FILTROS.ind);
+  const ate = String(per).startsWith('ate-') ? +String(per).slice(4) : -1;
+  const valor = m => per==='ano' ? m.reduce((s,x)=>s+x,0) : ate>=0 ? m.slice(0,ate+1).reduce((s,x)=>s+x,0) : m[+per];
+  const dados = anos.map(_siDadosAnoM);
+  const linhas = {};
+  dados.forEach((D,ai)=>Object.values(D).forEach(L=>{
+    if(nfCli && _siNormM(L.cli)!==nfCli) return;
+    if(nfInd && _siNormM(L.ind)!==nfInd) return;
+    const nome = view==='ind' ? L.ind : L.cli; if(!nome) return;
+    const k = _siNormM(nome);
+    if(!linhas[k]) linhas[k] = {nome, v:[0,0,0]};
+    linhas[k].v[ai] += valor(L.m);
+  }));
+  const lista = Object.values(linhas).filter(l=>l.v.some(x=>Math.abs(x)>0.005))
+    .sort((x,y)=>(y.v[2]-x.v[2])||(y.v[1]-x.v[1])||(y.v[0]-x.v[0]));
+  const tot = [0,1,2].map(i=>lista.reduce((s,l)=>s+l.v[i],0));
+  const futuro = per!=='ano' && ate<0 && (+per > new Date().getMonth());
+  // opções de cliente e indústria (nomes do sistema + importados)
+  const clis = new Set(), inds = new Set();
+  dados.forEach(D=>Object.values(D).forEach(L=>{ if(L.cli) clis.add(L.cli); if(L.ind) inds.add(L.ind); }));
+  (DADOS.industrias||[]).forEach(i=>{ if(i&&i.nome) inds.add(i.nome); });
+  return {anos, per, view, ate, lista, tot, futuro, clis:[...clis].sort((x,y)=>String(x).localeCompare(y)), inds:[...inds].sort((x,y)=>String(x).localeCompare(y))};
+}
+function _siPctM(a,b){ return Math.abs(a)<0.005 ? null : (b-a)/a*100; }
+function _siVarHTML(a,b){
+  if(Math.abs(a)<0.005 && Math.abs(b)<0.005) return '<span class="si-vz">—</span>';
+  if(Math.abs(a)<0.005) return '<span class="si-nv">novo</span>';
+  const p=(b-a)/a*100;
+  return `<span class="${p>=0?'si-up':'si-dn'}">${p>=0?'▲ +':'▼ '}${p.toFixed(1).replace('.',',')}%</span>`;
+}
+function _siRotPer(per, ate){
+  if(per==='ano') return 'Ano todo';
+  if(ate>=0) return 'Jan → '+MESES_CURTO[ate];
+  return MESES_CURTO[+per];
+}
+function renderSellInCompApp(){
+  const list = document.getElementById('dt-list');
+  const q = _siNormM(document.getElementById('dt-search').value||'');
+  const R = _siCompM();
+  const {anos, per, view, ate, tot, futuro} = R;
+  const fonte = anos.map(_siFonteM);
+  const yy = a=>String(a).slice(2);
+  const mAt = new Date().getMonth();
+
+  const perOpt = [{v:'',label:'Ano todo'}]
+    .concat(MESES_CURTO.map((m,i)=>({v:'ate-'+i, label:'Acumulado Jan → '+m+(i===mAt?' (mês atual)':'')})))
+    .concat(MESES_CURTO.map((m,i)=>({v:String(i), label:'Só '+MESES_LONGO[i]})));
+  _filtroDefs = {
+    fper:{campo:'mes',value:FILTROS.mes,options:perOpt,titulo:'Período (mesmo nos 3 anos)'},
+    fview:{campo:'tipo',value:FILTROS.tipo,options:[{v:'',label:'🏭 Por indústria'},{v:'cli',label:'👥 Por cliente'}],titulo:'Visão'},
+    fcli:{campo:'extra',value:FILTROS.extra,options:[{v:'',label:'Todos os clientes'}].concat(R.clis.map(c=>({v:c,label:c}))),titulo:'Cliente / Grupo'},
+    find:{campo:'ind',value:FILTROS.ind,options:[{v:'',label:'Todas as indústrias'}].concat(R.inds.map(i=>({v:i,label:i}))),titulo:'Indústria'},
+  };
+  const filtros = filtrosHTML([
+    {type:'select',id:'fper',label:'Ano todo',value:FILTROS.mes,mes:true,icon:'📅'},
+    {type:'select',id:'fview',label:'Por indústria',value:FILTROS.tipo},
+    {type:'select',id:'fcli',label:'Cliente',value:FILTROS.extra},
+    {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
+  ]);
+
+  let lista = R.lista;
+  if(q) lista = lista.filter(l=>_siNormM(l.nome).includes(q));
+
+  const p26 = futuro ? null : _siPctM(tot[1], tot[2]);
+  const kpis = [
+    {l:anos[1]+' · '+_siRotPer(per,ate), v:fmtCompacto(tot[1]), sm:true},
+    {l:anos[2]+' · '+_siRotPer(per,ate), v:futuro?'—':fmtCompacto(tot[2]), sm:true, hl:true},
+    {l:yy(anos[2])+' × '+yy(anos[1]), v:p26==null?'—':((p26>=0?'+':'')+p26.toFixed(1).replace('.',',')+'%'), sm:true, cor:p26==null?'':(p26>=0?'var(--verde)':'var(--vermelho)')},
+  ];
+
+  const rotF = f => f==='importado'?'importado':f==='misto'?'import.+sist.':'sistema';
+  const filtroTxt = [FILTROS.extra, FILTROS.ind].filter(Boolean).join(' × ');
+  const avisoHist = (fonte[0]==='sistema' && fonte[1]==='sistema')
+    ? `<div class="app-alert a-yellow">Ainda não há Sell In de ${anos[0]}/${anos[1]} importado. A importação é feita no sistema web (Relatórios › Comparativo Sell In › Lançar / importar).</div>` : '';
+  const nota = `<div class="note-app">${esc(_siRotPer(per,ate))} de cada ano${filtroTxt?' · <b>'+esc(filtroTxt)+'</b>':''} · ${anos[2]} vem do sistema${(per==='ano'||ate>=mAt)?' (faturado até hoje)':''} · ${anos[1]}: ${rotF(fonte[1])} · ${anos[0]}: ${rotF(fonte[0])}</div>`;
+
+  const card = (l, isTot)=>`<div class="card ${isTot?'si-tot':''}" style="cursor:default">
+      <div class="c-r1"><div class="c-id">${isTot?'TOTAL':(view==='ind'?'🏭 ':'')+esc(l.nome)}</div>${futuro?'':`<div class="si-var">${_siVarHTML(l.v[1],l.v[2])}</div>`}</div>
+      <div class="si-anos">
+        <div><span class="sl-l">${anos[0]}</span><span class="sl-v">${Math.abs(l.v[0])>0.005?fmtCompacto(l.v[0]):'—'}</span></div>
+        <div><span class="sl-l">${anos[1]}</span><span class="sl-v">${Math.abs(l.v[1])>0.005?fmtCompacto(l.v[1]):'—'}</span><span class="si-var">${_siVarHTML(l.v[0],l.v[1])}</span></div>
+        <div><span class="sl-l">${anos[2]}</span><span class="sl-v" style="color:var(--verde)">${futuro?'—':(Math.abs(l.v[2])>0.005?fmtCompacto(l.v[2]):'—')}</span></div>
+      </div>
+    </div>`;
+
+  const cards = lista.length===0
+    ? `<div class="list-empty"><div class="ic">📊</div>Nenhum valor para este período / filtro.</div>`
+    : (lista.length>1 && !q ? card({v:tot},true) : '') + lista.slice(0,150).map(l=>card(l,false)).join('');
+  list.innerHTML = filtros + kpiHTML(kpis) + avisoHist + nota + `<div class="seclbl-app">${view==='ind'?'Por indústria':'Por cliente / grupo'} · ${lista.length}</div><div class="cards-wrap">${cards}</div>`;
+}
+/* linhas para Exportar Excel / PDF do comparativo */
+function _siLinhasExport(){
+  if(!DADOS || !moduloAtual || moduloAtual.key!=='sellincomp') return [];
+  const R = _siCompM(); const [a0,a1,a2] = R.anos;
+  const pv = (x,y)=>{ const p=_siPctM(x,y); return p==null?'':Math.round(p*100)/100; };
+  const r2 = n=>Math.round(n*100)/100;
+  const rows = R.lista.map(l=>({
+    [R.view==='ind'?'Industria':'Cliente']: l.nome, nome:l.nome,
+    [String(a0)]: r2(l.v[0]), [String(a1)]: r2(l.v[1]), ['Var '+a1+'x'+a0+' %']: pv(l.v[0],l.v[1]),
+    [String(a2)]: R.futuro?'':r2(l.v[2]), ['Var '+a2+'x'+a1+' %']: R.futuro?'':pv(l.v[1],l.v[2]),
+    valor: R.futuro?l.v[1]:l.v[2],
+    Periodo: _siRotPer(R.per,R.ate), Filtro: [FILTROS.extra,FILTROS.ind].filter(Boolean).join(' x ')
+  }));
+  return rows;
+}
+
+/* ════════════════════════════════════════════════
+   14) PEDIDO × NF — divergência entre pedido e nota (igual ao site)
+════════════════════════════════════════════════ */
+function renderNFCompareApp(){
+  const list = document.getElementById('dt-list');
+  const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
+  let arr = pedidosValidos();
+  const temDiv = p => { const n=p.nf; return !n || (n.valorNF||0)<=0 || Math.abs((n.valorNF||0)-(p.total||0))>1; };
+  const divOpt = [{v:'',label:'Todos os pedidos'},{v:'com',label:'⚠️ Com divergência'},{v:'sem',label:'✓ Sem divergência'},{v:'semnf',label:'🧾 Sem NF registrada'}];
+  const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(p=>p.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
+  const mesesOpt = [{v:'',label:'📅 Todos os meses'}].concat(mesesDisponiveis(arr,'data').map(m=>({v:m,label:rotuloMes(m)})));
+  _filtroDefs = {
+    fmes:{campo:'mes',value:FILTROS.mes,options:mesesOpt,titulo:'Mês do pedido'},
+    fextra:{campo:'extra',value:FILTROS.extra,options:divOpt,titulo:'Situação'},
+    find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Indústria'},
+  };
+  if(FILTROS.mes) arr = arr.filter(p=>chaveMes(p.data)===FILTROS.mes);
+  if(FILTROS.ind) arr = arr.filter(p=>p.industria===FILTROS.ind);
+  if(FILTROS.extra==='com')   arr = arr.filter(p=>p.nf && temDiv(p));
+  if(FILTROS.extra==='sem')   arr = arr.filter(p=>p.nf && !temDiv(p));
+  if(FILTROS.extra==='semnf') arr = arr.filter(p=>!p.nf);
+  if(q) arr = arr.filter(p=>(p.id+' '+(p.cliente||'')+' '+(p.nf?.numero||'')+' '+(p.numPedidoCliente||'')).toLowerCase().includes(q));
+
+  const comNF = arr.filter(p=>p.nf);
+  const nDiv = comNF.filter(temDiv).length;
+  const kpis = [
+    {l:'Pedidos', v:arr.length},
+    {l:'⚠️ Divergentes', v:nDiv, hl:true, cor:nDiv?'var(--vermelho)':''},
+    {l:'Sem NF', v:arr.length-comNF.length},
+  ];
+  const filtros = filtrosHTML([
+    {type:'select',id:'fextra',label:'Situação',value:FILTROS.extra,mes:true,icon:'⚖️'},
+    {type:'select',id:'fmes',label:'Mês',value:FILTROS.mes},
+    {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
+  ]);
+  const cards = arr.length===0
+    ? `<div class="list-empty"><div class="ic">⚖️</div>Nenhum pedido com esses filtros.</div>`
+    : [...arr].sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))).slice(0,150).map(p=>{
+        const n=p.nf, div=temDiv(p);
+        const abat = n?((n.abatimentos||0)+(n.devolucoes||0)+(n.descFin||0)+(n.nfd||0)+(n.bonif||0)):0;
+        return `<div class="card" onclick="abrirVisualizacao('nfcompare','${esc(String(p.id))}')" ${n&&div?'style="border-color:#fde68a"':''}>
+          <div class="c-r1"><div class="c-id">${esc(p.id)}</div><div class="c-st ${!n?'st-gray':(div?'st-yellow':'st-green')}">${!n?'Sem NF':(div?'⚠️ Divergência':'✓ OK')}</div></div>
+          <div class="c-cli">${esc(p.cliente||'—')}</div>
+          <div class="c-meta">${esc([p.industria, n?('NF '+(n.numero||'')):'', rotuloMes(chaveMes(p.data))].filter(Boolean).join(' · '))}</div>
+          <div class="saldo-linhas">
+            <div><span class="sl-l">Pedido</span><span class="sl-v">${fmtBRL(p.total)}</span></div>
+            <div><span class="sl-l">NF</span><span class="sl-v">${n?fmtBRL(n.valorNF):'—'}</span></div>
+            <div><span class="sl-l">Abatim.</span><span class="sl-v" style="color:var(--vermelho)">${abat?'- '+fmtCompacto(abat):'—'}</span></div>
+            <div><span class="sl-l">Líquida</span><span class="sl-v" style="color:var(--verde);font-weight:700">${n?fmtBRL(n.liquida):'—'}</span></div>
+          </div>
+        </div>`;
+      }).join('');
+  list.innerHTML = filtros + kpiHTML(kpis) + `<div class="cards-wrap">${cards}</div>`;
+}
+
+/* ════════════════════════════════════════════════
+   15) BONIFICAÇÕES — NFs de pedidos tipo Bonificação (igual ao site)
+════════════════════════════════════════════════ */
+function renderBonificacoesApp(){
+  const list = document.getElementById('dt-list');
+  const q = (document.getElementById('dt-search').value||'').toLowerCase().trim();
+  let arr = (DADOS.bonificacoesData||[]).slice();
+  const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set(arr.map(b=>b.industria).filter(Boolean))].sort().map(i=>({v:i,label:i})));
+  const cliOpt = [{v:'',label:'Todos os clientes'}].concat([...new Set(arr.map(b=>b.cliente).filter(Boolean))].sort().map(c=>({v:c,label:c})));
+  const mesOpt = [{v:'',label:'📅 Todos os meses'}].concat([...new Set(arr.map(b=>b.mes).filter(Boolean))].map(m=>({v:m,label:m})));
+  _filtroDefs = {
+    fmes:{campo:'mes',value:FILTROS.mes,options:mesOpt,titulo:'Mês'},
+    find:{campo:'ind',value:FILTROS.ind,options:indOpt,titulo:'Indústria'},
+    fextra:{campo:'extra',value:FILTROS.extra,options:cliOpt,titulo:'Cliente'},
+  };
+  if(FILTROS.mes)   arr = arr.filter(b=>b.mes===FILTROS.mes);
+  if(FILTROS.ind)   arr = arr.filter(b=>b.industria===FILTROS.ind);
+  if(FILTROS.extra) arr = arr.filter(b=>b.cliente===FILTROS.extra);
+  if(q) arr = arr.filter(b=>[b.id,b.pedido,b.cliente,b.nf].join(' ').toLowerCase().includes(q));
+  const totNF = arr.reduce((s,b)=>s+(Number(b.valorNF)||0),0);
+  const filtros = filtrosHTML([
+    {type:'select',id:'fmes',label:'Mês',value:FILTROS.mes,mes:true,icon:'📅'},
+    {type:'select',id:'find',label:'Indústria',value:FILTROS.ind},
+    {type:'select',id:'fextra',label:'Cliente',value:FILTROS.extra},
+  ]);
+  const kpis = [ {l:'Bonificações', v:arr.length}, {l:'Valor em NF', v:fmtCompacto(totNF), sm:true, hl:true} ];
+  const cards = arr.length===0
+    ? `<div class="list-empty"><div class="ic">🎁</div>Nenhuma bonificação registrada.<br><span style="font-size:11px">No site, crie um pedido do tipo Bonificação e registre a NF.</span></div>`
+    : arr.slice().reverse().slice(0,150).map(b=>cardHTML({
+        id:b.id, status:b.status, statusCls:'st-orange', titulo:b.cliente||'—',
+        meta:[b.industria, b.pedido?('Ped '+b.pedido):'', b.nf?('NF '+b.nf):'', b.mes].filter(Boolean).join(' · '),
+        valor:fmtBRL(b.valorNF), valorCor:'var(--laranja)',
+        direita: b.valorPedido?('Pedido '+fmtCompacto(b.valorPedido)):'',
+        onclick:`abrirVisualizacao('bonificacoes','${esc(String(b.id))}')`
+      })).join('');
+  list.innerHTML = filtros + kpiHTML(kpis) + `<div class="cards-wrap">${cards}</div>`;
+}
+
+/* ════════════════════════════════════════════════
+   16) ANÁLISE CLIENTE × INDÚSTRIA — mesmas regras do site:
+   quem precisa de atenção (produtos parados / atraso na recompra) e
+   visão por indústria (faturado, positivação na carteira, clientes parados)
+════════════════════════════════════════════════ */
+let _anaSelM = null;   // cliente aberto no detalhe
+function _anaISOM(d){
+  if(!d) return ''; d=String(d); if(d.includes('T')) d=d.split('T')[0];
+  if(d.includes('/')){ const p=d.split('/'); if(p.length===3) return `${p[2].length===2?'20'+p[2]:p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`; }
+  return d.slice(0,10);
+}
+function _anaDataPedM(p){ return _anaISOM((p.nf && p.nf.data) || p.data); }
+function _anaValorPedM(p){ return (p.nf && p.nf.valorNF) ? +p.nf.valorNF : (parseFloat(p.total)||0); }
+function _anaIndInativaM(n){ const k=String(n||'').trim().toUpperCase(); if(!k) return false; const i=(DADOS.industrias||[]).find(x=>String(x.nome||'').trim().toUpperCase()===k); return !!(i && i.status && i.status!=='Ativo'); }
+function _anaPedsVendaM(){ return (DADOS.pedidos||[]).filter(p=>p && !p.excluido && !/cancel|exclu/i.test(String(p.status||'')) && p.tipo!=='bonificacao' && _anaDataPedM(p) && !_anaIndInativaM(p.industria)); }
+function _anaDiasAtrasM(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+function _diffDiasM(a,b){ return Math.floor((new Date(b)-new Date(a))/86400000); }
+const _anaUnivM = {};
+function _anaUniversoIndM(ind){
+  if(_anaUnivM[ind]) return _anaUnivM[ind];
+  const regras = (DADOS.regrasComerciais||[]).filter(r=>r && r.ativo!==false);
+  const ativos = (DADOS.clientes||[]).filter(c=>!c.status || c.status==='Ativo');
+  const segCli = c => c.segmento || ((DADOS.redes||[]).find(x=>x.nome===c.rede)||{}).segmento || '';
+  const naRegra = (c,r)=>{ if(r.cliente && r.cliente!=='Todos') return c.nome===r.cliente; if(r.rede) return (c.rede||'')===r.rede; const sg=segCli(c); if(r.perfil && sg) return sg===r.perfil; return true; };
+  let res;
+  if(!regras.length) res = {nomes:new Set(ativos.map(c=>c.nome)), fallback:true};
+  else { const rs = regras.filter(r=>r.industria==='Todas'||r.industria===ind); res = {nomes:new Set(ativos.filter(c=>rs.some(r=>naRegra(c,r))).map(c=>c.nome)), fallback:false}; }
+  return (_anaUnivM[ind]=res);
+}
+function _anaNaCarteiraM(ind,cli){ const u=_anaUniversoIndM(ind); return u.fallback || u.nomes.has(cli); }
+function _anaNomeItem(it){
+  const cat = (DADOS.PRODUTOS_CAT && !Array.isArray(DADOS.PRODUTOS_CAT)) ? DADOS.PRODUTOS_CAT : {};
+  return it.desc || (cat[it.cod]||{}).desc || it.cod || 'Produto';
+}
+function anaAbrirCliente(i){ _anaSelM = (window._anaRankM||[])[i]?.nome || null; renderModuleList(); document.getElementById('dt-list').scrollTop=0; }
+function anaVoltar(){ _anaSelM = null; renderModuleList(); }
+
+function renderAnaliseApp(){
+  Object.keys(_anaUnivM).forEach(k=>delete _anaUnivM[k]);
+  const list = document.getElementById('dt-list');
+  const visao = FILTROS.tipo || 'cli';
+  const diasP = Math.max(15, +(FILTROS.extra || 60));
+  const per   = +(FILTROS.status || 90);
+  const indF  = FILTROS.ind;
+  const indOpt = [{v:'',label:'Todas as indústrias'}].concat([...new Set([...(DADOS.industrias||[]).filter(i=>!_anaIndInativaM(i.nome)).map(i=>i.nome), ..._anaPedsVendaM().map(p=>p.industria)])].filter(Boolean).sort().map(i=>({v:i,label:i})));
+  _filtroDefs = {
+    fview:{campo:'tipo',value:FILTROS.tipo,options:[{v:'',label:'👥 Clientes que precisam de atenção'},{v:'ind',label:'🏭 Visão por indústria'}],titulo:'Visão'},
+    find:{campo:'ind',value:indF,options:indOpt,titulo:'Indústria'},
+    fextra:{campo:'extra',value:FILTROS.extra,options:[{v:'',label:'Parado há 60+ dias'},{v:'30',label:'Parado há 30+ dias'},{v:'45',label:'Parado há 45+ dias'},{v:'90',label:'Parado há 90+ dias'},{v:'120',label:'Parado há 120+ dias'}],titulo:'O que conta como "parado"'},
+    fstatus:{campo:'status',value:FILTROS.status,options:[{v:'',label:'Últimos 90 dias'},{v:'30',label:'Últimos 30 dias'},{v:'60',label:'Últimos 60 dias'},{v:'180',label:'Últimos 180 dias'},{v:'365',label:'Últimos 12 meses'}],titulo:'Período (faturado / positivação)'},
+  };
+  const defs = [
+    {type:'select',id:'fview',label:'👥 Clientes',value:FILTROS.tipo,mes:true},
+    {type:'select',id:'find',label:'Indústria',value:indF},
+    {type:'select',id:'fextra',label:'Parado 60+ dias',value:FILTROS.extra},
+  ];
+  if(visao==='ind') defs.push({type:'select',id:'fstatus',label:'Últimos 90 dias',value:FILTROS.status});
+  const filtros = filtrosHTML(defs);
+  const lim = _anaDiasAtrasM(diasP), ini6 = _anaDiasAtrasM(diasP+180), hojeISO = hoje(), ini = _anaDiasAtrasM(per);
+
+  if(visao==='ind'){
+    const por = {};
+    (DADOS.industrias||[]).forEach(i=>{ const n=i.nome; if(n && !_anaIndInativaM(n) && (!i.status||i.status==='Ativo')) por[n]={nome:n,clis:{},fat:0}; });
+    _anaPedsVendaM().forEach(p=>{ const k=p.industria; if(!k || !_anaNaCarteiraM(k,p.cliente)) return;
+      const o = por[k] || (por[k]={nome:k,clis:{},fat:0});
+      const d=_anaDataPedM(p); if(d>=ini) o.fat += _anaValorPedM(p);
+      const c = o.clis[p.cliente] || (o.clis[p.cliente]={ult:'',v6:0,per:false});
+      if(d>c.ult) c.ult=d; if(d>=ini) c.per=true; if(d>=ini6 && d<lim) c.v6 += _anaValorPedM(p); });
+    let rank = Object.values(por).map(o=>{
+      const cs = Object.values(o.clis), ativos = cs.filter(c=>c.per).length, parados = cs.filter(c=>c.ult<lim);
+      const u = _anaUniversoIndM(o.nome);
+      const base = u.fallback ? new Set([...u.nomes, ...Object.keys(o.clis)]).size : u.nomes.size;
+      return {nome:o.nome, fat:o.fat, ativos, base, positiv: base? ativos/base*100 : 0, nPar:parados.length, risco: parados.reduce((s,c)=>s+c.v6/6,0)};
+    }).sort((a,b)=>b.risco-a.risco || b.fat-a.fat);
+    if(indF) rank = rank.filter(r=>r.nome===indF);
+    const totFat = rank.reduce((s,r)=>s+r.fat,0), totRisco = rank.reduce((s,r)=>s+r.risco,0);
+    const kpis = [ {l:'Faturado', v:fmtCompacto(totFat), sm:true, s:per>=365?'12 meses':per+' dias'}, {l:'Em risco / mês', v:fmtCompacto(totRisco), sm:true, hl:true, s:'Clientes parados'} ];
+    const cards = rank.length===0 ? `<div class="list-empty"><div class="ic">🏭</div>Sem dados.</div>` : rank.map(r=>`<div class="card" style="cursor:default">
+        <div class="c-r1"><div class="c-id">🏭 ${esc(r.nome)}</div><div class="c-st ${r.positiv>=50?'st-green':(r.positiv>=25?'st-yellow':'st-red')}">${r.positiv.toFixed(0)}% positiv.</div></div>
+        <div class="giro-app" style="margin:6px 0 0;padding:0;border:none;box-shadow:none"><div class="bar"><div class="fill" style="width:${Math.min(100,r.positiv)}%"></div></div></div>
+        <div class="saldo-linhas">
+          <div><span class="sl-l">Faturado</span><span class="sl-v">${fmtCompacto(r.fat)}</span></div>
+          <div><span class="sl-l">Compraram</span><span class="sl-v">${r.ativos} de ${r.base}</span></div>
+          <div><span class="sl-l">Parados</span><span class="sl-v" style="color:${r.nPar?'var(--vermelho)':'#aaa'}">${r.nPar}</span></div>
+          <div><span class="sl-l">Risco/mês</span><span class="sl-v" style="color:var(--laranja)">${r.risco?fmtCompacto(r.risco):'—'}</span></div>
+        </div></div>`).join('');
+    list.innerHTML = filtros + kpiHTML(kpis) + `<div class="note-app">Positivação = clientes da carteira (Regras Comerciais) que compraram no período. "Parado" = sem pedido há mais de ${diasP} dias.</div><div class="seclbl-app">Indústrias</div><div class="cards-wrap">${cards}</div>`;
+    return;
+  }
+
+  // ── Clientes: ranking "quem precisa de atenção" (mesmo cálculo do site) ──
+  const por = {};
+  _anaPedsVendaM().filter(p=>!indF || (p.industria===indF && _anaNaCarteiraM(indF,p.cliente))).forEach(p=>{
+    const o = por[p.cliente] || (por[p.cliente]={nome:p.cliente,datas:new Set(),itens:{},v12:0,inds:{}});
+    const d = _anaDataPedM(p); o.datas.add(d);
+    if(d >= _anaDiasAtrasM(365)) o.v12 += _anaValorPedM(p);
+    if(!o.inds[p.industria] || d>o.inds[p.industria]) o.inds[p.industria]=d;
+    (p.itens||[]).forEach(it=>{ const k=String(it.cod||it.desc||'').trim().toUpperCase(); if(!k) return;
+      const r = o.itens[k] || (o.itens[k]={ult:'',peds:new Set(),v:0,nome:_anaNomeItem(it),ind:p.industria});
+      if(d>r.ult) r.ult=d; if(d>=ini6 && d<lim){ r.peds.add(p.id); r.v += parseFloat(it.total)||0; } });
+  });
+  const calc = o=>{
+    const ds=[...o.datas].sort(), ult=ds[ds.length-1];
+    const freq = ds.length>1 ? _diffDiasM(ds[0],ult)/(ds.length-1) : null;
+    const sem = _diffDiasM(ult, hojeISO);
+    const parados = Object.values(o.itens).filter(r=>r.peds.size>=2 && r.ult<lim).map(r=>({...r, vm:r.v/6})).sort((a,b)=>b.vm-a.vm);
+    const risco = parados.reduce((s,r)=>s+r.vm,0);
+    const atrasado = !!(freq && ds.length>=3 && sem>2*freq);
+    const mot=[]; if(atrasado) mot.push(`sem comprar há ${sem} dias (normal: ~${Math.round(freq)})`); if(parados.length) mot.push(`${parados.length} produto${parados.length>1?'s parados':' parado'}`);
+    return {nome:o.nome, ult, sem, freq, nPed:ds.length, risco, parados, atrasado, v12:o.v12, inds:o.inds, motivo:mot.join(' · ')};
+  };
+
+  if(_anaSelM && por[_anaSelM]){
+    const c = calc(por[_anaSelM]);
+    const kpis = [
+      {l:'Última compra', v:c.sem+' dias', sm:true, s:rotuloDataCurta(c.ult)},
+      {l:'Compra a cada', v:c.freq?('~'+Math.round(c.freq)+' dias'):'—', sm:true, s:c.nPed+' pedido(s)'},
+      {l:'Em risco / mês', v:fmtCompacto(c.risco), sm:true, hl:true},
+      {l:'Comprou em 12m', v:fmtCompacto(c.v12), sm:true, cor:'var(--verde)'},
+    ];
+    const inds = Object.entries(c.inds).sort((a,b)=>b[1].localeCompare(a[1])).map(([i,d])=>`<div class="drow"><div><div class="dc">${esc(i)}</div><div class="dm">última: ${esc(rotuloDataCurta(d))}</div></div><div class="dv" style="color:${d<lim?'var(--vermelho)':'var(--verde)'}">${d<lim?'parado':'ativo'}</div></div>`).join('');
+    const pars = c.parados.length===0 ? `<div class="dz-empty">Nenhum produto parado 👍</div>` : c.parados.slice(0,40).map(r=>`<div class="drow"><div><div class="dc">${esc(r.nome)}</div><div class="dm">${esc(r.ind||'')} · última: ${esc(rotuloDataCurta(r.ult))}</div></div><div class="dv" style="color:var(--laranja)">${fmtCompacto(r.vm)}/mês</div></div>`).join('');
+    list.innerHTML = `<div class="app-filters"><div class="app-chip on" onclick="anaVoltar()">‹ Voltar ao ranking</div></div>
+      <div class="seclbl-app" style="font-size:13px;color:var(--preto);text-transform:none;letter-spacing:0">👥 ${esc(c.nome)}</div>
+      ${c.motivo?`<div class="app-alert a-red">${esc(c.motivo)}</div>`:''}
+      ${kpiHTML(kpis)}
+      <div class="dtable"><div class="dh">Produtos que pararam de comprar</div>${pars}</div>
+      <div class="dtable"><div class="dh">Indústrias</div>${inds}</div>
+      <div class="note-app">"Parado" = pedia com frequência (2+ pedidos) e está sem pedido há mais de ${diasP} dias. Valor/mês = média dos 6 meses anteriores.</div>`;
+    return;
+  }
+  _anaSelM = null;
+  const rank = Object.values(por).map(calc).filter(o=>o.risco>0 || o.atrasado).sort((a,b)=>b.risco-a.risco || b.sem-a.sem).slice(0,25);
+  window._anaRankM = rank;
+  const totRisco = rank.reduce((s,o)=>s+o.risco,0);
+  const kpis = [ {l:'Precisam de atenção', v:rank.length, hl:true}, {l:'Deixando de comprar', v:fmtCompacto(totRisco)+'/mês', sm:true, cor:'var(--laranja)'} ];
+  const cards = rank.length===0 ? `<div class="list-empty"><div class="ic">✅</div>Nenhum cliente precisando de atenção${indF?' em '+esc(indF):''}.</div>`
+    : rank.map((o,i)=>`<div class="card" onclick="anaAbrirCliente(${i})">
+        <div class="c-r1"><div class="c-id">${i+1}. ${esc(o.nome)}</div><div class="c-st ${o.atrasado?'st-red':'st-yellow'}">${o.atrasado?'⏰ atrasado':'produtos parados'}</div></div>
+        <div class="c-meta">${esc(o.motivo)}</div>
+        <div class="saldo-linhas">
+          <div><span class="sl-l">Última compra</span><span class="sl-v">${esc(rotuloDataCurta(o.ult))}</span></div>
+          <div><span class="sl-l">12 meses</span><span class="sl-v">${fmtCompacto(o.v12)}</span></div>
+          <div><span class="sl-l">Em risco/mês</span><span class="sl-v" style="color:var(--laranja);font-weight:700">${o.risco?fmtCompacto(o.risco):'—'}</span></div>
+        </div></div>`).join('');
+  list.innerHTML = filtros + kpiHTML(kpis) + `<div class="note-app">Ordenado pelo valor que está deixando de entrar. Toque no cliente para ver os produtos parados.</div><div class="cards-wrap">${cards}</div>`;
 }
 
 function openSheet(modKey){
@@ -2493,7 +3210,8 @@ function exportarModulo(){
   const arr = dadosDoModulo(key);
   if(!arr || !arr.length){ toast('Nada para exportar neste módulo','err'); return; }
   try{
-    const ws = XLSX.utils.json_to_sheet(arr.map(achatarRegistro));
+    const linhas = key==='sellincomp' ? arr.map(r=>{ const o={...r}; delete o.nome; delete o.valor; return o; }) : arr.map(achatarRegistro);
+    const ws = XLSX.utils.json_to_sheet(linhas);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, key.slice(0,28));
     baixarXLSX(wb, `gestcom_${key}_${hoje()}.xlsx`);
@@ -2637,7 +3355,7 @@ function montarPainel(){
   const fat = (DADOS.pedidos||[]).reduce((s,p)=>s+(Number(p.valorLiquido||p.valor||p.total||0)),0);
 
   // Respeita permissão: não mostra faturamento/comissão a quem não pode ver dinheiro
-  const podeVerDinheiro = ['editar','ver'].includes(nivelDoModulo('faturamento')) || ['editar','ver'].includes(nivelDoModulo('financeiro'));
+  const podeVerDinheiro = ['editar','ver'].includes(nivelDoModulo('faturamento')) || ['editar','ver'].includes(nivelDoModulo('comissoes'));
 
   let kpis = `
     <div class="kpi"><div class="kpi-lbl">Pedidos</div><div class="kpi-val">${nped}</div><div class="kpi-sub">registrados</div></div>
@@ -2693,41 +3411,6 @@ function atualizarSync(){
   }
 }
 
-/* ════════════════════════════════════════════════
-   v36: ATUALIZAÇÃO AUTOMÁTICA — igual ao site
-   A cada 15s consulta só o _ts (poucos bytes). Se alguém gravou algo
-   (no site ou em outro celular), baixa a base e redesenha a tela aberta.
-   Também verifica na hora quando o app volta ao primeiro plano.
-════════════════════════════════════════════════ */
-let _rtdbPoll = null, _rtdbUltimoTs = 0, _rtdbChecando = false;
-async function _verificarNuvemAgora(){
-  if(_rtdbChecando || !RTDB || !usuarioLogado) return;
-  if(document.getElementById('editor')?.classList.contains('open')) return; // não troca dados no meio de uma edição
-  _rtdbChecando = true;
-  try{
-    const rt = await fetch(rtdbUrl('gestcom/dados/_ts'));
-    if(!rt.ok) return;
-    const tsRemoto = await rt.json();
-    const tsLocal = DADOS?._ts || _rtdbUltimoTs || 0;
-    if(!tsRemoto || tsRemoto <= tsLocal) return;
-    const d = await puxarDados();
-    _rtdbUltimoTs = d._ts || Date.now();
-    // Redesenha o que está na tela
-    montarHome();
-    if(ehGestor()){ montarPainel(); atualizarSync(); }
-    if(document.getElementById('detail').classList.contains('open')) renderModuleList();
-    const quem = d._usuario ? ' (por '+d._usuario+')' : '';
-    toast('☁️ Dados atualizados'+quem,'ok');
-  }catch(e){ /* sem rede: tenta no próximo ciclo */ }
-  finally{ _rtdbChecando = false; }
-}
-function ativarAtualizacaoAutomatica(){
-  if(_rtdbPoll) clearInterval(_rtdbPoll);
-  _rtdbPoll = setInterval(_verificarNuvemAgora, 15000);
-}
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') _verificarNuvemAgora(); });
-window.addEventListener('focus', ()=>_verificarNuvemAgora());
-
 async function sincronizarAgora(){
   const btn = document.getElementById('btn-sync-now');
   if(!RTDB){ toast('Sistema não configurado neste aparelho','err'); return; }
@@ -2745,7 +3428,6 @@ function logout(){
   localStorage.removeItem('gestcom_sessao');
   sessionStorage.removeItem('gestcom_sessao');
   usuarioLogado=null;
-  if(_rtdbPoll){ clearInterval(_rtdbPoll); _rtdbPoll=null; }
   document.getElementById('app').style.display='none';
   document.getElementById('login').style.display='flex';
   document.getElementById('in-pass').value='';
